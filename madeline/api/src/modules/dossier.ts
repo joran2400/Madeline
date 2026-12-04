@@ -23,6 +23,7 @@ import {
 } from '@madeline/commun';
 import { executer, inserer, json, tous, un } from '../db.js';
 import { ErreurHttp, exigerPatiente, idPatiente } from '../securite.js';
+import { reformuler } from '../ia/redaction.js';
 
 type LigneDocument = {
   id: string;
@@ -262,6 +263,11 @@ export const routes: FastifyPluginAsync = async (app) => {
   app.post('/patiente/dossier/synthese', { preHandler: exigerPatiente }, async (req): Promise<SyntheseDossier> => {
     const id = idPatiente(req);
     const lignes = construireSynthese(id);
+    // IA documentaire : rédaction de la chronologie (chiffres et dates vérifiés, sinon texte des règles).
+    const r = await reformuler('synthèse du dossier', 'la patiente elle-même (langage simple, phrases courtes, sans jargon)', lignes.map((l) => l.texte));
+    lignes.forEach((l, i) => {
+      if (r.ia[i]) Object.assign(l, { texte: r.textes[i], redaction: r.redaction });
+    });
     inserer('syntheses', { patiente_id: id, type: 'dossier', contenu: lignes, generee_par: 'ia', statut: 'brouillon', cree_le: new Date().toISOString() });
     return lireSynthese(id)!;
   });

@@ -30,9 +30,9 @@ apps/pro/                  Espace pro web (Vite + React + React Router)
 - **Mode démo** : l'API régénère la base à chaque démarrage (et à chaque redémarrage de `tsx watch`).
 - **Accès pro** : toute route `/pro/patientes/:id/...` appelle `verifierAccesPro(req, id, categorie)`
   (vérifie l'accès QR valide + la catégorie partagée, et journalise la lecture).
-- **IA** : seul l'assistant appelle une IA générative (Groq, `api/src/ia/`), et uniquement à partir des
-  fiches sourcées de `ia/fiches.ts`. Les autres contenus « IA » sont produits par des règles
-  déterministes ou présents dans le seed, mais **toujours étiquetés** (puce lavande « IA … »),
+- **IA** (Groq, `api/src/ia/`) : `demanderJson` (appel validé par zod), `reformuler` (rédaction de faits
+  calculés, nombres vérifiés), `rechercherParIA`, `repondreParIA`. Toujours une solution de repli par règles.
+  Pharmaceutique et organisation restent déterministes. Tous les contenus « IA » sont **toujours étiquetés** (puce lavande « IA … »),
   **sourcés**, et **sans effet tant qu'un humain n'a pas validé**. Une alerte de surveillance affiche
   qu'elle n'est ni un diagnostic ni une décision thérapeutique. L'IA ne modifie jamais un élément prescrit.
 - **Fidélité à la maquette** : reproduire textes, couleurs, tailles, espacements et interactions des

@@ -34,6 +34,8 @@ import {
 import { executer, inserer, json, tous, un } from '../db.js';
 import { accesProSiAutorise, ErreurHttp, exigerPro, verifierAccesPro } from '../securite.js';
 import type { ContexteSeed } from '../seed.js';
+import { reformuler } from '../ia/redaction.js';
+import { rechercherParIA } from '../ia/recherche.js';
 
 const SF = { preHandler: exigerPro('sage_femme') };
 type P = { Params: { id: string } };
@@ -267,7 +269,7 @@ function genererSynthese(req: FastifyRequest, id: string): { consultationLe: str
 }
 
 type LigneSynthese = { id: string; contenu: string; statut: 'brouillon' | 'validee'; valide_par: string | null; valide_le: string | null; cree_le: string };
-type ContenuSynthese = { consultationLe: string | null; blocs: BlocSyntheseSageFemme[]; modifiee?: boolean; documentId?: string | null };
+type ContenuSynthese = { consultationLe: string | null; blocs: BlocSyntheseSageFemme[]; modifiee?: boolean; documentId?: string | null; redaction?: string | null };
 
 function versSynthese(s: LigneSynthese, cats: CategoriePartage[]): SyntheseSageFemme {
   const c = json<ContenuSynthese>(s.contenu, { consultationLe: null, blocs: [] });
@@ -437,9 +439,13 @@ export const routes: FastifyPluginAsync = async (app) => {
     const id = req.params.id;
     const cats = exigerUnAcces(req, id);
     const contenu = genererSynthese(req, id);
+    // IA de coordination : rédaction fluide des faits calculés (chiffres vérifiés, sinon texte des règles).
+    const partages = contenu.blocs.map((b) => (b.texte === NON_PARTAGE ? '' : b.texte));
+    const r = await reformuler('synthèse sage-femme', 'une sage-femme qui prépare sa consultation (style de transmission clinique, concis)', partages);
+    contenu.blocs = contenu.blocs.map((b, i) => (r.ia[i] ? { ...b, texte: r.textes[i] } : b));
     // Un seul brouillon à la fois : le précédent (non validé) est remplacé.
     executer("DELETE FROM syntheses WHERE patiente_id = ? AND type = 'consultation' AND statut = 'brouillon'", [id]);
-    const sid = inserer('syntheses', { patiente_id: id, type: 'consultation', contenu: { ...contenu, modifiee: false, documentId: null }, generee_par: 'ia', statut: 'brouillon', cree_le: new Date().toISOString() });
+    const sid = inserer('syntheses', { patiente_id: id, type: 'consultation', contenu: { ...contenu, modifiee: false, documentId: null, redaction: r.redaction ?? 'règles déterministes' }, generee_par: 'ia', statut: 'brouillon', cree_le: new Date().toISOString() });
     return versSynthese(lireSynthese(id, sid), cats);
   });
 
@@ -519,7 +525,10 @@ export const routes: FastifyPluginAsync = async (app) => {
   app.post<{ Params: { id: string }; Body: { question?: string } }>(`${prefixe}/recherche`, SF, async (req) => {
     exigerUnAcces(req, req.params.id);
     const question = String(req.body.question ?? '').trim().slice(0, 300);
-    return rechercher(question, documentsAutorises(req, req.params.id).documents);
+    const documents = documentsAutorises(req, req.params.id).documents;
+    const exacte = rechercher(question, documents);
+    if (exacte.trouve || !question) return exacte;
+    return (await rechercherParIA(question, documents)) ?? exacte;
   });
 
   /** Coordination du suivi prénatal : équipe et transmissions. */

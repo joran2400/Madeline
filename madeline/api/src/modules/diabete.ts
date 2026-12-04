@@ -28,6 +28,7 @@ import {
 } from '@madeline/commun';
 import { executer, inserer, json, tous, un } from '../db.js';
 import { ErreurHttp, exigerPatiente, idPatiente } from '../securite.js';
+import { reformuler } from '../ia/redaction.js';
 import type { ContexteSeed } from '../seed.js';
 
 const ORIGINE_ALERTE = 'IA de suivi';
@@ -299,7 +300,12 @@ export const routes: FastifyPluginAsync = async (app) => {
   app.post('/patiente/diabete/synthese', { preHandler: exigerPatiente }, async (req): Promise<DiabeteSynthese> => {
     const id = idPatiente(req);
     const existante = syntheseDuJour(id);
-    const contenu = contenuSynthese(id);
+    const contenu: ReturnType<typeof contenuSynthese> & { redaction?: string }[] = contenuSynthese(id);
+    // IA de suivi glycémique : rédaction du bilan calculé (chiffres vérifiés, sinon texte des règles).
+    const r = await reformuler('synthèse glycémique', "l'équipe de diabétologie, à partir de la patiente (phrases courtes)", contenu.map((b) => b.texte));
+    contenu.forEach((b, i) => {
+      if (r.ia[i]) Object.assign(b, { texte: r.textes[i], redaction: r.redaction });
+    });
     if (existante?.statut === 'brouillon') {
       executer('UPDATE syntheses SET contenu = ? WHERE id = ?', [JSON.stringify(contenu), existante.id]);
       return versSynthese({ ...existante, contenu: JSON.stringify(contenu) });

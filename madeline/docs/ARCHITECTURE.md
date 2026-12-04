@@ -60,8 +60,15 @@ avec les mêmes couleurs de statut ; on écrit ces règles **une seule fois** da
 17. API, base de données, authentification patiente et professionnels
 18. Stockage des documents et images ; remplacement des données fictives
 
-**Étape 6 — IA, une fonction à la fois, avec ses garde-fous** ⏳ (24 branchée sur Groq ; les autres : règles simples étiquetées « IA »)
-19. Organisation · 20. Documentaire · 21. Suivi glycémique · 22. Pharmaceutique · 23. Coordination · 24. Conversationnelle
+**Étape 6 — IA, une fonction à la fois, avec ses garde-fous** ✅ (Groq, si `GROQ_API_KEY` est définie)
+Principe : **les règles calculent les faits, l'IA rédige, le serveur vérifie** (sinon le texte des règles est conservé).
+19. Organisation — règles uniquement (le calendrier prescrit n'est jamais touché ; suggestions validées par la patiente)
+20. Documentaire — synthèse chronologique du dossier rédigée par l'IA ; recherche sage-femme en langage naturel
+    (documents autorisés uniquement, documents cités vérifiés, aucun nombre inventé)
+21. Suivi glycémique — synthèse envoyée à l'équipe rédigée par l'IA (mêmes nombres exigés)
+22. Pharmaceutique — règles et données de référence uniquement (règle n° 4 : pas de réponse générative sans base CRAT)
+23. Coordination — synthèse de consultation sage-femme rédigée par l'IA (brouillon validé par la sage-femme)
+24. Conversationnelle — assistant limité aux fiches sourcées de `api/src/ia/fiches.ts`, urgences par règles
 
 ## 3. Lancer le projet
 
@@ -86,9 +93,10 @@ entre deux démarrages : `MADELINE_DEMO=0 npm run api` (et `npm run api:reset` p
   en France on retient souvent 41 SA. Constante dans `packages/commun/src/grossesse.ts`.
 - **Dates** : toujours calculées depuis la date du jour ; les données de démo reprennent la maquette en
   décalant ses dates (le 25/11/2026 de la maquette devient « aujourd'hui »).
-- **IA** : l'assistant conversationnel utilise Groq si `GROQ_API_KEY` est définie (fichier `api/.env`, voir
-  `api/.env.example`). Ordre : urgences détectées par règles → réponses relues → IA limitée aux fiches
-  sourcées de `api/src/ia/fiches.ts` (à faire relire par l'équipe médicale) → sinon refus. Seule la question
-  est envoyée, sans donnée identifiante. Les autres contenus « IA » restent des règles déterministes.
+- **IA** : Groq si `GROQ_API_KEY` est définie (fichier `api/.env`, voir `api/.env.example`), code dans `api/src/ia/`.
+  Assistant : urgences par règles → réponses relues → IA limitée aux fiches sourcées (à faire relire par
+  l'équipe médicale) → sinon refus. Synthèses : l'IA reformule les faits calculés ; un texte dont les nombres
+  diffèrent est rejeté. Aucun nom ni identifiant n'est envoyé, mais des données de santé (fictives) le sont :
+  analyse RGPD/HDS indispensable avant de vraies patientes. Le modèle utilisé est conservé avec chaque synthèse.
 - **Déploiement de démo** : `render.yaml` (Render, offre gratuite) : un seul service sert l'API (`/api`),
   l'app patiente (`/`) et l'espace pro (`/pro/`). Données fictives uniquement (hébergement non HDS).

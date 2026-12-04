@@ -7,7 +7,7 @@
  * - toute erreur (réseau, refus du modèle, format) → l'appelant retombe sur le refus prudent.
  */
 import { z } from 'zod';
-import { clientIA, journaliserErreurIA, MODELE_IA } from './groq.js';
+import { demanderJson } from './groq.js';
 import { FICHES, IDS_FICHES } from './fiches.js';
 
 const FormatReponse = z.object({
@@ -39,32 +39,13 @@ Fiches (identifiant — titre — sources) :
 ${FICHES.map((f) => `[${f.id}] ${f.titre} (sources : ${f.sources.join(', ')})\n${f.contenu}`).join('\n\n')}`;
 
 export async function repondreParIA(question: string): Promise<ReponseIA | null> {
-  try {
-    const r = await clientIA().chat.completions.create({
-      model: MODELE_IA,
-      temperature: 0.2,
-      max_completion_tokens: 1000,
-      response_format: { type: 'json_object' },
-      messages: [
-        { role: 'system', content: SYSTEME },
-        { role: 'user', content: `Question de la patiente :
-"""${question}"""` },
-      ],
-    });
-    const brut = r.choices[0]?.message?.content;
-    if (!brut) return null;
-    // Validation stricte du format : toute réponse mal formée est écartée (→ refus prudent).
-    const lu = FormatReponse.safeParse(JSON.parse(brut));
-    if (!lu.success) return null;
-    const p = lu.data;
-    const fiches = FICHES.filter((f) => p.fiches.includes(f.id) && IDS_FICHES.has(f.id));
-    const sources = [...new Set(fiches.flatMap((f) => f.sources))];
-    if (p.decision === 'urgence') return { decision: 'urgence', texte: p.texte, sources: sources.length ? sources : ['CNGOF'], orientation: '' };
-    // Garde-fou : une réponse sans fiche reconnue n'est pas sourcée → refus.
-    if (p.decision === 'refus' || !fiches.length || !p.texte.trim()) return { decision: 'refus', texte: '', sources: [], orientation: p.orientation };
-    return { decision: 'reponse', texte: p.texte.trim().slice(0, 1200), sources, orientation: p.orientation.trim().slice(0, 300) };
-  } catch (e) {
-    journaliserErreurIA('assistant', e);
-    return null;
-  }
+  const p = await demanderJson('assistant', SYSTEME, `Question de la patiente :
+"""${question}"""`, FormatReponse, 1000);
+  if (!p) return null;
+  const fiches = FICHES.filter((f) => p.fiches.includes(f.id) && IDS_FICHES.has(f.id));
+  const sources = [...new Set(fiches.flatMap((f) => f.sources))];
+  if (p.decision === 'urgence') return { decision: 'urgence', texte: p.texte, sources: sources.length ? sources : ['CNGOF'], orientation: '' };
+  // Garde-fou : une réponse sans fiche reconnue n'est pas sourcée → refus.
+  if (p.decision === 'refus' || !fiches.length || !p.texte.trim()) return { decision: 'refus', texte: '', sources: [], orientation: p.orientation };
+  return { decision: 'reponse', texte: p.texte.trim().slice(0, 1200), sources, orientation: p.orientation.trim().slice(0, 300) };
 }
