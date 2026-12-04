@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Madeline — Accueil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bp{background:#C2336A;color:#FFFFFF}.bp:hover{background:#A82A5B;color:#FFFFFF}
+.bs{background:#FCE4EC;color:#9C2356}.bg{background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.ico{flex:none;width:40px;height:40px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12px;line-height:17px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.tile{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#3D1F33;min-height:118px;box-sizing:border-box}
+.tile:hover{color:#3D1F33;box-shadow:0 0 0 2px #F3C6D7}
+</style>
+</helmet>
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:18px">
+
+<header class="row" style="justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:0">
+<span class="serif" style="font-size:16px;font-style:italic;font-weight:500;color:#C2336A">Madeline</span>
+<h1 class="serif" style="font-size:28px;font-weight:700;line-height:34px">Bonjour Léa</h1>
+</div>
+<div class="row" style="gap:8px">
+<a class="ib" href="Partage.dc.html" aria-label="Partager mon dossier par QR code"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"></path></svg></a>
+<button class="ib" aria-label="Notifications, 3 non lues" style="position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg><span style="position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:999px;background:#C2336A;border:2px solid #FFFFFF"></span></button>
+</div>
+</header>
+
+<section class="card" style="background:#C2336A;color:#FFFFFF;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:2px">
+<p style="font-size:13px;font-weight:700">6e mois · 2e trimestre</p>
+<p class="serif" style="font-size:36px;font-weight:700;line-height:42px">26 SA + 2 j</p>
+<p style="font-size:13px;font-weight:600">Calendrier calculé depuis votre date prévue d'accouchement</p>
+</div>
+<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><circle cx="32" cy="32" r="30" fill="#FFFFFF" fill-opacity="0.16"></circle><circle cx="32" cy="32" r="20" fill="#FFFFFF" fill-opacity="0.22"></circle><path d="M32 42s-9-5.6-9-12.6a5 5 0 0 1 9-3 5 5 0 0 1 9 3C41 36.4 32 42 32 42z" fill="#FFFFFF"></path></svg>
+</div>
+<div style="height:8px;border-radius:999px;background:rgba(255,255,255,.28)"><div style="width:66%;height:8px;border-radius:999px;background:#FFFFFF"></div></div>
+<div class="row" style="justify-content:space-between;font-size:13px;font-weight:800"><span>Terme prévu : 1er mars 2027</span><span>J-96</span></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px" aria-label="Aujourd'hui">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Aujourd'hui</h2><span class="mut" style="font-size:13px;font-weight:700">Mer. 25 nov.</span></div>
+<sc-for list="{{todos}}" as="t" hint-placeholder-count="3">
+<button class="card row" onClick="{{t.toggle}}" aria-pressed="{{t.done}}" style="border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:12px 14px;width:100%;box-sizing:border-box">
+<span class="ico" style="background: {{t.bg}}; color: {{t.fg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{t.d}}"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-weight:800;font-size:14px;text-decoration: {{t.deco}}">{{t.label}}</span><span class="mut" style="font-size:12px;font-weight:600">{{t.sub}}</span></span>
+<span style="width:28px;height:28px;border-radius:999px;box-sizing:border-box;border:2px solid {{t.ring}};background: {{t.fill}};display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+</button>
+</sc-for>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Prochains rendez-vous</h2><a href="Planning.dc.html" style="font-size:13px;font-weight:800;text-decoration:none">Planning</a></div>
+<div class="row"><span style="flex:none;width:48px;height:52px;border-radius:14px;background:#FCE4EC;color:#9C2356;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800"><span style="font-size:18px;line-height:20px">02</span><span style="font-size:11px">DÉC.</span></span><div style="flex:1;display:flex;flex-direction:column;gap:3px"><p style="font-weight:800;font-size:14px">Consultation prénatale du 6e mois</p><p class="mut" style="font-size:12px;font-weight:600">Sage-femme · 10 h 30</p></div><span class="chip c-ok">Confirmé</span></div>
+<div class="row"><span style="flex:none;width:48px;height:52px;border-radius:14px;background:#FCE4EC;color:#9C2356;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800"><span style="font-size:18px;line-height:20px">09</span><span style="font-size:11px">DÉC.</span></span><div style="flex:1;display:flex;flex-direction:column;gap:3px"><p style="font-weight:800;font-size:14px">Injection anti-D (28 SA)</p><p class="mut" style="font-size:12px;font-weight:600">Prescrite par votre équipe</p></div><span class="chip c-pr">Prescrit</span></div>
+<div class="row"><span style="flex:none;width:48px;height:52px;border-radius:14px;background:#F3EAEE;color:#5E4352;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800"><span style="font-size:13px;line-height:16px">32–34</span><span style="font-size:11px">SA</span></span><div style="flex:1;display:flex;flex-direction:column;gap:3px"><p style="font-weight:800;font-size:14px">Échographie du 3e trimestre</p><p class="mut" style="font-size:12px;font-weight:600">Du 4 au 18 janv. 2027</p></div><span class="chip c-al">À planifier</span></div>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 1.5px #E3D9F7">
+<div class="row" style="justify-content:space-between;gap:8px"><span class="chip c-ia"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>IA d'organisation</span><span class="chip c-al">À vérifier</span></div>
+<p style="font-weight:800;font-size:15px">Une échéance semble manquer</p>
+<p class="mut" style="font-size:13px;line-height:19px;font-weight:600">La sérologie toxoplasmose de novembre n'apparaît pas dans votre dossier (non immunisée d'après le bilan initial). Le résultat n'a peut-être pas encore été importé.</p>
+<div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn bs" href="Planning.dc.html">Voir le planning</a><a class="btn bg" href="Dossier.dc.html">Ajouter le résultat</a></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px" aria-label="Mes modules">
+<h2 class="h2">Mon suivi</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<a class="card tile" href="Planning.dc.html"><span class="ico" style="background:#FCE4EC;color:#9C2356"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg></span><span style="font-weight:800;font-size:14px">Planning</span><span class="mut" style="font-size:12px;font-weight:600;margin-top:-6px">Calendrier et rappels</span></a>
+<a class="card tile" href="Dossier.dc.html"><span class="ico" style="background:#EFEAFB;color:#553A99"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span style="font-weight:800;font-size:14px">Dossier médical</span><span class="mut" style="font-size:12px;font-weight:600;margin-top:-6px">Comptes rendus, analyses</span></a>
+<a class="card tile" href="Bebe.dc.html"><span class="ico" style="background:#FFEBDD;color:#8A3B12"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span><span style="font-weight:800;font-size:14px">Mon bébé</span><span class="mut" style="font-size:12px;font-weight:600;margin-top:-6px">Échos et croissance</span></a>
+<a class="card tile" href="Diabete.dc.html"><span class="ico" style="background:#E2F3EE;color:#1D6152"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg></span><span style="font-weight:800;font-size:14px">Diabète gestationnel</span><span class="mut" style="font-size:12px;font-weight:600;margin-top:-6px">Glycémies</span></a>
+<a class="card tile" href="Medicaments.dc.html"><span class="ico" style="background:#FCE4EC;color:#9C2356"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 7l7 7"></path></svg></span><span style="font-weight:800;font-size:14px">Médicaments</span><span class="chip c-al" style="align-self:flex-start;margin-top:-4px">1 point à vérifier</span></a>
+<a class="card tile" href="Ressources.dc.html"><span class="ico" style="background:#EFEAFB;color:#553A99"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z"></path></svg></span><span style="font-weight:800;font-size:14px">Ressources</span><span class="mut" style="font-size:12px;font-weight:600;margin-top:-6px">Podcasts, diététique, relaxation</span></a>
+</div>
+</section>
+
+<a class="card row" href="Assistant.dc.html" style="text-decoration:none;color:#3D1F33;background:#EFEAFB">
+<span class="ico" style="background:#FFFFFF;color:#553A99"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:800;font-size:14px">Une question ? Demandez à Madeline</span><span style="font-size:12px;font-weight:600;color:#553A99">Réponses issues de sources médicales fiables</span></span>
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#553A99"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+
+<section class="card" style="background:#3D1F33;color:#FFFFFF;display:flex;flex-direction:column;gap:12px">
+<div class="row" style="gap:10px"><span class="ico" style="background:rgba(255,255,255,.14);color:#FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></span><p style="font-weight:800;font-size:15px">Numéro d'information et d'urgence</p></div>
+<p style="font-size:13px;line-height:19px;font-weight:600;color:#F6E3EB">Saignements, contractions, perte de liquide, bébé qui bouge moins : appelez sans attendre.</p>
+<div class="row" style="gap:8px"><a class="btn" href="tel:15" style="background:#FFFFFF;color:#3D1F33;flex:1">Urgence · 15</a><a class="btn" href="tel:0000000000" style="background:rgba(255,255,255,.14);color:#FFFFFF;flex:1">Maternité [n°]</a></div>
+</section>
+
+</main>
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cur = 'Main.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === cur ? '#C2336A' : '#7A5A6C', bg: t[1] === cur ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const done = s.done || { g1: true };
+    const drop = 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z';
+    const pill = 'M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 7l7 7';
+    const raw = [
+      { id: 'g1', label: 'Glycémie après le petit-déjeuner', sub: '9 h 12 · 1,08 g/L', d: drop, bg: '#E2F3EE', fg: '#1D6152' },
+      { id: 'g2', label: 'Glycémie après le déjeuner', sub: 'Rappel à 14 h 00', d: drop, bg: '#E2F3EE', fg: '#1D6152' },
+      { id: 'm1', label: 'Sulfate ferreux 80 mg', sub: 'Rappel à 18 h 00 · 1 comprimé', d: pill, bg: '#FCE4EC', fg: '#9C2356' }
+    ];
+    const todos = raw.map(t => {
+      const dn = !!done[t.id];
+      return Object.assign({}, t, { done: dn, deco: dn ? 'line-through' : 'none', ring: dn ? '#1D6152' : '#D9B8C7', fill: dn ? '#1D6152' : '#FFFFFF',
+        toggle: () => { const n = Object.assign({}, done); n[t.id] = !dn; this.setState({ done: n }); } });
+    });
+    return { tabs, todos };
+  }
+}
+</script>
+</body>
+</html>

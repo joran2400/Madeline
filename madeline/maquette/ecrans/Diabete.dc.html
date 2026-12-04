@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Madeline — Diabète gestationnel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bp{background:#C2336A;color:#FFFFFF}.bp:hover{background:#A82A5B;color:#FFFFFF}
+.bs{background:#FCE4EC;color:#9C2356}.bg{background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12px;line-height:17px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.mchip{min-height:40px;padding:0 12px;border-radius:999px;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+.inp{display:flex;align-items:center;gap:8px;border:1.5px solid #EBCFDB;border-radius:16px;padding:0 14px;min-height:52px;background:#FFFFFF}
+.inp input{border:0;outline:0;font:inherit;font-size:22px;font-weight:800;width:100%;color:#3D1F33;background:transparent}
+.sw{width:48px;height:28px;border-radius:999px;border:0;padding:3px;cursor:pointer;display:flex;flex:none}
+.sw span{width:22px;height:22px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+</style>
+</helmet>
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+
+<header class="row">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><p class="mut" style="font-size:12px;font-weight:800">MODULE 4</p><h1 class="serif" style="font-size:24px;font-weight:700;line-height:30px">Diabète gestationnel</h1></div>
+</header>
+
+<section class="card" style="background:#E2F3EE;box-shadow:none;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:12px;font-weight:800;color:#1D6152">OBJECTIFS DÉFINIS PAR VOTRE ÉQUIPE SOIGNANTE</p>
+<div class="row" style="gap:10px">
+<div style="flex:1;background:#FFFFFF;border-radius:14px;padding:10px 12px"><p class="mut" style="font-size:12px;font-weight:700">À jeun</p><p style="font-size:18px;font-weight:800">&lt; 0,95 g/L</p></div>
+<div style="flex:1;background:#FFFFFF;border-radius:14px;padding:10px 12px"><p class="mut" style="font-size:12px;font-weight:700">2 h après repas</p><p style="font-size:18px;font-weight:800">&lt; 1,20 g/L</p></div>
+</div>
+<p style="font-size:12px;font-weight:700;color:#1D6152">Fixés par Dr [Nom] le 19 nov. · modifiables uniquement par l'équipe</p>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">Nouvelle mesure</h2>
+<div style="display:flex;flex-wrap:wrap;gap:6px" role="radiogroup" aria-label="Moment de la mesure">
+<sc-for list="{{moments}}" as="m" hint-placeholder-count="4">
+<button class="mchip" role="radio" aria-checked="{{m.on}}" onClick="{{m.pick}}" style="background: {{m.bg}}; color: {{m.fg}}; border: 1.5px solid {{m.bd}}">{{m.label}}</button>
+</sc-for>
+</div>
+<div class="row" style="gap:10px">
+<label class="inp" style="flex:1"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Glycémie en g/L</span><input inputmode="decimal" placeholder="1,05" value="{{val}}" onChange="{{onVal}}"><span class="mut" style="font-weight:800">g/L</span></label>
+<button class="btn bp" style="min-height:52px" onClick="{{save}}">Enregistrer</button>
+</div>
+<sc-if value="{{msg}}" hint-placeholder-val="{{ false }}"><p class="note" style="background: {{msgBg}}; color: {{msgFg}}; font-weight:700">{{msgTxt}}</p></sc-if>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:10px">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Mes courbes</h2><span class="mut" style="font-size:12px;font-weight:800">19 → 25 nov.</span></div>
+<div class="row" style="gap:6px">
+<sc-for list="{{views}}" as="v" hint-placeholder-count="3">
+<button class="mchip" onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="background: {{v.bg}}; color: {{v.fg}}; border: 1.5px solid {{v.bd}}">{{v.label}}</button>
+</sc-for>
+</div>
+<svg width="318" height="210" viewBox="0 0 318 210" role="img" aria-label="Glycémies des 7 derniers jours avec les seuils fixés par l'équipe" style="max-width:100%">
+<rect x="30" y="12" width="282" height="150" rx="10" fill="#FFF8FA"></rect>
+<line x1="30" y1="{{y120}}" x2="312" y2="{{y120}}" stroke="#C2336A" stroke-width="1.5" stroke-dasharray="5 4"></line>
+<text x="312" y="{{y120l}}" text-anchor="end" font-size="10" font-weight="800" fill="#9C2356" font-family="Nunito, sans-serif">1,20 après repas</text>
+<line x1="30" y1="{{y095}}" x2="312" y2="{{y095}}" stroke="#553A99" stroke-width="1.5" stroke-dasharray="5 4"></line>
+<text x="312" y="{{y095l}}" text-anchor="end" font-size="10" font-weight="800" fill="#553A99" font-family="Nunito, sans-serif">0,95 à jeun</text>
+<path d="{{inDots}}" fill="#E89AB8" stroke="#FFFFFF" stroke-width="1.5"></path>
+<path d="{{outDots}}" fill="#A04E00" stroke="#FFFFFF" stroke-width="1.5"></path>
+<text x="26" y="16" text-anchor="end" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">1,6</text>
+<text x="26" y="91" text-anchor="end" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">1,1</text>
+<text x="26" y="165" text-anchor="end" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">0,6</text>
+<text x="46" y="180" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">19</text>
+<text x="88" y="180" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">20</text>
+<text x="130" y="180" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">21</text>
+<text x="172" y="180" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">22</text>
+<text x="214" y="180" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">23</text>
+<text x="256" y="180" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">24</text>
+<text x="298" y="180" text-anchor="middle" font-size="10" font-weight="800" fill="#C2336A" font-family="Nunito, sans-serif">auj.</text>
+<circle cx="40" cy="198" r="5" fill="#E89AB8"></circle><text x="50" y="202" font-size="10.5" fill="#3D1F33" font-weight="700" font-family="Nunito, sans-serif">Dans l'objectif</text>
+<circle cx="150" cy="198" r="5" fill="#A04E00"></circle><text x="160" y="202" font-size="10.5" fill="#3D1F33" font-weight="700" font-family="Nunito, sans-serif">Au-dessus de l'objectif</text>
+</svg>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 1.5px #F6D9B0">
+<div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip c-ia"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>IA de suivi</span><span class="chip c-al">Alerte de surveillance</span></div>
+<p style="font-weight:800;font-size:15px">{{trendTitle}}</p>
+<p class="mut" style="font-size:13px;line-height:19px;font-weight:600">Les autres mesures sont dans les objectifs fixés par votre équipe. Une valeur à jeun a dépassé l'objectif le 21 nov.</p>
+<div class="row" style="gap:8px;background:#FFF7EC;border-radius:14px;padding:10px 12px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#7A4100"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"></path></svg><p style="font-size:12px;line-height:17px;font-weight:700;color:#7A4100">Ceci n'est ni un diagnostic ni une décision de traitement. Votre équipe soignante a été informée et décidera de la conduite à tenir.</p></div>
+<span class="chip c-ok" style="align-self:flex-start">Signalé à l'équipe pour vérification · 25 nov.</span>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:4px">
+<h2 class="h2" style="margin-bottom:6px">Historique</h2>
+<sc-for list="{{hist}}" as="h" hint-placeholder-count="5">
+<div class="row" style="justify-content:space-between;min-height:44px;border-bottom:1px solid #F5E6EC">
+<div><p style="font-weight:800;font-size:14px">{{h.when}}</p><p class="mut" style="font-size:12px;font-weight:600">{{h.moment}}</p></div>
+<span class="chip {{h.cls}}">{{h.v}} g/L</span>
+</div>
+</sc-for>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:10px">
+<h2 class="h2">Rendez-vous et examens</h2>
+<div class="row" style="justify-content:space-between"><div><p style="font-weight:800;font-size:14px">Consultation diététique</p><p class="mut" style="font-size:12px;font-weight:600">Lun. 30 nov. · 14 h 00</p></div><span class="chip c-ok">Confirmé</span></div>
+<div class="row" style="justify-content:space-between"><div><p style="font-weight:800;font-size:14px">Consultation de diabétologie</p><p class="mut" style="font-size:12px;font-weight:600">Jeu. 3 déc. · 9 h 30</p></div><span class="chip c-ok">Confirmé</span></div>
+<a href="Ressources.dc.html" style="font-size:13px;font-weight:800;text-decoration:none">Conseils diététiques adaptés →</a>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">Partage avec l'équipe</h2>
+<div class="row" style="justify-content:space-between"><span style="font-weight:700;font-size:14px;flex:1">Transmettre mes glycémies à l'équipe soignante</span><button class="sw" aria-label="Transmettre mes glycémies" aria-pressed="{{share}}" onClick="{{toggleShare}}" style="background: {{swBg}}; justify-content: {{swPos}}"><span></span></button></div>
+<sc-if value="{{noSum}}" hint-placeholder-val="{{ true }}"><button class="btn bs" onClick="{{makeSum}}">Préparer la synthèse pour ma consultation</button></sc-if>
+<sc-if value="{{sum}}" hint-placeholder-val="{{ false }}">
+<div style="background:#FBF8FE;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px">
+<span class="chip c-ia" style="align-self:flex-start">Synthèse générée par l'IA</span>
+<p style="font-size:13px;line-height:19px;font-weight:600">Période du 19 au 25 nov. · {{n}} mesures. À jeun : 1 valeur au-dessus de l'objectif. Après le déjeuner : 3 valeurs au-dessus de l'objectif. Après le petit-déjeuner et le dîner : dans les objectifs.</p>
+</div>
+<button class="btn bp" onClick="{{sendSum}}">{{sendLbl}}</button>
+</sc-if>
+</section>
+
+</main>
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const curTab = 'Main.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === curTab ? '#C2336A' : '#7A5A6C', bg: t[1] === curTab ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const MOM = [['aj', 'À jeun', 0.95], ['pd', 'Après petit-déj.', 1.2], ['pj', 'Après déjeuner', 1.2], ['pn', 'Après dîner', 1.2]];
+    const base = [[0.86,1.12,1.18,1.08],[0.90,1.05,1.26,1.15],[0.97,1.10,1.12,1.11],[0.84,1.15,1.31,1.19],[0.88,1.08,1.15,1.02],[0.91,1.14,1.24,1.10],[0.85,1.08,null,null]];
+    const added = s.added || {};
+    const days = base.map((d, i) => d.map((v, j) => (i === 6 && added[MOM[j][0]] != null) ? added[MOM[j][0]] : v));
+    const view = s.view || 'all';
+    const Y = v => 12 + (1.6 - v) / 1.0 * 150;
+    let inD = '', outD = '', n = 0;
+    days.forEach((d, i) => d.forEach((v, j) => {
+      if (v == null) return; n++;
+      if (view === 'aj' && j !== 0) return; if (view === 'pp' && j === 0) return;
+      const x = 46 + i * 42 + (j - 1.5) * 7, y = Y(v), out = v >= MOM[j][2];
+      const c = 'M' + (x - 4.5).toFixed(1) + ' ' + y.toFixed(1) + 'a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0';
+      if (out) outD += c; else inD += c;
+    }));
+    const mom = s.mom || 'pj';
+    const moments = MOM.map(m => ({ label: m[1], on: mom === m[0], bg: mom === m[0] ? '#3D1F33' : '#FFFFFF', fg: mom === m[0] ? '#FFFFFF' : '#3D1F33', bd: mom === m[0] ? '#3D1F33' : '#EBCFDB', pick: () => this.setState({ mom: m[0], msg: null }) }));
+    const views = [['all', 'Toutes'], ['aj', 'À jeun'], ['pp', 'Après repas']].map(v => ({ label: v[1], on: view === v[0], bg: view === v[0] ? '#FCE4EC' : '#FFFFFF', fg: view === v[0] ? '#9C2356' : '#5E4352', bd: view === v[0] ? '#F3C6D7' : '#EBCFDB', pick: () => this.setState({ view: v[0] }) }));
+    const save = () => {
+      const v = parseFloat(String(s.val || '').replace(',', '.'));
+      if (!(v > 0.3 && v < 4)) { this.setState({ msg: 'err' }); return; }
+      const lim = MOM.find(m => m[0] === mom)[2];
+      this.setState({ added: Object.assign({}, added, { [mom]: v }), val: '', msg: v >= lim ? 'out' : 'ok' });
+    };
+    const M = { ok: ['Mesure enregistrée, dans l\u2019objectif fixé par votre équipe.', '#E2F3EE', '#1D6152'], out: ['Mesure enregistrée. Elle dépasse l\u2019objectif fixé : elle sera visible par votre équipe.', '#FFEFD9', '#7A4100'], err: ['Saisissez une valeur en g/L, par exemple 1,05.', '#FCE4EC', '#9C2356'] };
+    const mm = M[s.msg] || M.ok;
+    const fmt = v => v.toFixed(2).replace('.', ',');
+    const hist = [];
+    MOM.slice().reverse().forEach((m, k) => { const j = 3 - k; const v = days[6][j]; if (v != null) hist.push({ when: 'Aujourd\u2019hui', moment: m[1], v: fmt(v), cls: v >= m[2] ? 'c-al' : 'c-ok' }); });
+    [[5, 3], [5, 2], [5, 1], [5, 0]].forEach(p => { const v = days[p[0]][p[1]]; hist.push({ when: 'Hier', moment: MOM[p[1]][1], v: fmt(v), cls: v >= MOM[p[1]][2] ? 'c-al' : 'c-ok' }); });
+    const share = s.share !== false;
+    return { tabs, moments, views, val: s.val || '', onVal: e => this.setState({ val: e.target.value, msg: null }), save,
+      msg: !!s.msg, msgTxt: mm[0], msgBg: mm[1], msgFg: mm[2],
+      y120: Y(1.2).toFixed(1), y120l: (Y(1.2) - 5).toFixed(1), y095: Y(0.95).toFixed(1), y095l: (Y(0.95) + 13).toFixed(1),
+      inDots: inD || 'M0 0', outDots: outD || 'M0 0', hist: hist.slice(0, 6),
+      trendTitle: 'Après le déjeuner, 3 mesures sur 6 jours dépassent l\u2019objectif fixé',
+      share, swBg: share ? '#C2336A' : '#E5D3DB', swPos: share ? 'flex-end' : 'flex-start', toggleShare: () => this.setState({ share: !share }),
+      sum: !!s.sum, noSum: !s.sum, makeSum: () => this.setState({ sum: true }), n: String(n),
+      sendLbl: s.sent ? 'Envoyée à votre équipe ✓' : 'Envoyer à mon équipe', sendSum: () => this.setState({ sent: true }) };
+  }
+}
+</script>
+</body>
+</html>

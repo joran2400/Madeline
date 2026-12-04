@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF5F7">
+<title>Madeline Pro — Prototype espaces professionnels</title>
+<!-- Prototype autonome : ouvrir dans un navigateur, ou héberger tel quel (Netlify, GitHub Pages…). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+
+html,body{margin:0;background:#FFF5F7}
+body{font-family:'Nunito',system-ui,sans-serif;color:#3D1F33}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;padding:10px 24px;padding-top:calc(10px + env(safe-area-inset-top));background:#FFFFFF;box-shadow:0 2px 14px rgba(194,51,106,.10)}
+.tb-brand{margin:0;font-size:14px;font-weight:800;color:#5E4352}
+.tb-brand b{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;font-size:20px;color:#C2336A;margin-right:8px}
+.switch{display:flex;gap:4px;background:#FFF5F7;border-radius:999px;padding:4px;flex-wrap:wrap}
+.switch a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;color:#5E4352;text-decoration:none;font-weight:800;font-size:13.5px}
+.switch a:hover{color:#3D1F33;background:#FCE4EC}
+.switch a.on{background:#C2336A;color:#FFFFFF}
+[id]{scroll-margin-top:80px}
+:focus-visible{outline:3px solid #553A99;outline-offset:2px}
+
+</style>
+<style id="screen-css"></style>
+</head>
+<body>
+<header class="topbar">
+<p class="tb-brand"><b>Madeline</b>Prototype · espaces professionnels</p>
+<nav class="switch" aria-label="Changer d’espace (démo)"><a href="#/SageFemme" data-go="SageFemme">Sage-femme</a><a href="#/Biologiste" data-go="Biologiste">Biologiste médical</a><a href="#/Pharmacien" data-go="Pharmacien">Pharmacien</a></nav>
+</header>
+<div id="screen"></div>
+<template id="tpl-SageFemme">
+<div style="display:flex;flex-wrap:wrap;min-height:1560px;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33">
+
+<aside class="side" aria-label="Navigation espace sage-femme">
+<div><p class="serif" style="font-size:24px;font-style:italic;font-weight:500;color:#F3C6D7">Madeline</p><p style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#E6C3D2">ESPACE SAGE-FEMME</p></div>
+<nav class="nav">
+<a href="#vue" style="background:#C2336A;color:#FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg>Vue globale</a>
+<a href="#alertes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg>Alertes à vérifier</a>
+<a href="#examens"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg>Examens et rendez-vous</a>
+<a href="#mesures"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>Mesures fœtales</a>
+<a href="#resultats"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5"></path></svg>Résultats et comptes rendus</a>
+<a href="#coordination"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Coordination</a>
+<a href="#urgence"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>Information et urgence</a>
+</nav>
+<div style="display:flex;flex-direction:column;gap:4px">
+<p style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#E6C3D2;padding:0 10px 4px">MES PATIENTES</p>
+<div class="pt" style="background:rgba(255,255,255,.1);color:#FFFFFF"><span class="av" style="background:#F3C6D7;color:#3D1F33">LM</span><span style="flex:1">Léa Martin<br><span style="font-size:12px;color:#F3C6D7">26 SA + 2 j</span></span><span class="chip c-al">4</span></div>
+<div class="pt"><span class="av" style="background:#5C3A4C;color:#FFFFFF">CD</span><span style="flex:1">Camille D.<br><span style="font-size:12px;color:#E6C3D2">31 SA</span></span></div>
+<div class="pt"><span class="av" style="background:#5C3A4C;color:#FFFFFF">IB</span><span style="flex:1">Inès B.<br><span style="font-size:12px;color:#E6C3D2">14 SA</span></span><span class="chip c-al">1</span></div>
+<div class="pt"><span class="av" style="background:#5C3A4C;color:#FFFFFF">SK</span><span style="flex:1">Sarah K.<br><span style="font-size:12px;color:#E6C3D2">37 SA</span></span></div>
+</div>
+</aside>
+
+<main class="content" id="vue">
+<header class="row" style="justify-content:space-between;flex-wrap:wrap;gap:14px">
+<div class="row"><span class="av" style="width:56px;height:56px;font-size:18px;background:#FCE4EC;color:#9C2356">LM</span><div><h1 class="serif" style="font-size:30px;font-weight:700;line-height:36px">Léa Martin</h1><p class="mut" style="font-size:14px;font-weight:700">Suivi de grossesse · vue globale</p></div></div>
+<div class="row" style="gap:8px;flex-wrap:wrap"><span class="chip c-ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>Accès par QR code · jusqu'au 26 nov. 10 h 42</span><span class="chip c-mu">Données autorisées par la patiente</span></div>
+</header>
+
+<section class="stats" aria-label="Résumé">
+<div class="stat"><span class="mut" style="font-size:12px;font-weight:700">Terme</span><span style="font-size:20px;font-weight:800">26 SA + 2 j</span></div>
+<div class="stat"><span class="mut" style="font-size:12px;font-weight:700">Terme prévu</span><span style="font-size:20px;font-weight:800">01/03/2027</span></div>
+<div class="stat"><span class="mut" style="font-size:12px;font-weight:700">Groupe sanguin</span><span style="font-size:20px;font-weight:800">O Rh négatif</span></div>
+<div class="stat"><span class="mut" style="font-size:12px;font-weight:700">Diabète gestationnel</span><span style="font-size:20px;font-weight:800">Depuis le 16/11</span></div>
+<div class="stat"><span class="mut" style="font-size:12px;font-weight:700">Prochaine consultation</span><span style="font-size:20px;font-weight:800;color:#9C2356">02/12 · 10 h 30</span></div>
+</section>
+
+<div class="grid2">
+<section class="card" id="alertes" style="grid-column:1 / -1">
+<div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 class="h2">Alertes de suivi à vérifier</h2><span class="mut" style="font-size:13px;font-weight:800">{{openCount}} en attente</span></div>
+<sc-for list="{{alerts}}" as="a" hint-placeholder-count="4">
+<div class="al">
+<span style="flex:none;width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background: {{a.ibg}}; color: {{a.ifg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{a.d}}"></path></svg></span>
+<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:6px;min-width:0">
+<div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip {{a.cls}}">{{a.status}}</span><span class="chip c-ia">{{a.src}}</span></div>
+<p style="font-weight:800;font-size:15px">{{a.t}}</p>
+<p class="mut" style="font-size:13px;line-height:19px;font-weight:600">{{a.txt}}</p>
+</div>
+<sc-if value="{{a.open}}" hint-placeholder-val="{{ true }}"><button class="btn bg" onClick="{{a.check}}" style="align-self:center">Marquer comme vérifiée</button></sc-if>
+</div>
+</sc-for>
+<p class="note">Alertes de surveillance : elles signalent un point à vérifier et ne constituent ni un diagnostic ni une décision thérapeutique.</p>
+</section>
+
+<section class="card" style="box-shadow:0 0 0 1.5px #E3D9F7">
+<div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 class="h2">Synthèse pour la consultation du 2 déc.</h2><span class="chip c-ia">IA de coordination</span></div>
+<sc-if value="{{noSyn}}" hint-placeholder-val="{{ true }}"><p class="mut" style="font-size:13px;font-weight:600;line-height:19px">Préparez une synthèse à partir des données autorisées : examens, glycémies, traitements, mesures fœtales et signalements.</p><button class="btn bp" style="align-self:flex-start" onClick="{{gen}}">Préparer la synthèse</button></sc-if>
+<sc-if value="{{syn}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{synth}}" as="b" hint-placeholder-count="5">
+<div style="display:flex;flex-direction:column;gap:2px;padding-bottom:8px;border-bottom:1px solid #F5E6EC"><p style="font-size:12px;font-weight:800;color:#553A99">{{b.k}}</p><p style="font-size:13.5px;line-height:19px;font-weight:600">{{b.v}}</p><p class="mut" style="font-size:11.5px;font-weight:700">Source : {{b.s}}</p></div>
+</sc-for>
+</div>
+<div class="row" style="gap:8px;flex-wrap:wrap"><sc-if value="{{notVal}}" hint-placeholder-val="{{ true }}"><span class="chip c-ia">Brouillon IA · à relire</span><button class="btn bp" onClick="{{validate}}">Valider et ajouter au dossier</button><button class="btn bg">Modifier</button></sc-if><sc-if value="{{val}}" hint-placeholder-val="{{ false }}"><span class="chip c-ok">Validée par vous · ajoutée au dossier</span></sc-if></div>
+</sc-if>
+</section>
+
+<section class="card" id="examens">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Examens et rendez-vous</h2><span class="chip c-ia">IA d'organisation</span></div>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Examen</th><th scope="col">Terme / date</th><th scope="col">Statut</th></tr></thead>
+<tbody>
+<tr><td>HGPO 75 g</td><td>25 SA · 16/11</td><td><span class="chip c-ok">Réalisé</span></td></tr>
+<tr><td>Sérologie toxoplasmose</td><td>Novembre</td><td><span class="chip c-al">Non retrouvée</span></td></tr>
+<tr><td>Consultation du 6e mois</td><td>02/12 · 10 h 30</td><td><span class="chip c-ok">Confirmé</span></td></tr>
+<tr><td>Injection anti-D</td><td>28 SA · 09/12</td><td><span class="chip c-pr">Prescrit</span></td></tr>
+<tr><td>Vaccination coqueluche</td><td>20–36 SA</td><td><span class="chip c-mu">À aborder</span></td></tr>
+<tr><td>Échographie du 3e trimestre</td><td>32–34 SA</td><td><span class="chip c-al">À planifier</span></td></tr>
+<tr><td>Consultation d'anesthésie</td><td>8e mois</td><td><span class="chip c-al">À planifier</span></td></tr>
+</tbody></table></div>
+<p class="mut" style="font-size:12px;font-weight:700">Le calendrier prescrit n'est jamais modifié par l'IA : elle signale seulement les échéances qui semblent manquer.</p>
+</section>
+
+<section class="card" id="mesures">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Évolution des mesures fœtales</h2><span class="chip c-ok">Mesures validées</span></div>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Échographie</th><th scope="col">Terme</th><th scope="col">PC</th><th scope="col">PA</th><th scope="col">LF</th><th scope="col">EPF</th></tr></thead>
+<tbody>
+<tr><td>T2 · 29/10</td><td>22 + 3</td><td>200</td><td>175</td><td>38</td><td>480 g</td></tr>
+<tr><td>T1 · 21/08</td><td>12 + 4</td><td>78</td><td>60</td><td>9</td><td>—</td></tr>
+</tbody></table></div>
+<svg width="100%" height="120" viewBox="0 0 440 120" preserveAspectRatio="none" role="img" aria-label="Poids fœtal estimé placé dans la zone de référence"><polygon points="20,112 100,104 180,82 260,46 340,16 420,4 420,30 340,44 260,70 180,94 100,108 20,114" fill="#F8D3E0"></polygon><circle cx="140" cy="100" r="6" fill="#C2336A" stroke="#FFFFFF" stroke-width="2"></circle><line x1="170" y1="0" x2="170" y2="120" stroke="#553A99" stroke-dasharray="3 3"></line></svg>
+<p class="mut" style="font-size:12px;font-weight:700">EPF sur la courbe de référence de la maternité · mesures extraites des comptes rendus, sans estimation à partir d'image.</p>
+</section>
+
+<section class="card" id="resultats">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Résultats et comptes rendus</h2><span class="mut" style="font-size:12px;font-weight:800">Autorisés</span></div>
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="4">
+<div class="row" style="justify-content:space-between;min-height:52px;border-bottom:1px solid #F5E6EC;gap:10px;flex-wrap:wrap">
+<div style="flex:1 1 200px"><p style="font-weight:800;font-size:14px">{{d.t}}</p><p class="mut" style="font-size:12px;font-weight:700">{{d.m}}</p></div>
+<span class="chip {{d.cls}}">{{d.k}}</span>
+<button class="btn bg" style="min-height:36px;padding:0 14px;font-size:13px">Ouvrir</button>
+</div>
+</sc-for>
+<div class="field"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#7A5A6C"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><label for="sfq" style="position:absolute;width:1px;height:1px;overflow:hidden">Rechercher une information dans le dossier</label><input id="sfq" placeholder="Rechercher une information dans le dossier…" value="{{q}}" onChange="{{onQ}}"><button class="btn bp" style="min-height:38px" onClick="{{search}}">Chercher</button></div>
+<div class="row" style="gap:6px;flex-wrap:wrap"><sc-for list="{{qs}}" as="x" hint-placeholder-count="3"><button class="q" onClick="{{x.go}}">{{x.q}}</button></sc-for></div>
+<sc-if value="{{hasAns}}" hint-placeholder-val="{{ false }}"><div style="background:#FBF8FE;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px"><span class="chip c-ia" style="align-self:flex-start">IA documentaire</span><p style="font-size:13.5px;font-weight:700;line-height:19px">{{ans}}</p><p class="mut" style="font-size:12px;font-weight:700">Source : {{ansSrc}}</p></div></sc-if>
+</section>
+
+<section class="card" id="coordination">
+<h2 class="h2">Coordination du suivi prénatal</h2>
+<div class="row" style="gap:8px;flex-wrap:wrap">
+<span class="chip c-pr">Dr [Nom] · diabétologue</span><span class="chip c-pr">[Nom] · diététicienne</span><span class="chip c-pr">Laboratoire [Nom]</span><span class="chip c-pr">Pharmacie [Nom]</span>
+</div>
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="3">
+<div style="background:#FFF8FA;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px">
+<div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><p style="font-weight:800;font-size:13px">{{m.who}}</p><span class="mut" style="font-size:12px;font-weight:700">{{m.when}}</span></div>
+<p style="font-size:13.5px;line-height:19px;font-weight:600">{{m.txt}}</p>
+</div>
+</sc-for>
+<label for="sfmsg" class="mut" style="font-size:12px;font-weight:800">Transmission à l'équipe</label>
+<textarea id="sfmsg" placeholder="Écrire une transmission…" value="{{draft}}" onChange="{{onDraft}}"></textarea>
+<button class="btn bp" style="align-self:flex-start" onClick="{{send}}">Envoyer à l'équipe</button>
+</section>
+
+<section class="card" id="urgence" style="background:#3D1F33;color:#FFFFFF">
+<h2 class="h2">Numéro d'information et d'urgence</h2>
+<p style="font-size:13.5px;line-height:19px;font-weight:600;color:#F6E3EB">Numéros affichés dans l'application de la patiente.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+<div style="background:rgba(255,255,255,.1);border-radius:14px;padding:12px"><p style="font-size:12px;font-weight:800;color:#F3C6D7">Urgence vitale</p><p style="font-size:22px;font-weight:800">15</p></div>
+<div style="background:rgba(255,255,255,.1);border-radius:14px;padding:12px"><p style="font-size:12px;font-weight:800;color:#F3C6D7">Maternité · 24 h/24</p><p style="font-size:22px;font-weight:800">[n° maternité]</p></div>
+<div style="background:rgba(255,255,255,.1);border-radius:14px;padding:12px"><p style="font-size:12px;font-weight:800;color:#F3C6D7">Information · sage-femme</p><p style="font-size:22px;font-weight:800">[n° cabinet]</p></div>
+</div>
+<button class="btn" style="align-self:flex-start;background:#FFFFFF;color:#3D1F33">Modifier les numéros</button>
+</section>
+</div>
+</main>
+</div>
+</template>
+<template id="tpl-Biologiste">
+<div style="display:flex;flex-wrap:wrap;min-height:1240px;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33">
+
+<aside class="side" aria-label="Navigation espace biologiste">
+<div><p class="serif" style="font-size:24px;font-style:italic;font-weight:500;color:#F3C6D7">Madeline</p><p style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#E6C3D2">ESPACE BIOLOGISTE MÉDICAL</p></div>
+<nav class="nav">
+<a href="#prescriptions" style="background:#C2336A;color:#FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"></path></svg>Prescriptions</a>
+<a href="#transmission"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg>Transmission des résultats</a>
+<a href="#contexte"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"></path></svg>Contexte clinique</a>
+<a href="#signalements"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"></path></svg>Signalements</a>
+<a href="#fiabilite"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>Fiabilité du suivi</a>
+</nav>
+<div class="note" style="background:rgba(255,255,255,.08);color:#F6E3EB">Accès ouvert par le QR code de la patiente, limité aux données biologiques et au contexte autorisés.</div>
+</aside>
+
+<main class="content">
+<header class="row" style="justify-content:space-between;flex-wrap:wrap;gap:14px">
+<div class="row"><span class="av" style="width:56px;height:56px;font-size:18px;background:#FCE4EC;color:#9C2356">LM</span><div><h1 class="serif" style="font-size:30px;font-weight:700;line-height:36px">Léa Martin</h1><p class="mut" style="font-size:14px;font-weight:700">26 SA + 2 j · Laboratoire [Nom]</p></div></div>
+<div class="row" style="gap:8px;flex-wrap:wrap"><span class="chip c-ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>Accès par QR code · 24 h</span><span class="chip c-ok">Identité vérifiée</span></div>
+</header>
+
+<section class="card" id="prescriptions">
+<div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 class="h2">Prescriptions d'analyses</h2><span class="mut" style="font-size:13px;font-weight:800">Pertinentes pour la grossesse</span></div>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Analyse</th><th scope="col">Prescripteur</th><th scope="col">Prescrite le</th><th scope="col">Statut</th></tr></thead>
+<tbody>
+<tr><td>Sérologie toxoplasmose (mensuelle)</td><td>Sage-femme [Nom]</td><td>27/07</td><td><span class="chip c-ok">Résultat validé</span></td></tr>
+<tr><td>RAI avant injection anti-D</td><td>Sage-femme [Nom]</td><td>25/11</td><td><span class="chip c-ok">Résultat validé</span></td></tr>
+<tr><td>NFS de contrôle</td><td>Sage-femme [Nom]</td><td>25/11</td><td><span class="chip c-al">En cours</span></td></tr>
+<tr><td>NFS</td><td>Sage-femme [Nom]</td><td>10/11</td><td><span class="chip c-mu">Transmis le 16/11</span></td></tr>
+<tr><td>HGPO 75 g</td><td>Sage-femme [Nom]</td><td>10/11</td><td><span class="chip c-mu">Transmis le 16/11</span></td></tr>
+</tbody></table></div>
+</section>
+
+<div class="grid2">
+<section class="card" id="transmission">
+<h2 class="h2">Transmission sécurisée des résultats</h2>
+<div style="display:flex;flex-direction:column;gap:8px" role="radiogroup" aria-label="Résultat à transmettre">
+<sc-for list="{{res}}" as="r" hint-placeholder-count="2">
+<button class="opt" role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="background: {{r.bg}}; border: 1.5px solid {{r.bd}}">
+<span class="dot" style="border: 6px solid {{r.dot}}; background:#FFFFFF"></span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-weight:800;font-size:14px">{{r.t}}</span><span class="mut" style="font-size:12.5px;font-weight:700">{{r.v}}</span></span>
+<span class="chip {{r.cls}}">{{r.st}}</span>
+</button>
+</sc-for>
+</div>
+<p class="mut" style="font-size:12px;font-weight:800">Destinataires</p>
+<div class="row" style="gap:18px;flex-wrap:wrap">
+<sc-for list="{{dests}}" as="d" hint-placeholder-count="3">
+<button class="rc" role="checkbox" aria-checked="{{d.on}}" onClick="{{d.toggle}}"><span class="box" style="background: {{d.bg}}; border: 2px solid {{d.bd}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>{{d.label}}</button>
+</sc-for>
+</div>
+<button class="btn bp" style="align-self:flex-start" onClick="{{send}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>Transmettre de manière sécurisée</button>
+</section>
+
+<section class="card" id="contexte">
+<div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 class="h2">Contexte clinique utile</h2><span class="chip c-mu">Autorisé par la patiente</span></div>
+<div class="ctx">
+<div><p class="mut" style="font-size:12px;font-weight:700">Terme</p><p style="font-weight:800;font-size:15px">26 SA + 2 j</p></div>
+<div><p class="mut" style="font-size:12px;font-weight:700">Groupe sanguin</p><p style="font-weight:800;font-size:15px">O Rhésus négatif</p></div>
+<div><p class="mut" style="font-size:12px;font-weight:700">Injection anti-D</p><p style="font-weight:800;font-size:15px">Prescrite le 09/12 (28 SA)</p></div>
+<div><p class="mut" style="font-size:12px;font-weight:700">Toxoplasmose</p><p style="font-weight:800;font-size:15px">Non immunisée</p></div>
+<div><p class="mut" style="font-size:12px;font-weight:700">Diabète gestationnel</p><p style="font-weight:800;font-size:15px">Depuis le 16/11</p></div>
+<div><p class="mut" style="font-size:12px;font-weight:700">Traitement</p><p style="font-weight:800;font-size:15px">Sulfate ferreux 80 mg</p></div>
+</div>
+<p class="mut" style="font-size:12px;font-weight:700">Les comptes rendus de consultation et d'échographie ne sont pas partagés avec cet espace.</p>
+</section>
+
+<section class="card" id="signalements">
+<h2 class="h2">Signalements</h2>
+<p class="mut" style="font-size:13px;font-weight:600;line-height:19px">Résultats nécessitant une communication ou une vérification par l'équipe.</p>
+<sc-for list="{{sigs}}" as="g" hint-placeholder-count="2">
+<div style="background:#FFF8FA;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px">
+<div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip {{g.cls}}">{{g.st}}</span><span class="mut" style="font-size:12px;font-weight:700">{{g.when}}</span></div>
+<p style="font-weight:800;font-size:14px">{{g.t}}</p>
+<p class="mut" style="font-size:13px;font-weight:600;line-height:18px">{{g.txt}}</p>
+</div>
+</sc-for>
+<sc-if value="{{canSig}}" hint-placeholder-val="{{ true }}"><button class="btn bg" style="align-self:flex-start" onClick="{{signal}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"></path></svg>Signaler le résultat sélectionné</button></sc-if>
+</section>
+
+<section class="card" id="fiabilite">
+<div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 class="h2">Fiabilité du suivi biologique</h2><span class="chip c-ia">IA documentaire</span></div>
+<div class="chk"><span class="chip c-ok">OK</span><div><p style="font-weight:800;font-size:14px">Identité de la patiente vérifiée</p><p class="mut" style="font-size:12.5px;font-weight:600">Concordance QR code et dossier du laboratoire</p></div></div>
+<div class="chk"><span class="chip c-ok">OK</span><div><p style="font-weight:800;font-size:14px">Concordance prescription et prélèvements</p><p class="mut" style="font-size:12.5px;font-weight:600">3 analyses prescrites, 3 prélevées le 25/11</p></div></div>
+<div class="chk"><span class="chip c-ok">OK</span><div><p style="font-weight:800;font-size:14px">Terme renseigné au prélèvement</p><p class="mut" style="font-size:12.5px;font-weight:600">26 SA + 2 j</p></div></div>
+<div class="chk"><span class="chip c-ok">OK</span><div><p style="font-weight:800;font-size:14px">Résultats antérieurs disponibles</p><p class="mut" style="font-size:12.5px;font-weight:600">Hémoglobine : 11,4 g/dL (27/07) → 10,2 g/dL (16/11)</p></div></div>
+<div class="chk" style="border-bottom:0"><span class="chip c-al">À noter</span><div><p style="font-weight:800;font-size:14px">Sérologie toxoplasmose : aucun résultat début novembre</p><p class="mut" style="font-size:12.5px;font-weight:600">Écart signalé à la sage-femme par l'IA d'organisation</p></div></div>
+</section>
+</div>
+</main>
+</div>
+</template>
+<template id="tpl-Pharmacien">
+<div style="display:flex;flex-wrap:wrap;min-height:1320px;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33">
+
+<aside class="side" aria-label="Navigation espace pharmacien">
+<div><p class="serif" style="font-size:24px;font-style:italic;font-weight:500;color:#F3C6D7">Madeline</p><p style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#E6C3D2">ESPACE PHARMACIEN</p></div>
+<nav class="nav">
+<a href="#traitements" style="background:#C2336A;color:#FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 7l7 7"></path></svg>Traitements</a>
+<a href="#analyse"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>Interactions et risques</a>
+<a href="#conseil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"></path></svg>Conseil pharmaceutique</a>
+<a href="#transmission"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg>Transmission à l'équipe</a>
+<a href="#securisation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>Sécurisation</a>
+</nav>
+<a href="https://www.lecrat.fr" style="display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.08);border-radius:14px;padding:12px;color:#FFFFFF;text-decoration:none"><span style="font-weight:800;font-size:14px">Ouvrir le CRAT</span><span style="font-size:12px;font-weight:600;color:#F6E3EB">Centre de référence sur les agents tératogènes</span></a>
+</aside>
+
+<main class="content">
+<header class="row" style="justify-content:space-between;flex-wrap:wrap;gap:14px">
+<div class="row"><span class="av" style="width:56px;height:56px;font-size:18px;background:#FCE4EC;color:#9C2356">LM</span><div><h1 class="serif" style="font-size:30px;font-weight:700;line-height:36px">Léa Martin</h1><p class="mut" style="font-size:14px;font-weight:700">26 SA + 2 j · Pharmacie [Nom]</p></div></div>
+<div class="row" style="gap:8px;flex-wrap:wrap"><span class="chip c-ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>Accès par QR code · 24 h</span><span class="chip c-mu">Traitements, terme et ECBU autorisés</span></div>
+</header>
+
+<section class="card" id="traitements">
+<div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 class="h2">Traitements en cours</h2><span class="mut" style="font-size:13px;font-weight:800">5 produits · dont 1 en automédication</span></div>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Produit</th><th scope="col">Posologie</th><th scope="col">Origine</th><th scope="col">Depuis</th><th scope="col">Grossesse (CRAT)</th></tr></thead>
+<tbody>
+<tr><td>Sulfate ferreux 80 mg</td><td>1 / jour, le soir</td><td><span class="chip c-pr">Prescrit</span></td><td>22/10</td><td><span class="chip c-ok">Utilisable</span></td></tr>
+<tr><td>Vitamine D</td><td>Selon prescription</td><td><span class="chip c-pr">Prescrit</span></td><td>22/10</td><td><span class="chip c-ok">Utilisable</span></td></tr>
+<tr><td>Alginate de sodium</td><td>Si besoin</td><td><span class="chip c-mu">Conseil officinal</span></td><td>05/11</td><td><span class="chip c-ok">Utilisable</span></td></tr>
+<tr><td>Paracétamol 1 g</td><td>Si besoin</td><td><span class="chip c-mu">Automédication</span></td><td>Octobre</td><td><span class="chip c-ok">Utilisable</span></td></tr>
+<tr><td>Amoxicilline 1 g</td><td>1 g × 3 / jour · 7 jours</td><td><span class="chip c-pr">Prescrit</span></td><td>25/11</td><td><span class="chip c-ok">Utilisable</span></td></tr>
+</tbody></table></div>
+<p class="mut" style="font-size:12px;font-weight:700">Historique : acide folique 0,4 mg (juin → sept. 2026, arrêté à 12 SA).</p>
+</section>
+
+<section class="card" id="analyse" style="box-shadow:0 0 0 1.5px #E3D9F7">
+<div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 class="h2">Interactions et risques à vérifier</h2><span class="chip c-ia"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>IA pharmaceutique</span></div>
+<sc-for list="{{alerts}}" as="a" hint-placeholder-count="2">
+<article style="background:#FFF8FA;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip {{a.cls}}">{{a.status}}</span><span class="chip c-mu">{{a.kind}}</span></div>
+<p style="font-weight:800;font-size:16px">{{a.t}}</p>
+<dl class="kv">
+<dt>Constat</dt><dd>{{a.txt}}</dd>
+<dt>Sources</dt><dd>{{a.src}}</dd>
+<dt>Niveau de preuve</dt><dd>{{a.lvl}}</dd>
+<dt>Proposition de l'IA</dt><dd style="color:#553A99">{{a.prop}}</dd>
+<dt>Conclusion</dt><dd>{{a.concl}}</dd>
+</dl>
+<div class="row" style="gap:8px;flex-wrap:wrap">
+<sc-if value="{{a.pending}}" hint-placeholder-val="{{ true }}"><button class="btn bp" onClick="{{a.ok}}">Valider la conclusion</button><button class="btn bg">Modifier</button><button class="btn bg" onClick="{{a.no}}">Écarter</button></sc-if>
+<a class="btn bs" href="https://www.lecrat.fr">Fiche CRAT</a>
+</div>
+</article>
+</sc-for>
+<p class="note">Analyse fondée sur des sources de référence actualisées (CRAT, Thésaurus des interactions de l'ANSM, RCP), avec leur niveau de preuve. Le pharmacien valide chaque conclusion avant toute transmission.</p>
+</section>
+
+<div class="grid2">
+<section class="card" id="conseil">
+<h2 class="h2">Informations pour le conseil</h2>
+<div class="row" style="gap:6px;flex-wrap:wrap">
+<sc-for list="{{meds}}" as="m" hint-placeholder-count="5">
+<button class="mchip" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="background: {{m.bg}}; color: {{m.fg}}; border: 1.5px solid {{m.bd}}">{{m.n}}</button>
+</sc-for>
+</div>
+<dl class="kv" style="background:#FFF8FA;border-radius:14px;padding:14px">
+<dt>Grossesse</dt><dd>{{info.g}}</dd>
+<dt>Allaitement</dt><dd>{{info.a}}</dd>
+<dt>Point de conseil</dt><dd>{{info.c}}</dd>
+<dt>Source</dt><dd>CRAT · consulté le 25/11/2026</dd>
+</dl>
+<a class="btn bs" style="align-self:flex-start" href="https://www.lecrat.fr">Voir la fiche complète sur le CRAT</a>
+</section>
+
+<section class="card" id="transmission">
+<h2 class="h2">Transmission à l'équipe soignante</h2>
+<div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip c-pr">Sage-femme [Nom]</span><span class="chip c-pr">Dr [Nom] · diabétologue</span></div>
+<label for="phmsg" class="mut" style="font-size:12px;font-weight:800">Message</label>
+<textarea id="phmsg" value="{{draft}}" onChange="{{onDraft}}"></textarea>
+<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn bp" onClick="{{send}}">Envoyer à l'équipe</button><sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><span class="chip c-ok">Transmis à la sage-femme · 25/11</span></sc-if></div>
+</section>
+
+<section class="card" id="securisation" style="grid-column:1 / -1">
+<h2 class="h2">Sécurisation médicamenteuse</h2>
+<div class="chk"><span class="chip c-ok">OK</span><div><p style="font-weight:800;font-size:14px">Terme pris en compte dans l'analyse</p><p class="mut" style="font-size:12.5px;font-weight:600">26 SA + 2 j, mis à jour automatiquement</p></div></div>
+<div class="chk"><span class="chip c-ok">OK</span><div><p style="font-weight:800;font-size:14px">Automédication déclarée intégrée</p><p class="mut" style="font-size:12.5px;font-weight:600">1 produit déclaré par la patiente dans l'application</p></div></div>
+<div class="chk"><span class="chip c-ok">OK</span><div><p style="font-weight:800;font-size:14px">Sources de référence à jour</p><p class="mut" style="font-size:12.5px;font-weight:600">CRAT et Thésaurus ANSM consultés le 25/11/2026</p></div></div>
+<div class="chk" style="border-bottom:0"><span class="chip {{valCls}}">{{valLbl}}</span><div><p style="font-weight:800;font-size:14px">Conclusions validées par le pharmacien</p><p class="mut" style="font-size:12.5px;font-weight:600">Aucune conclusion de l'IA n'est transmise sans validation</p></div></div>
+</section>
+</div>
+</main>
+</div>
+</template>
+<script>
+/* Madeline — moteur de prototype autonome (aucune dépendance) */
+(function () {
+  var SCREENS = {};
+  var ORDER = [];
+  var cur = null;
+  var host = null;
+  var pending = false;
+
+  function DCLogic(props) { this.props = props || {}; this.state = null; }
+  DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state || {}) : p;
+    this.state = Object.assign({}, this.state || {}, next || {});
+    schedule();
+  };
+  DCLogic.prototype.forceUpdate = function () { schedule(); };
+  window.DCLogic = DCLogic;
+
+  var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+  var ANY = /\{\{\s*([^}]+?)\s*\}\}/g;
+
+  function lookup(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (path === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return parseFloat(path);
+    var parts = path.split('.');
+    var v, found = false;
+    for (var i = scope.length - 1; i >= 0; i--) {
+      if (scope[i] && Object.prototype.hasOwnProperty.call(scope[i], parts[0])) { v = scope[i][parts[0]]; found = true; break; }
+    }
+    if (!found) return undefined;
+    for (var k = 1; k < parts.length; k++) { if (v == null) return undefined; v = v[parts[k]]; }
+    return v;
+  }
+  function interp(str, scope) {
+    return str.replace(ANY, function (_, p) { var v = lookup(p, scope); return v == null ? '' : String(v); });
+  }
+
+  function build(src, scope, parent) {
+    if (src.nodeType === 3) {
+      var t = src.nodeValue;
+      parent.appendChild(document.createTextNode(t.indexOf('{{') >= 0 ? interp(t, scope) : t));
+      return;
+    }
+    if (src.nodeType !== 1) return;
+    var tag = src.localName;
+    if (tag === 'sc-for') {
+      var m = WHOLE.exec(src.getAttribute('list') || '');
+      var list = m ? lookup(m[1], scope) : [];
+      var as = src.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) {
+        var sc = { $index: idx }; sc[as] = it;
+        var s2 = scope.concat([sc]);
+        for (var c = src.firstChild; c; c = c.nextSibling) build(c, s2, parent);
+      });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mi = WHOLE.exec(src.getAttribute('value') || '');
+      if (mi && lookup(mi[1], scope)) for (var c2 = src.firstChild; c2; c2 = c2.nextSibling) build(c2, scope, parent);
+      return;
+    }
+    var el = src.namespaceURI === 'http://www.w3.org/2000/svg'
+      ? document.createElementNS(src.namespaceURI, src.localName)
+      : document.createElement(src.localName);
+    var valueProp;
+    var attrs = Array.prototype.slice.call(src.attributes);
+    attrs.forEach(function (a) {
+      var name = a.name, val = a.value;
+      if (name.indexOf('hint-') === 0) return;
+      if (val.indexOf('{{') < 0) { el.setAttribute(name, val); return; }
+      var w = WHOLE.exec(val);
+      if (w && name.indexOf('on') === 0 && name.length > 2) {
+        var fn = lookup(w[1], scope);
+        var ev = name.slice(2).toLowerCase();
+        if (ev === 'change' && (tag === 'input' || tag === 'textarea')) ev = 'input';
+        if (typeof fn === 'function') el.addEventListener(ev, function (e) { fn(e); });
+        return;
+      }
+      var out = w ? lookup(w[1], scope) : interp(val, scope);
+      if (name === 'value') valueProp = out == null ? '' : String(out);
+      el.setAttribute(name, out == null ? '' : String(out));
+    });
+    for (var c3 = src.firstChild; c3; c3 = c3.nextSibling) build(c3, scope, el);
+    if (valueProp !== undefined) el.value = valueProp;
+    parent.appendChild(el);
+  }
+
+  function snapshot() {
+    var snap = { scroll: [], focus: null };
+    if (!host) return snap;
+    host.querySelectorAll('.scroll, [role=dialog], .filters, .tbl, main').forEach(function (n, i) {
+      snap.scroll.push([i, n.scrollTop, n.scrollLeft]);
+    });
+    var ae = document.activeElement;
+    if (ae && host.contains(ae) && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) {
+      var fields = Array.prototype.slice.call(host.querySelectorAll('input, textarea'));
+      snap.focus = [fields.indexOf(ae), ae.selectionStart, ae.selectionEnd];
+    }
+    return snap;
+  }
+  function restore(snap) {
+    var nodes = host.querySelectorAll('.scroll, [role=dialog], .filters, .tbl, main');
+    snap.scroll.forEach(function (s) { var n = nodes[s[0]]; if (n) { n.scrollTop = s[1]; n.scrollLeft = s[2]; } });
+    if (snap.focus && snap.focus[0] >= 0) {
+      var f = host.querySelectorAll('input, textarea')[snap.focus[0]];
+      if (f) { f.focus(); try { f.setSelectionRange(snap.focus[1], snap.focus[2]); } catch (e) {} }
+    }
+  }
+
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    Promise.resolve().then(function () { pending = false; render(true); });
+  }
+
+  function render(keep) {
+    var s = SCREENS[cur];
+    if (!s) return;
+    if (!s.inst) s.inst = new s.Cls({});
+    var snap = keep ? snapshot() : null;
+    var vals = s.inst.renderVals() || {};
+    var frag = document.createDocumentFragment();
+    var tpl = document.getElementById('tpl-' + cur);
+    for (var c = tpl.content.firstChild; c; c = c.nextSibling) build(c, [vals], frag);
+    host.innerHTML = '';
+    host.appendChild(frag);
+    if (snap) restore(snap);
+  }
+
+  function go(name, push) {
+    if (!SCREENS[name]) name = ORDER[0];
+    var changed = name !== cur;
+    cur = name;
+    document.getElementById('screen-css').textContent = SCREENS[name].css;
+    document.title = SCREENS[name].title;
+    render(false);
+    if (changed) { window.scrollTo(0, 0); }
+    if (push !== false && location.hash !== '#/' + name) history.replaceState(null, '', '#/' + name);
+    document.querySelectorAll('[data-go]').forEach(function (a) {
+      var on = a.getAttribute('data-go') === name;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    var m = /^([A-Za-z0-9_-]+)\.dc\.html$/.exec(href);
+    if (m) { e.preventDefault(); go(m[1]); return; }
+    if (href.charAt(0) === '#' && href.length > 1 && href.charAt(1) !== '/') {
+      var t = document.getElementById(href.slice(1));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+  });
+  window.addEventListener('hashchange', function () {
+    var n = location.hash.replace(/^#\/?/, '');
+    if (n && n !== cur) go(n, false);
+  });
+
+  window.Madeline = {
+    def: function (name, title, css, Cls) { SCREENS[name] = { title: title, css: css, Cls: Cls, inst: null }; ORDER.push(name); },
+    go: go,
+    reset: function () { Object.keys(SCREENS).forEach(function (k) { SCREENS[k].inst = null; }); render(false); },
+    start: function (hostEl) {
+      host = hostEl;
+      var n = location.hash.replace(/^#\/?/, '');
+      go(SCREENS[n] ? n : ORDER[0]);
+    }
+  };
+})();
+
+</script>
+<script>
+Madeline.def('SageFemme', 'Madeline Pro — Espace sage-femme', `
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:20px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08);display:flex;flex-direction:column;gap:14px;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bp{background:#C2336A;color:#FFFFFF}.bp:hover{background:#A82A5B;color:#FFFFFF}
+.bs{background:#FCE4EC;color:#9C2356}.bg{background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12.5px;line-height:18px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.side{flex:1 1 240px;background:#3D1F33;color:#FFFFFF;padding:24px 16px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box}
+.content{flex:999 1 560px;min-width:0;padding:28px 32px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:12px;color:#F6E3EB;text-decoration:none;font-weight:700;font-size:14px}
+.nav a:hover{background:rgba(255,255,255,.08);color:#FFFFFF}
+.pt{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px;border-radius:12px;color:#F6E3EB;font-size:13px;font-weight:700}
+.av{width:34px;height:34px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#FFFFFF;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;box-shadow:0 1px 2px rgba(61,31,51,.05)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-weight:800;color:#7A5A6C;padding:8px 8px;border-bottom:1px solid #F0DCE5;white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid #F5E6EC;font-weight:700;vertical-align:middle}
+.al{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:16px;background:#FFF8FA;flex-wrap:wrap}
+.field{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1.5px solid #EBCFDB;border-radius:999px;padding:0 6px 0 16px;min-height:48px}
+.field input{border:0;outline:0;font:inherit;font-size:14px;flex:1;background:transparent;color:#3D1F33;min-width:0}
+textarea{font:inherit;font-size:14px;color:#3D1F33;border:1.5px solid #EBCFDB;border-radius:16px;padding:12px 14px;resize:vertical;min-height:72px;outline:0;box-sizing:border-box;width:100%}
+.q{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #E3D9F7;background:#FFFFFF;color:#553A99;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+`, (function(){
+
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const v = s.v || {};
+    const D = { drop: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z', flask: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3', pill: 'M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 7l7 7', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' };
+    const RAW = [
+      ['g', 'Glycémies après le déjeuner au-dessus de l\u2019objectif', '3 mesures sur 6 jours > 1,20 g/L (1,26 · 1,31 · 1,24). Objectif fixé par Dr [Nom] le 19/11.', 'IA de suivi', D.drop],
+      ['h', 'Hémoglobine à 10,2 g/dL', 'NFS du 16/11. Résultat signalé par le laboratoire comme nécessitant une communication.', 'Signalé par le biologiste', D.flask],
+      ['i', 'ECBU positif à E. coli · amoxicilline prescrite', 'ECBU du 24/11 transmis par le laboratoire. Amoxicilline 1 g × 3 / jour prescrite le 25/11, utilisable pendant la grossesse (CRAT). Analyse du pharmacien en cours ; ECBU de contrôle à prévoir.', 'IA pharmaceutique', D.pill],
+      ['t', 'Sérologie toxoplasmose de novembre non retrouvée', 'Patiente non immunisée (bilan initial). Aucun résultat de novembre dans le dossier.', 'IA d\u2019organisation', D.cal]
+    ];
+    const alerts = RAW.map(a => ({ t: a[1], txt: a[2], src: a[3], d: a[4], open: !v[a[0]], status: v[a[0]] ? 'Vérifiée par vous' : 'À vérifier', cls: v[a[0]] ? 'c-ok' : 'c-al', ibg: v[a[0]] ? '#E2F3EE' : '#FFEFD9', ifg: v[a[0]] ? '#1D6152' : '#7A4100', check: () => this.setState({ v: Object.assign({}, v, { [a[0]]: true }) }) }));
+    const openCount = String(RAW.filter(a => !v[a[0]]).length);
+    const synth = [
+      ['Terme et rendez-vous', '27 SA + 2 j le jour de la consultation. Injection anti-D prescrite le 09/12. Échographie T3 à planifier (32–34 SA).', 'Planning'],
+      ['Diabète gestationnel', 'Autosurveillance depuis le 19/11 : à jeun dans l\u2019objectif sauf 1 valeur (0,97). Après déjeuner : 3 valeurs au-dessus de 1,20 g/L.', 'Glycémies de la patiente'],
+      ['Biologie', 'Hb 10,2 g/dL (16/11), signalée par le laboratoire. Sérologie toxoplasmose de novembre non retrouvée.', 'NFS, bilan initial'],
+      ['Traitements', 'Sulfate ferreux 80 mg. Amoxicilline depuis le 25/11 pour ECBU positif à E. coli : analyse pharmaceutique en cours, ECBU de contrôle à prévoir.', 'Module médicaments, pharmacien'],
+      ['Questions de la patiente', 'Vaccination contre la coqueluche.', 'Planning de la patiente']
+    ].map(b => ({ k: b[0], v: b[1], s: b[2] }));
+    const docs = [['NFS', '16/11 · Laboratoire [Nom]', 'Signalé', 'c-al'], ['HGPO 75 g', '16/11 · Laboratoire [Nom]', 'Analyse', 'c-mu'], ['CR consultation de diabétologie', '19/11 · Dr [Nom]', 'Compte rendu', 'c-mu'], ['CR échographie du 2e trimestre', '29/10 · Cabinet [Nom]', 'Échographie', 'c-mu']].map(d => ({ t: d[0], m: d[1], k: d[2], cls: d[3] }));
+    const A = { 'Dernière hémoglobine ?': ['10,2 g/dL le 16/11 (11,4 g/dL au bilan initial du 27/07).', 'NFS du 16/11, bilan initial'], 'Statut toxoplasmose ?': ['Non immunisée au bilan initial du 27/07. Dernière sérologie retrouvée : octobre.', 'Bilan initial, résultats d\u2019octobre'], 'Objectifs glycémiques ?': ['À jeun < 0,95 g/L, 2 h après repas < 1,20 g/L, fixés le 19/11.', 'CR diabétologie du 19/11'] };
+    const ask = q => { const r = A[q] || ['Aucune information correspondante dans les documents autorisés.', '—']; this.setState({ q, ans: r[0], ansSrc: r[1] }); };
+    const qs = Object.keys(A).map(q => ({ q, go: () => ask(q) }));
+    const base = [{ who: 'Pharmacie [Nom]', when: '25/11 · 9 h 40', txt: 'Amoxicilline délivrée pour l\u2019ECBU positif. Souche sensible selon l\u2019antibiogramme ; durée du traitement et ECBU de contrôle rappelés à la patiente.' }, { who: 'Laboratoire [Nom]', when: '16/11 · 17 h 05', txt: 'Hb 10,2 g/dL sur la NFS de ce jour, résultat transmis pour information.' }];
+    const msgs = (s.sent || []).concat(base);
+    return { alerts, openCount, synth, syn: !!s.syn, noSyn: !s.syn, gen: () => this.setState({ syn: true }), val: !!s.val, notVal: !s.val, validate: () => this.setState({ val: true }),
+      docs, qs, q: s.q || '', onQ: e => this.setState({ q: e.target.value }), search: () => ask(s.q || ''), hasAns: !!s.ans, ans: s.ans || '', ansSrc: s.ansSrc || '',
+      msgs, draft: s.draft || '', onDraft: e => this.setState({ draft: e.target.value }),
+      send: () => { const d = (s.draft || '').trim(); if (d) this.setState({ sent: [{ who: 'Vous · sage-femme', when: 'À l\u2019instant', txt: d }].concat(s.sent || []), draft: '' }); } };
+  }
+}
+
+return Component;
+})());
+Madeline.def('Biologiste', 'Madeline Pro — Espace biologiste médical', `
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:20px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08);display:flex;flex-direction:column;gap:14px;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bp{background:#C2336A;color:#FFFFFF}.bp:hover{background:#A82A5B;color:#FFFFFF}
+.bg{background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12.5px;line-height:18px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.side{flex:1 1 240px;background:#3D1F33;color:#FFFFFF;padding:24px 16px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box}
+.content{flex:999 1 560px;min-width:0;padding:28px 32px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:12px;color:#F6E3EB;text-decoration:none;font-weight:700;font-size:14px}
+.nav a:hover{background:rgba(255,255,255,.08);color:#FFFFFF}
+.av{width:34px;height:34px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-weight:800;color:#7A5A6C;padding:8px;border-bottom:1px solid #F0DCE5;white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid #F5E6EC;font-weight:700;vertical-align:middle}
+.opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border-radius:16px;font:inherit;color:#3D1F33;cursor:pointer;text-align:left;width:100%;box-sizing:border-box}
+.dot{width:20px;height:20px;border-radius:999px;box-sizing:border-box;flex:none}
+.box{width:22px;height:22px;border-radius:7px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF;flex:none}
+.rc{display:flex;align-items:center;gap:10px;min-height:44px;border:0;background:transparent;font:inherit;font-weight:700;font-size:14px;color:#3D1F33;cursor:pointer;padding:0}
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ctx div{background:#FFF8FA;border-radius:14px;padding:12px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F5E6EC}
+`, (function(){
+
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const sel = s.sel || 'toxo';
+    const sent = s.sent || {};
+    const R = [['toxo', 'Sérologie toxoplasmose · 25/11', 'IgG négatives, IgM négatives'], ['rai', 'RAI · 25/11', 'Recherche négative']];
+    const res = R.map(r => ({ t: r[1], v: r[2], on: sel === r[0], bg: sel === r[0] ? '#FFF5F7' : '#FFFFFF', bd: sel === r[0] ? '#C2336A' : '#EBCFDB', dot: sel === r[0] ? '#C2336A' : '#E5D3DB', st: sent[r[0]] ? 'Transmis · chiffré' : 'Validé · à transmettre', cls: sent[r[0]] ? 'c-ok' : 'c-pr', pick: () => this.setState({ sel: r[0] }) }));
+    const dd = s.dd || { sf: true, pt: true, db: false };
+    const dests = [['sf', 'Sage-femme'], ['pt', 'Patiente'], ['db', 'Diabétologue']].map(d => ({ label: d[1], on: !!dd[d[0]], bg: dd[d[0]] ? '#C2336A' : '#FFFFFF', bd: dd[d[0]] ? '#C2336A' : '#D9B8C7', toggle: () => this.setState({ dd: Object.assign({}, dd, { [d[0]]: !dd[d[0]] }) }) }));
+    const extra = s.sig ? [{ t: R.find(r => r[0] === s.sig)[1], txt: 'Signalé à la sage-femme pour vérification.', st: 'Signalé · en attente de lecture', cls: 'c-al', when: 'À l\u2019instant' }] : [];
+    const sigs = extra.concat([{ t: 'Hémoglobine 10,2 g/dL · NFS du 16/11', txt: 'Résultat nécessitant une communication. Lu par la sage-femme le 16/11 à 17 h 20.', st: 'Communiqué', cls: 'c-ok', when: '16/11 · 17 h 05' }]);
+    return { res, dests, sigs, canSig: !s.sig, signal: () => this.setState({ sig: sel }), send: () => this.setState({ sent: Object.assign({}, sent, { [sel]: true }) }) };
+  }
+}
+
+return Component;
+})());
+Madeline.def('Pharmacien', 'Madeline Pro — Espace pharmacien', `
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:20px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08);display:flex;flex-direction:column;gap:14px;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bp{background:#C2336A;color:#FFFFFF}.bp:hover{background:#A82A5B;color:#FFFFFF}
+.bs{background:#FCE4EC;color:#9C2356}.bg{background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12.5px;line-height:18px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.side{flex:1 1 240px;background:#3D1F33;color:#FFFFFF;padding:24px 16px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box}
+.content{flex:999 1 560px;min-width:0;padding:28px 32px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:12px;color:#F6E3EB;text-decoration:none;font-weight:700;font-size:14px}
+.nav a:hover{background:rgba(255,255,255,.08);color:#FFFFFF}
+.av{width:34px;height:34px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-weight:800;color:#7A5A6C;padding:8px;border-bottom:1px solid #F0DCE5;white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid #F5E6EC;font-weight:700;vertical-align:middle}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;font-size:13px;line-height:18px;margin:0}
+.kv dt{color:#7A5A6C;font-weight:700}.kv dd{margin:0;font-weight:700}
+.mchip{min-height:40px;padding:0 14px;border-radius:999px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+textarea{font:inherit;font-size:14px;color:#3D1F33;border:1.5px solid #EBCFDB;border-radius:16px;padding:12px 14px;resize:vertical;min-height:96px;outline:0;box-sizing:border-box;width:100%}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F5E6EC}
+`, (function(){
+
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const st = s.st || { b: 'ok' };
+    const A = [
+      { id: 'a', kind: 'Résultat d\u2019analyse', t: 'ECBU positif à E. coli · amoxicilline prescrite', txt: 'ECBU du 24/11 : E. coli ≥ 10⁵ UFC/mL, transmis par le laboratoire. Amoxicilline 1 g × 3 / jour prescrite le 25/11, à 26 SA + 2 j.', src: 'Résultat et antibiogramme du laboratoire ; CRAT — fiche amoxicilline ; recommandations SPILF', lvl: 'Recommandation de société savante · données CRAT rassurantes', prop: 'Souche sensible à l\u2019amoxicilline selon l\u2019antibiogramme ; amoxicilline utilisable pendant la grossesse. Vérifier la durée de traitement et rappeler l\u2019ECBU de contrôle prescrit.' },
+      { id: 'b', kind: 'Interaction', t: 'Sulfate ferreux et alginate de sodium', txt: 'Diminution possible de l\u2019absorption du fer en cas de prise simultanée.', src: 'Thésaurus des interactions médicamenteuses (ANSM)', lvl: 'Précaution d\u2019emploi', prop: 'Espacer les prises d\u2019au moins 2 h.' }
+    ];
+    const alerts = A.map(a => { const v = st[a.id]; return Object.assign({}, a, { pending: !v, status: v === 'ok' ? 'Validé par vous' : v === 'no' ? 'Écarté par vous' : 'À vérifier', cls: v === 'ok' ? 'c-ok' : v === 'no' ? 'c-mu' : 'c-al', concl: v === 'ok' ? (a.id === 'b' ? 'Validée le 20/11 : prendre le fer au moins 2 h avant l\u2019alginate.' : 'Validée le 25/11 par vous.') : v === 'no' ? 'Écartée par vous.' : 'En attente de votre validation', ok: () => this.setState({ st: Object.assign({}, st, { [a.id]: 'ok' }) }), no: () => this.setState({ st: Object.assign({}, st, { [a.id]: 'no' }) }) }); });
+    const M = {
+      'Amoxicilline': ['Utilisable pendant la grossesse', 'Utilisable pendant l\u2019allaitement', 'Respecter la durée prescrite même si les symptômes disparaissent ; consulter en cas de fièvre ou de douleurs lombaires.'],
+      'Paracétamol': ['Antalgique de référence, quel que soit le terme', 'Utilisable', 'Dose efficace la plus faible, durée la plus courte.'],
+      'Sulfate ferreux': ['Utilisable', 'Utilisable', 'Prise à distance des antiacides et du thé.'],
+      'Alginate de sodium': ['Utilisable', 'Utilisable', 'Prendre au moins 2 h après le fer.'],
+      'Vitamine D': ['Supplémentation selon prescription', 'Utilisable', 'Vérifier l\u2019absence de doublon avec un autre complément.']
+    };
+    const mk = s.m || 'Amoxicilline';
+    const meds = Object.keys(M).map(n => ({ n, on: n === mk, bg: n === mk ? '#3D1F33' : '#FFFFFF', fg: n === mk ? '#FFFFFF' : '#3D1F33', bd: n === mk ? '#3D1F33' : '#EBCFDB', pick: () => this.setState({ m: n }) }));
+    const info = { g: M[mk][0], a: M[mk][1], c: M[mk][2] };
+    const nVal = A.filter(a => st[a.id] === 'ok').length;
+    const def = 'Mme Martin : ECBU du 24/11 positif à E. coli, amoxicilline prescrite le 25/11. Souche sensible selon l\u2019antibiogramme, amoxicilline utilisable pendant la grossesse (CRAT). Délivrance faite ce jour ; durée du traitement et ECBU de contrôle rappelés à la patiente.';
+    return { alerts, meds, info, valLbl: nVal + '/' + A.length, valCls: nVal === A.length ? 'c-ok' : 'c-al',
+      draft: s.draft != null ? s.draft : def, onDraft: e => this.setState({ draft: e.target.value }), sent: !!s.sent, send: () => this.setState({ sent: true }) };
+  }
+}
+
+return Component;
+})());
+</script>
+<script>Madeline.start(document.getElementById('screen'));</script>
+</body>
+</html>

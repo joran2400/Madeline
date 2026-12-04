@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Madeline — Ressources</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ok{background:#E2F3EE;color:#1D6152}.c-mu{background:#F3EAEE;color:#5E4352}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.ico{flex:none;width:44px;height:44px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.fchip{flex:none;min-height:38px;padding:0 14px;border-radius:999px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.item{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;box-sizing:border-box;padding:12px}
+.space{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#3D1F33;border:0;font:inherit;text-align:left;cursor:pointer;min-height:120px;box-sizing:border-box}
+</style>
+</helmet>
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+
+<header class="row">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><p class="mut" style="font-size:12px;font-weight:800">MODULE 6</p><h1 class="serif" style="font-size:24px;font-weight:700;line-height:30px">Ressources</h1></div>
+</header>
+
+<section class="card" style="background:#3D1F33;color:#FFFFFF;display:flex;flex-direction:column;gap:12px" aria-label="Lecteur audio">
+<div class="row">
+<span class="ico" style="background:#C2336A;color:#FFFFFF;width:56px;height:56px;border-radius:18px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{now.d}}"></path></svg></span>
+<div style="flex:1;min-width:0"><p style="font-size:12px;font-weight:800;color:#F3C6D7">{{now.kind}}</p><p style="font-weight:800;font-size:15px;line-height:20px">{{now.t}}</p></div>
+</div>
+<div style="height:6px;border-radius:999px;background:rgba(255,255,255,.2)"><div style="height:6px;border-radius:999px;background:#F3C6D7;width: {{prog}}"></div></div>
+<div class="row" style="justify-content:space-between;font-size:12px;font-weight:700;color:#F6E3EB"><span>{{pos}}</span><span>{{now.dur}}</span></div>
+<div class="row" style="justify-content:center;gap:18px">
+<button class="ib" aria-label="Reculer de 15 secondes" style="background:rgba(255,255,255,.12);color:#FFFFFF;box-shadow:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"></path></svg></button>
+<button class="ib" aria-label="{{playLbl}}" onClick="{{toggle}}" style="width:60px;height:60px;background:#FFFFFF;color:#C2336A;box-shadow:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{playD}}"></path></svg></button>
+<button class="ib" aria-label="Avancer de 15 secondes" style="background:rgba(255,255,255,.12);color:#FFFFFF;box-shadow:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"></path></svg></button>
+</div>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px" aria-label="Espaces">
+<button class="card space" onClick="{{goDiet}}"><span class="ico" style="background:#E2F3EE;color:#1D6152"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 6-14 14-14 0 8-5 14-14 14zM5 19l8-8"></path></svg></span><span style="font-weight:800;font-size:14px">Espace diététique</span><span class="mut" style="font-size:12px;font-weight:600">Repas, collations, fer</span></button>
+<button class="card space" onClick="{{goRelax}}"><span class="ico" style="background:#EFEAFB;color:#553A99"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"></path></svg></span><span style="font-weight:800;font-size:14px">Relaxation et conseils</span><span class="mut" style="font-size:12px;font-weight:600">Respiration, détente</span></button>
+<button class="card space" onClick="{{goCaf}}" style="grid-column:1 / -1;min-height:0;flex-direction:row;align-items:center;gap:12px"><span class="ico" style="background:#FFEBDD;color:#8A3B12"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"></path></svg></span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:800;font-size:14px">Démarches CAF et congés</span><span class="mut" style="font-size:12px;font-weight:600">Prime à la naissance, congé maternité, congé parental…</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#7A5A6C"><path d="M9 5l7 7-7 7"></path></svg></button>
+</section>
+
+<div class="filters" role="tablist" aria-label="Type de contenu">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+<button class="fchip" role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="background: {{f.bg}}; color: {{f.fg}}; border: 1.5px solid {{f.bd}}">{{f.label}}</button>
+</sc-for>
+</div>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+<button class="card row item" onClick="{{it.open}}">
+<span class="ico" style="background: {{it.bg}}; color: {{it.fg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{it.d}}"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-weight:800;font-size:14px;line-height:19px">{{it.t}}</span><span class="mut" style="font-size:12px;font-weight:700">{{it.kind}} · {{it.dur}}</span></span>
+<sc-if value="{{it.playing}}" hint-placeholder-val="{{ false }}"><span class="chip" style="background:#C2336A;color:#FFFFFF">En lecture</span></sc-if>
+</button>
+</sc-for>
+<p class="mut" style="font-size:12px;font-weight:700;line-height:17px">Contenus relus par l'équipe de votre maternité. Ils ne remplacent pas les conseils de vos professionnels de santé.</p>
+</section>
+
+</main>
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const curTab = 'Ressources.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === curTab ? '#C2336A' : '#7A5A6C', bg: t[1] === curTab ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const D = { p: 'M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z', a: 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6', d: 'M5 19c0-9 6-14 14-14 0 8-5 14-14 14zM5 19l8-8', r: 'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z', c: 'M3 10l9-6 9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18' };
+    const K = { p: ['Podcast', '#FCE4EC', '#9C2356'], a: ['Article', '#FFEBDD', '#8A3B12'], d: ['Diététique', '#E2F3EE', '#1D6152'], r: ['Relaxation', '#EFEAFB', '#553A99'], c: ['Démarches', '#FFEBDD', '#8A3B12'] };
+    const ALL = [
+      ['p1', 'p', 'Le 6e mois, semaine après semaine', '18 min', 1],
+      ['r1', 'r', 'Respiration guidée pour se détendre', '10 min', 1],
+      ['d1', 'd', 'Diabète gestationnel : composer ses repas', '6 min de lecture', 0],
+      ['a1', 'a', 'Comprendre ses échographies', '5 min de lecture', 0],
+      ['d2', 'd', 'Idées de collations équilibrées', 'Fiche pratique', 0],
+      ['p2', 'p', 'Préparer la naissance à deux', '24 min', 1],
+      ['a2', 'a', 'La vaccination pendant la grossesse', '4 min de lecture', 0],
+      ['d3', 'd', 'Toxoplasmose : précautions alimentaires', '4 min de lecture', 0],
+      ['r2', 'r', 'Détente avant le coucher', '15 min', 1],
+      ['d4', 'd', 'Le fer dans l\u2019alimentation', '4 min de lecture', 0],
+      ['r3', 'r', 'Étirements doux de grossesse (vidéo)', '12 min', 1],
+      ['c1', 'c', 'Déclarer sa grossesse à la CAF et à l\u2019Assurance maladie', 'Fiche pratique', 0],
+      ['c2', 'c', 'Prime à la naissance : conditions et demande', 'Fiche pratique', 0],
+      ['c3', 'c', 'Congé maternité : durée et indemnités', 'Fiche pratique', 0],
+      ['c4', 'c', 'Congé paternité et d\u2019accueil de l\u2019enfant', 'Fiche pratique', 0],
+      ['c5', 'c', 'Congé parental et PreParE', 'Fiche pratique', 0],
+      ['a3', 'a', 'Les examens du 3e trimestre', '6 min de lecture', 0]
+    ];
+    const f = s.f || 'all';
+    const cur = s.cur || 'p1';
+    const items = ALL.filter(x => f === 'all' || x[1] === f).map(x => ({ t: x[2], dur: x[3], kind: K[x[1]][0], bg: K[x[1]][1], fg: K[x[1]][2], d: D[x[1]], playing: x[0] === cur && x[4] === 1, open: () => { if (x[4]) this.setState({ cur: x[0], play: true }); } }));
+    const filters = [['all', 'Tout'], ['p', 'Podcasts'], ['a', 'Articles'], ['d', 'Diététique'], ['r', 'Relaxation'], ['c', 'Démarches CAF']].map(x => ({ label: x[1], on: f === x[0], bg: f === x[0] ? '#3D1F33' : '#FFFFFF', fg: f === x[0] ? '#FFFFFF' : '#3D1F33', bd: f === x[0] ? '#3D1F33' : '#EBCFDB', pick: () => this.setState({ f: x[0] }) }));
+    const c = ALL.find(x => x[0] === cur);
+    const play = !!s.play;
+    return { tabs, items, filters,
+      now: { t: c[2], dur: c[3], kind: K[c[1]][0], d: D[c[1]] }, prog: play ? '38%' : '12%', pos: play ? '6:51' : '2:10',
+      playLbl: play ? 'Pause' : 'Lecture', playD: play ? 'M7 5h3v14H7zM14 5h3v14h-3z' : 'M8 5l11 7-11 7z', toggle: () => this.setState({ play: !play }),
+      goDiet: () => this.setState({ f: 'd' }), goRelax: () => this.setState({ f: 'r' }), goCaf: () => this.setState({ f: 'c' }) };
+  }
+}
+</script>
+</body>
+</html>

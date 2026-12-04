@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Madeline — Planning de grossesse</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bp{background:#C2336A;color:#FFFFFF}.bp:hover{background:#A82A5B;color:#FFFFFF}
+.bs{background:#FCE4EC;color:#9C2356}.bg{background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.ico{flex:none;width:40px;height:40px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12px;line-height:17px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.seg{flex:1;min-height:40px;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.sw{width:48px;height:28px;border-radius:999px;border:0;padding:3px;cursor:pointer;display:flex;flex:none}
+.sw span{width:22px;height:22px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.slot{min-height:52px;border-radius:16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-align:left;padding:0 14px;display:flex;align-items:center;justify-content:space-between}
+</style>
+</helmet>
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden;position:relative">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+
+<header class="row">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><p class="mut" style="font-size:12px;font-weight:800">MODULE 1</p><h1 class="serif" style="font-size:24px;font-weight:700;line-height:30px">Mon planning</h1></div>
+</header>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<div class="row" style="justify-content:space-between">
+<div><p class="mut" style="font-size:12px;font-weight:700">Date prévue d'accouchement</p><p style="font-size:17px;font-weight:800">1er mars 2027</p></div>
+<button class="btn bg" style="min-height:40px">Modifier</button>
+</div>
+<div style="position:relative;height:30px" aria-label="Frise de la grossesse : 26 semaines sur 41">
+<div style="position:absolute;left:0;right:0;top:12px;height:8px;display:flex;gap:3px">
+<span style="flex:14;border-radius:999px 0 0 999px;background:#F3C6D7"></span><span style="flex:14;background:#E89AB8"></span><span style="flex:13;border-radius:0 999px 999px 0;background:#F7EEF2"></span>
+</div>
+<span style="position:absolute;left:63%;top:4px;width:22px;height:22px;margin-left:-11px;border-radius:999px;background:#C2336A;border:3px solid #FFFFFF;box-sizing:border-box;box-shadow:0 2px 6px rgba(194,51,106,.35)"></span>
+</div>
+<div class="row mut" style="justify-content:space-between;font-size:11px;font-weight:800"><span>1er trim.</span><span>2e trim. · vous êtes ici (26 SA)</span><span>3e trim.</span></div>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 1.5px #E3D9F7">
+<div class="row" style="justify-content:space-between;gap:8px"><span class="chip c-ia"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>Planning proposé par l'IA</span></div>
+<p class="mut" style="font-size:13px;line-height:19px;font-weight:600">D'après votre dossier (diabète gestationnel, Rhésus négatif) et les recommandations applicables :</p>
+<sc-for list="{{sugs}}" as="s" hint-placeholder-count="2">
+<div style="background:#FBF8FE;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<p style="font-weight:800;font-size:14px">{{s.t}}</p>
+<p class="mut" style="font-size:12px;line-height:17px;font-weight:600">{{s.why}}</p>
+<sc-if value="{{s.pending}}" hint-placeholder-val="{{ true }}"><div class="row" style="gap:8px"><button class="btn bp" style="min-height:40px" onClick="{{s.accept}}">{{s.cta}}</button><button class="btn bg" style="min-height:40px" onClick="{{s.dismiss}}">Ignorer</button></div></sc-if>
+<sc-if value="{{s.accepted}}" hint-placeholder-val="{{ false }}"><span class="chip c-ok" style="align-self:flex-start">{{s.okLabel}}</span></sc-if>
+<sc-if value="{{s.dismissed}}" hint-placeholder-val="{{ false }}"><span class="chip c-mu" style="align-self:flex-start">Ignoré · reste visible par votre sage-femme</span></sc-if>
+</div>
+</sc-for>
+<p class="note">Le calendrier prescrit par votre équipe n'est jamais modifié automatiquement : ces propositions sont à valider avec votre sage-femme.</p>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<h2 class="h2">Étapes du suivi</h2>
+<div class="row" role="tablist" aria-label="Trimestre" style="gap:6px;background:#FFFFFF;border-radius:999px;padding:4px">
+<sc-for list="{{tris}}" as="t" hint-placeholder-count="3">
+<button class="seg" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+<div class="card" style="padding:4px 16px">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="5">
+<div class="row" style="align-items:flex-start;padding:12px 0;border-bottom:1px solid #F5E6EC">
+<span class="ico" style="background: {{e.bg}}; color: {{e.fg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{e.d}}"></path></svg></span>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0">
+<p style="font-weight:800;font-size:14px;line-height:19px">{{e.t}}</p>
+<p class="mut" style="font-size:12px;font-weight:600">{{e.w}}</p>
+<div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip {{e.cls}}">{{e.st}}</span><span class="chip c-mu">{{e.type}}</span></div>
+<sc-if value="{{e.cta}}" hint-placeholder-val="{{ false }}"><button class="btn bs" style="min-height:40px;align-self:flex-start;margin-top:4px" onClick="{{e.book}}">Prendre rendez-vous</button></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:4px">
+<h2 class="h2" style="margin-bottom:6px">Rappels et notifications</h2>
+<sc-for list="{{notifs}}" as="n" hint-placeholder-count="4">
+<div class="row" style="justify-content:space-between;min-height:48px">
+<span style="font-weight:700;font-size:14px">{{n.label}}</span>
+<button class="sw" aria-label="{{n.label}}" aria-pressed="{{n.on}}" onClick="{{n.toggle}}" style="background: {{n.track}}; justify-content: {{n.pos}}"><span></span></button>
+</div>
+</sc-for>
+</section>
+
+</main>
+
+<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(61,31,51,.38);display:flex;align-items:flex-end;z-index:5">
+<div role="dialog" aria-label="Prendre rendez-vous" style="width:100%;background:#FFF5F7;border-radius:28px 28px 0 0;padding:20px 20px 28px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Prendre rendez-vous</h2><button class="ib" aria-label="Fermer" onClick="{{closeSheet}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<p style="font-weight:800;font-size:15px">{{sheetTitle}}</p>
+<span class="chip c-ia" style="align-self:flex-start">Créneaux proposés selon votre planning</span>
+<sc-for list="{{slots}}" as="sl" hint-placeholder-count="3">
+<button class="slot" onClick="{{sl.pick}}" style="background: {{sl.bg}}; color: {{sl.fg}}; border: 1.5px solid {{sl.bd}}">{{sl.label}}<span style="font-size:12px">{{sl.where}}</span></button>
+</sc-for>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><p class="note" style="background:#E2F3EE;color:#1D6152;font-weight:700">Demande envoyée. Le rendez-vous sera ajouté après confirmation par le cabinet.</p></sc-if>
+<button class="btn bp" onClick="{{send}}">Envoyer la demande</button>
+</div>
+</div>
+</sc-if>
+
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cur = 'Planning.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === cur ? '#C2336A' : '#7A5A6C', bg: t[1] === cur ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const tri = s.tri || 'T2';
+    const I = { c: 'M5 21v-1a7 7 0 0 1 14 0v1M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', e: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z', b: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3', v: 'M18 2l4 4M15 5l4 4M17 7l-9 9-4 1 1-4 9-9M8 16l-3 3' };
+    const TYPE = { c: ['Consultation', '#FCE4EC', '#9C2356'], e: ['Échographie', '#FFEBDD', '#8A3B12'], b: ['Biologie', '#EFEAFB', '#553A99'], v: ['Vaccination', '#E2F3EE', '#1D6152'] };
+    const ST = { ok: ['Réalisé', 'c-ok'], cf: ['Confirmé', 'c-ok'], pr: ['Prescrit', 'c-pr'], ap: ['À planifier', 'c-al'], ia: ['Semble manquer · IA', 'c-ia'], di: ['À aborder en consultation', 'c-mu'] };
+    const DATA = {
+      T1: [['Consultation de déclaration de grossesse', '27 juil. 2026 · 9 SA', 'c', 'ok'], ['Bilan biologique initial (groupe, RAI, sérologies)', '27 juil. 2026', 'b', 'ok'], ['Échographie du 1er trimestre (11–13 SA + 6 j)', '21 août 2026 · 12 SA + 4 j', 'e', 'ok'], ['Entretien prénatal précoce', '2 sept. 2026', 'c', 'ok']],
+      T2: [['Consultation du 5e mois', '22 oct. 2026', 'c', 'ok'], ['Échographie du 2e trimestre (20–25 SA)', '29 oct. 2026 · 22 SA + 3 j', 'e', 'ok'], ['HGPO 75 g (24–28 SA)', '16 nov. 2026 · 25 SA', 'b', 'ok'], ['Sérologie toxoplasmose mensuelle', 'Novembre · non retrouvée dans le dossier', 'b', 'ia', 1], ['Consultation du 6e mois', 'Mer. 2 déc. 2026 · 10 h 30', 'c', 'cf'], ['Vaccination contre la coqueluche', 'Recommandée entre 20 et 36 SA', 'v', 'di']],
+      T3: [['Injection anti-D', 'Mer. 9 déc. 2026 · 28 SA + 4 j', 'b', 'pr'], ['Consultation du 7e mois', 'Fin décembre 2026', 'c', 'ap', 1], ['Échographie du 3e trimestre (30–35 SA)', 'Entre le 4 et le 18 janv. 2027', 'e', 'ap', 1], ['Consultation d\u2019anesthésie', '8e mois', 'c', 'ap', 1], ['Prélèvement vaginal (streptocoque B)', 'Entre 34 et 38 SA', 'b', 'pr'], ['Consultations des 8e et 9e mois', 'Février 2027', 'c', 'ap', 1]]
+    };
+    const events = DATA[tri].map(r => ({ t: r[0], w: r[1], d: I[r[2]], type: TYPE[r[2]][0], bg: TYPE[r[2]][1], fg: TYPE[r[2]][2], st: ST[r[3]][0], cls: ST[r[3]][1], cta: !!r[4], book: () => this.setState({ sheet: r[0], slot: 0, sent: false }) }));
+    const tris = [['T1', '1er trim.'], ['T2', '2e trim.'], ['T3', '3e trim.']].map(t => ({ label: t[1], on: tri === t[0], bg: tri === t[0] ? '#C2336A' : 'transparent', fg: tri === t[0] ? '#FFFFFF' : '#5E4352', pick: () => this.setState({ tri: t[0] }) }));
+    const sg = s.sg || {};
+    const sugs = [
+      { id: 'a', t: 'Réserver l\u2019échographie du 3e trimestre entre le 4 et le 18 janv.', why: 'Créneau correspondant à 32–34 SA, compatible avec vos autres rendez-vous.', cta: 'Ajouter à mon agenda', okLabel: 'Ajouté à votre agenda personnel' },
+      { id: 'b', t: 'Aborder la vaccination contre la coqueluche le 2 déc.', why: 'Recommandée à chaque grossesse entre 20 et 36 SA. Aucune vaccination enregistrée.', cta: 'Ajouter à mes questions', okLabel: 'Ajouté aux questions pour le 2 déc.' }
+    ].map(x => Object.assign({}, x, { pending: !sg[x.id], accepted: sg[x.id] === 'ok', dismissed: sg[x.id] === 'no',
+      accept: () => this.setState({ sg: Object.assign({}, sg, { [x.id]: 'ok' }) }), dismiss: () => this.setState({ sg: Object.assign({}, sg, { [x.id]: 'no' }) }) }));
+    const nf = s.nf || { a: true, b: true, c: true, d: true };
+    const notifs = [['a', 'Consultations'], ['b', 'Échographies'], ['c', 'Examens biologiques'], ['d', 'Vaccinations et examens recommandés']].map(n => ({ label: n[1], on: !!nf[n[0]], track: nf[n[0]] ? '#C2336A' : '#E5D3DB', pos: nf[n[0]] ? 'flex-end' : 'flex-start', toggle: () => this.setState({ nf: Object.assign({}, nf, { [n[0]]: !nf[n[0]] }) }) }));
+    const slot = s.slot || 0;
+    const slots = [['Lun. 4 janv. · 9 h 15', 'Cabinet d\u2019échographie'], ['Jeu. 7 janv. · 14 h 00', 'Maternité'], ['Mar. 12 janv. · 11 h 30', 'Cabinet d\u2019échographie']].map((x, i) => ({ label: x[0], where: x[1], bg: slot === i ? '#C2336A' : '#FFFFFF', fg: slot === i ? '#FFFFFF' : '#3D1F33', bd: slot === i ? '#C2336A' : '#EBCFDB', pick: () => this.setState({ slot: i, sent: false }) }));
+    return { tabs, tris, events, sugs, notifs, slots, sheet: !!s.sheet, sheetTitle: s.sheet || '', sent: !!s.sent,
+      closeSheet: () => this.setState({ sheet: null }), send: () => this.setState({ sent: true }) };
+  }
+}
+</script>
+</body>
+</html>

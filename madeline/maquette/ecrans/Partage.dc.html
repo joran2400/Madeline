@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Madeline — Partage par QR code</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ok{background:#E2F3EE;color:#1D6152}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bs{background:#FCE4EC;color:#9C2356}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.seg{flex:1;min-height:44px;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.qr{display:grid;grid-template-columns:repeat(25,8px);grid-auto-rows:8px;width:200px;height:200px}
+.scope{display:flex;align-items:center;gap:12px;min-height:48px;border:0;background:transparent;font:inherit;color:#3D1F33;cursor:pointer;width:100%;text-align:left;padding:0;border-bottom:1px solid #F5E6EC}
+.box{width:24px;height:24px;border-radius:8px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF;flex:none}
+.dur{flex:1;min-height:40px;border-radius:999px;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+
+<header class="row">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><h1 class="serif" style="font-size:24px;font-weight:700;line-height:30px">Partager mon dossier</h1><p class="mut" style="font-size:12px;font-weight:700">Le professionnel scanne le QR code</p></div>
+</header>
+
+<div class="row" role="tablist" aria-label="Professionnel" style="gap:4px;background:#FFFFFF;border-radius:999px;padding:4px">
+<sc-for list="{{pros}}" as="p" hint-placeholder-count="3">
+<button class="seg" role="tab" aria-selected="{{p.on}}" onClick="{{p.pick}}" style="background: {{p.bg}}; color: {{p.fg}}">{{p.label}}</button>
+</sc-for>
+</div>
+
+<section class="card" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px">
+<div style="padding:14px;border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 2px #F3C6D7">
+<div class="qr" role="img" aria-label="QR code de partage pour : {{proName}}">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="625"><span style="background: {{c.b}}"></span></sc-for>
+</div>
+</div>
+<p style="font-size:18px;font-weight:800;letter-spacing:.12em">{{code}}</p>
+<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:center"><span class="chip c-ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>Accès sécurisé</span><span class="chip" style="background:#FCE4EC;color:#9C2356">{{expire}}</span></div>
+<p class="mut" style="font-size:12.5px;line-height:18px;font-weight:700;text-align:center">{{proName}} verra uniquement les {{nSel}} catégories cochées ci-dessous. Le QR code est valable 24 h.</p>
+<button class="btn bs" onClick="{{regen}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"></path></svg>Générer un nouveau code</button>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:4px">
+<h2 class="h2" style="margin-bottom:6px">Informations partagées</h2>
+<sc-for list="{{scopes}}" as="sc" hint-placeholder-count="7">
+<button class="scope" role="checkbox" aria-checked="{{sc.on}}" onClick="{{sc.toggle}}">
+<span class="box" style="background: {{sc.bg}}; border: 2px solid {{sc.bd}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-weight:800;font-size:14px">{{sc.t}}</span><span class="mut" style="font-size:12px;font-weight:600">{{sc.sub}}</span></span>
+</button>
+</sc-for>
+</section>
+
+</main>
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const curTab = 'Main.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === curTab ? '#C2336A' : '#7A5A6C', bg: t[1] === curTab ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const SC = [['c1', 'Comptes rendus médicaux', 'Consultations, diabétologie'], ['c2', 'Résultats d\u2019analyses', 'Biologie de la grossesse'], ['c3', 'Échographies et mesures', 'Images et biométries'], ['c4', 'Ordonnances et traitements', 'Prescriptions, médicaments'], ['c5', 'Glycémies', 'Mesures et synthèses'], ['c6', 'Planning et rendez-vous', 'Examens réalisés et à venir'], ['c7', 'Contexte clinique utile', 'Terme, groupe sanguin, diabète']];
+    const DEF = { sf: ['c1','c2','c3','c4','c5','c6','c7'], bio: ['c2','c4','c7'], ph: ['c4','c7'] };
+    const pro = s.pro || 'sf';
+    const sel = s.sel || DEF[pro];
+    const pros = [['sf', 'Sage-femme'], ['bio', 'Biologiste'], ['ph', 'Pharmacien']].map(p => ({ label: p[1], on: pro === p[0], bg: pro === p[0] ? '#C2336A' : 'transparent', fg: pro === p[0] ? '#FFFFFF' : '#5E4352', pick: () => this.setState({ pro: p[0], sel: DEF[p[0]] }) }));
+    const scopes = SC.map(c => { const on = sel.indexOf(c[0]) >= 0; return { t: c[1], sub: c[2], on, bg: on ? '#C2336A' : '#FFFFFF', bd: on ? '#C2336A' : '#D9B8C7', toggle: () => this.setState({ sel: on ? sel.filter(x => x !== c[0]) : sel.concat([c[0]]) }) }; });
+    const dur = s.dur || 'd1';
+    const durs = [['d1', '24 h', 'Expire dans 24 h'], ['d7', '7 jours', 'Expire dans 7 jours'], ['once', 'Une consultation', 'Valable pour une consultation']].map(d => ({ label: d[1], on: dur === d[0], bg: dur === d[0] ? '#3D1F33' : '#FFFFFF', fg: dur === d[0] ? '#FFFFFF' : '#3D1F33', bd: dur === d[0] ? '#3D1F33' : '#EBCFDB', pick: () => this.setState({ dur: d[0] }) }));
+    const expire = 'Valable 24 h';
+    let seed = 7 + (s.n || 0) * 131 + sel.join('').length * 17 + pro.length * 29 + dur.length * 3;
+    const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const N = 25, D = '#3D1F33', L = '#FFFFFF';
+    const finder = (r, c) => { const f = (r0, c0) => { const y = r - r0, x = c - c0; if (y < 0 || x < 0 || y > 6 || x > 6) return null; return (y === 0 || y === 6 || x === 0 || x === 6 || (y >= 2 && y <= 4 && x >= 2 && x <= 4)); }; let v = f(0, 0); if (v === null) v = f(0, 18); if (v === null) v = f(18, 0); return v; };
+    const cells = [];
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const fv = finder(r, c); let on;
+      if (fv !== null) on = fv;
+      else if ((r === 7 && c < 8) || (c === 7 && r < 8) || (r === 7 && c > 16) || (c === 17 && r < 8) || (r === 17 && c < 8) || (c === 7 && r > 16)) on = false;
+      else if (r === 6) on = c % 2 === 0; else if (c === 6) on = r % 2 === 0;
+      else on = rnd() > 0.52;
+      cells.push({ b: on ? D : L });
+    }
+    const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const code = 'MDL-' + [0,1,2].map(() => A[Math.floor(rnd() * A.length)]).join('') + '-' + [0,1,2].map(() => A[Math.floor(rnd() * A.length)]).join('');
+    const proName = { sf: 'Votre sage-femme', bio: 'Le biologiste', ph: 'Le pharmacien' }[pro];
+    return { tabs, pros, scopes, durs, cells, code, expire, proName, nSel: String(sel.length), regen: () => this.setState({ n: (s.n || 0) + 1 }) };
+  }
+}
+</script>
+</body>
+</html>

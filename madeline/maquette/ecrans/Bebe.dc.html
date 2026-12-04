@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Madeline — Développement du bébé</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12px;line-height:17px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.seg{flex:1;min-height:40px;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.stat{background:#FFF5F7;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.acc{border:0;background:transparent;font:inherit;color:#3D1F33;cursor:pointer;width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;text-align:left;font-weight:800;font-size:14px;padding:0}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{text-align:left;font-weight:800;color:#7A5A6C;padding:6px 4px;border-bottom:1px solid #F0DCE5}
+td{padding:9px 4px;border-bottom:1px solid #F5E6EC;font-weight:700}
+</style>
+</helmet>
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+
+<header class="row">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><p class="mut" style="font-size:12px;font-weight:800">MODULE 3</p><h1 class="serif" style="font-size:24px;font-weight:700;line-height:30px">Mon bébé</h1></div>
+</header>
+
+<section class="card" style="padding:12px;display:flex;flex-direction:column;gap:10px">
+<div style="height:200px;border-radius:14px;background:#2A1522;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+<svg width="300" height="190" viewBox="0 0 300 190" aria-hidden="true"><path d="M150 8L40 182h220z" fill="#4A2E3D"></path><path d="M150 8L70 150a90 40 0 0 0 160 0z" fill="#5C3A4C"></path><ellipse cx="150" cy="118" rx="46" ry="30" fill="#8C6577" fill-opacity="0.7"></ellipse><ellipse cx="128" cy="108" rx="20" ry="18" fill="#B08A9B" fill-opacity="0.7"></ellipse></svg>
+<span class="chip" style="position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#3D1F33">{{img.label}}</span>
+<span style="position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#F6E3EB;font-size:11.5px;font-weight:700">Image transmise par le cabinet d'échographie</span>
+</div>
+<div class="row" style="justify-content:space-between">
+<button class="ib" aria-label="Image précédente" onClick="{{prev}}" style="box-shadow:none;background:#FCE4EC;color:#9C2356"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<p style="font-size:13px;font-weight:800">{{img.sub}}</p>
+<button class="ib" aria-label="Image suivante" onClick="{{next}}" style="box-shadow:none;background:#FCE4EC;color:#9C2356"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Dernières estimations</h2><span class="chip c-ok">Mesures validées</span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<div class="stat"><span class="mut" style="font-size:12px;font-weight:700">Poids fœtal estimé</span><span class="serif" style="font-size:26px;font-weight:700;color:#9C2356">480 g</span></div>
+<div class="stat"><span class="mut" style="font-size:12px;font-weight:700">Taille estimée</span><span class="serif" style="font-size:26px;font-weight:700;color:#9C2356">28 cm</span></div>
+</div>
+<p class="mut" style="font-size:12px;font-weight:700">Source : compte rendu de l'échographie du 29 oct. 2026 (22 SA + 3 j). Prochaine mesure : échographie du 3e trimestre.</p>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">Courbe de croissance</h2>
+<div class="row" role="tablist" aria-label="Mesure" style="gap:4px;background:#FFF5F7;border-radius:999px;padding:4px">
+<sc-for list="{{ms}}" as="m" hint-placeholder-count="4">
+<button class="seg" role="tab" aria-selected="{{m.on}}" onClick="{{m.pick}}" style="background: {{m.bg}}; color: {{m.fg}}">{{m.k}}</button>
+</sc-for>
+</div>
+<p style="font-size:13px;font-weight:800">{{cur.name}} ({{cur.unit}})</p>
+<svg width="318" height="206" viewBox="0 0 318 206" role="img" aria-label="{{cur.aria}}" style="max-width:100%">
+<line x1="34" y1="172" x2="308" y2="172" stroke="#EBCFDB" stroke-width="1"></line>
+<line x1="34" y1="92" x2="308" y2="92" stroke="#F5E6EC" stroke-width="1" stroke-dasharray="3 4"></line>
+<line x1="34" y1="12" x2="308" y2="12" stroke="#F5E6EC" stroke-width="1" stroke-dasharray="3 4"></line>
+<polygon points="{{band}}" fill="#F8D3E0" fill-opacity="0.75"></polygon>
+<polyline points="{{mid}}" fill="none" stroke="#E89AB8" stroke-width="1.5" stroke-dasharray="4 4"></polyline>
+<line x1="{{nowX}}" y1="10" x2="{{nowX}}" y2="172" stroke="#553A99" stroke-width="1.5" stroke-dasharray="2 3"></line>
+<text x="{{nowX}}" y="200" text-anchor="middle" font-size="10" font-weight="800" fill="#553A99" font-family="Nunito, sans-serif">auj.</text>
+<polyline points="{{line}}" fill="none" stroke="#C2336A" stroke-width="2.5"></polyline>
+<path d="{{dots}}" fill="#C2336A" stroke="#FFFFFF" stroke-width="2"></path>
+<text x="30" y="16" text-anchor="end" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">{{cur.top}}</text>
+<text x="30" y="96" text-anchor="end" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">{{cur.half}}</text>
+<text x="30" y="175" text-anchor="end" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">0</text>
+<text x="34" y="188" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">12</text>
+<text x="112" y="188" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">20</text>
+<text x="191" y="188" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">28</text>
+<text x="269" y="188" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">36</text>
+<text x="308" y="188" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">SA</text>
+</svg>
+<div class="row" style="gap:14px;flex-wrap:wrap;font-size:11.5px;font-weight:700" aria-hidden="true">
+<span class="row" style="gap:6px"><span style="width:14px;height:10px;border-radius:3px;background:#F8D3E0"></span>Zone de référence (10e–90e perc.)</span>
+<span class="row" style="gap:6px"><span style="width:10px;height:10px;border-radius:999px;background:#C2336A"></span>Mesures de vos échos</span>
+</div>
+<p class="note">Courbes de référence utilisées par votre maternité. Aucune estimation n'est calculée à partir d'une image : seules les mesures validées des comptes rendus sont affichées.</p>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:8px">
+<h2 class="h2">Historique des mesures</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th scope="col">Écho</th><th scope="col">Terme</th><th scope="col">PC</th><th scope="col">PA</th><th scope="col">LF</th><th scope="col">EPF</th></tr></thead>
+<tbody>
+<tr><td>29 oct.</td><td>22+3</td><td>200</td><td>175</td><td>38</td><td>480 g</td></tr>
+<tr><td>21 août</td><td>12+4</td><td>78</td><td>60</td><td>9</td><td>—</td></tr>
+<tr><td style="color:#7A5A6C">Janv.</td><td style="color:#7A5A6C">32–34</td><td colspan="4" style="color:#7A5A6C">Échographie du 3e trimestre à venir</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mut" style="font-size:11.5px;font-weight:700">Mesures en mm, extraites automatiquement des comptes rendus.</p>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:4px">
+<div class="row" style="justify-content:space-between;margin-bottom:4px"><h2 class="h2">Comprendre mon compte rendu</h2></div>
+<span class="chip c-ia" style="align-self:flex-start;margin-bottom:6px">Explications IA · sources validées</span>
+<sc-for list="{{faq}}" as="q" hint-placeholder-count="4">
+<div style="border-bottom:1px solid #F5E6EC">
+<button class="acc" aria-expanded="{{q.open}}" onClick="{{q.toggle}}">{{q.t}}<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="transform: {{q.rot}}"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size:13px;line-height:19px;font-weight:600;padding-bottom:12px">{{q.a}}</p></sc-if>
+</div>
+</sc-for>
+<p class="mut" style="font-size:11.5px;font-weight:700;margin-top:8px">Pour toute question sur votre compte rendu, parlez-en à votre sage-femme ou à votre médecin.</p>
+</section>
+
+</main>
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const curTab = 'Bebe.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === curTab ? '#C2336A' : '#7A5A6C', bg: t[1] === curTab ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const SA = [12, 16, 20, 24, 28, 32, 36, 40];
+    const M = {
+      PC: { name: 'Périmètre crânien', unit: 'mm', max: 380, lo: [65,115,165,205,245,280,305,320], hi: [80,135,185,230,270,305,335,355], pts: [[12.57,78],[22.43,200]] },
+      PA: { name: 'Périmètre abdominal', unit: 'mm', max: 380, lo: [50,95,140,180,220,255,290,320], hi: [65,115,160,205,250,290,330,365], pts: [[12.57,60],[22.43,175]] },
+      LF: { name: 'Longueur fémorale', unit: 'mm', max: 85, lo: [6,18,30,40,49,57,64,70], hi: [10,23,35,46,55,63,71,78], pts: [[12.57,9],[22.43,38]] },
+      EPF: { name: 'Poids fœtal estimé', unit: 'g', max: 4000, lo: [10,90,290,560,950,1500,2300,2900], hi: [25,130,380,740,1250,1950,2900,3800], pts: [[22.43,480]] }
+    };
+    const k = s.m || 'EPF';
+    const m = M[k];
+    const X = w => (34 + (w - 12) / 28 * 274).toFixed(1);
+    const Y = v => (12 + (1 - v / m.max) * 160).toFixed(1);
+    const up = SA.map((w, i) => X(w) + ',' + Y(m.hi[i]));
+    const dn = SA.map((w, i) => X(w) + ',' + Y(m.lo[i])).reverse();
+    const band = up.concat(dn).join(' ');
+    const mid = SA.map((w, i) => X(w) + ',' + Y((m.lo[i] + m.hi[i]) / 2)).join(' ');
+    const line = m.pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' ');
+    const dots = m.pts.map(p => { const x = +X(p[0]), y = +Y(p[1]); return 'M' + (x - 5) + ' ' + y + 'a5 5 0 1 0 10 0a5 5 0 1 0 -10 0'; }).join('');
+    const cur = { name: m.name, unit: m.unit, top: String(m.max), half: String(m.max / 2), aria: m.name + ' : mesures de vos échographies placées dans la zone de référence' };
+    const ms = Object.keys(M).map(x => ({ k: x, on: x === k, bg: x === k ? '#C2336A' : 'transparent', fg: x === k ? '#FFFFFF' : '#5E4352', pick: () => this.setState({ m: x }) }));
+    const IMGS = [{ label: 'Écho T2 · 29 oct.', sub: 'Image 1 / 2 · 22 SA + 3 j' }, { label: 'Écho T1 · 21 août', sub: 'Image 2 / 2 · 12 SA + 4 j' }];
+    const ii = s.img || 0;
+    const op = s.op || {};
+    const faq = [
+      ['PC, PA, LF : que signifient ces mesures ?', 'Le périmètre crânien (PC), le périmètre abdominal (PA) et la longueur du fémur (LF) sont mesurés pendant l\u2019échographie. Ensemble, ils permettent de suivre la croissance de votre bébé.'],
+      ['Comment est calculé le poids fœtal estimé ?', 'L\u2019échographiste le calcule à partir des mesures (PC, PA, LF) avec une formule de référence. C\u2019est une estimation, avec une marge d\u2019erreur.'],
+      ['Que représente la zone rose de la courbe ?', 'Elle correspond à l\u2019intervalle habituel pour un terme donné, selon la courbe de référence de votre maternité.'],
+      ['Mon bébé est-il « dans la norme » ?', 'Seul le professionnel qui suit votre grossesse peut interpréter vos mesures. Madeline vous aide à les visualiser.']
+    ].map((q, i) => ({ t: q[0], a: q[1], open: !!op[i], rot: op[i] ? 'rotate(180deg)' : 'none', toggle: () => this.setState({ op: Object.assign({}, op, { [i]: !op[i] }) }) }));
+    return { tabs, ms, cur, band, mid, line, dots, nowX: X(26.3), img: IMGS[ii], faq,
+      prev: () => this.setState({ img: (ii + 1) % 2 }), next: () => this.setState({ img: (ii + 1) % 2 }) };
+  }
+}
+</script>
+</body>
+</html>

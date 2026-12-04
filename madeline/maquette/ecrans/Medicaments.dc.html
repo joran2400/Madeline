@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Madeline — Médicaments</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bp{background:#C2336A;color:#FFFFFF}.bp:hover{background:#A82A5B;color:#FFFFFF}
+.bs{background:#FCE4EC;color:#9C2356}.bg{background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.ico{flex:none;width:40px;height:40px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12px;line-height:17px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.seg{flex:1;min-height:40px;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.kv{display:grid;grid-template-columns:112px 1fr;gap:4px 10px;font-size:12.5px;line-height:17px}
+.kv dt{color:#7A5A6C;font-weight:700}.kv dd{margin:0;font-weight:700}
+.chk{width:30px;height:30px;border-radius:999px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF;flex:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+
+<header class="row">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><p class="mut" style="font-size:12px;font-weight:800">MODULE 5</p><h1 class="serif" style="font-size:24px;font-weight:700;line-height:30px">Mes médicaments</h1></div>
+<button class="ib" aria-label="Ajouter un médicament ou un complément" style="background:#C2336A;color:#FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</header>
+
+<section class="card" style="display:flex;flex-direction:column;gap:8px">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Rappels de prise</h2><span class="mut" style="font-size:12px;font-weight:800">Aujourd'hui</span></div>
+<sc-for list="{{doses}}" as="d" hint-placeholder-count="2">
+<div class="row" style="min-height:56px;border-bottom:1px solid #F5E6EC">
+<span style="width:52px;font-weight:800;font-size:14px;color:#9C2356">{{d.h}}</span>
+<div style="flex:1"><p style="font-weight:800;font-size:14px;text-decoration: {{d.deco}}">{{d.name}}</p><p class="mut" style="font-size:12px;font-weight:600">{{d.sub}}</p></div>
+<button class="chk" aria-label="Marquer comme pris : {{d.name}}" aria-pressed="{{d.done}}" onClick="{{d.toggle}}" style="border:2px solid {{d.ring}}; background: {{d.fill}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button>
+</div>
+</sc-for>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Vérifications</h2><span class="chip c-ia"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>IA pharmaceutique</span></div>
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="2">
+<article class="card" style="display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 1.5px {{c.ring}}">
+<div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip {{c.cls}}">{{c.status}}</span><span class="chip c-mu">{{c.kind}}</span></div>
+<p style="font-weight:800;font-size:15px;line-height:20px">{{c.t}}</p>
+<p class="mut" style="font-size:13px;line-height:19px;font-weight:600">{{c.txt}}</p>
+<sc-if value="{{c.open}}" hint-placeholder-val="{{ false }}">
+<dl class="kv" style="margin:0;background:#FFF8FA;border-radius:14px;padding:12px">
+<dt>Source</dt><dd>{{c.src}}</dd>
+<dt>Niveau de preuve</dt><dd>{{c.lvl}}</dd>
+<dt>Mise à jour</dt><dd>{{c.upd}}</dd>
+<dt>Conclusion</dt><dd>{{c.concl}}</dd>
+</dl>
+</sc-if>
+<div class="row" style="gap:8px;flex-wrap:wrap">
+<button class="btn bg" style="min-height:40px" aria-expanded="{{c.open}}" onClick="{{c.toggle}}">{{c.more}}</button>
+<a class="btn bs" style="min-height:40px" href="https://www.lecrat.fr">Fiche CRAT</a>
+</div>
+</article>
+</sc-for>
+<p class="note">L'IA s'appuie sur des sources de référence actualisées (CRAT, ANSM) et affiche leur niveau de preuve. Seul un professionnel valide les conclusions. Ne modifiez pas un traitement prescrit sans avis.</p>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:10px">
+<h2 class="h2">Mes traitements</h2>
+<div class="row" role="tablist" aria-label="Informations affichées" style="gap:4px;background:#FFF5F7;border-radius:999px;padding:4px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<button class="seg" role="tab" aria-selected="{{m.on}}" onClick="{{m.pick}}" style="background: {{m.bg}}; color: {{m.fg}}">{{m.label}}</button>
+</sc-for>
+</div>
+<sc-for list="{{meds}}" as="m" hint-placeholder-count="5">
+<div class="row" style="align-items:flex-start;padding:10px 0;border-bottom:1px solid #F5E6EC">
+<span class="ico" style="background: {{m.bg}}; color: {{m.fg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 7l7 7"></path></svg></span>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px">
+<div class="row" style="justify-content:space-between;gap:8px;align-items:flex-start"><p style="font-weight:800;font-size:14px;line-height:19px">{{m.n}}</p><span class="chip {{m.ocls}}">{{m.o}}</span></div>
+<p class="mut" style="font-size:12px;font-weight:600">{{m.pos}}</p>
+<p style="font-size:12px;font-weight:800;color: {{m.infoFg}}">{{m.info}}</p>
+</div>
+</div>
+</sc-for>
+<p class="mut" style="font-size:11.5px;font-weight:700">Informations issues du CRAT, à confirmer avec votre pharmacien ou votre sage-femme.</p>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:6px">
+<h2 class="h2" style="margin-bottom:4px">Historique des traitements</h2>
+<div class="row" style="justify-content:space-between;min-height:44px;border-bottom:1px solid #F5E6EC"><div><p style="font-weight:800;font-size:14px">Acide folique 0,4 mg</p><p class="mut" style="font-size:12px;font-weight:600">Juin → sept. 2026 · arrêté à 12 SA</p></div><span class="chip c-mu">Terminé</span></div>
+<div class="row" style="justify-content:space-between;min-height:44px"><div><p style="font-weight:800;font-size:14px">Paracétamol 1 g</p><p class="mut" style="font-size:12px;font-weight:600">3 prises ponctuelles en octobre</p></div><span class="chip c-mu">Ponctuel</span></div>
+</section>
+
+<a class="card row" href="https://www.lecrat.fr" style="text-decoration:none;color:#3D1F33;background:#EFEAFB">
+<span class="ico" style="background:#FFFFFF;color:#553A99"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:800;font-size:14px">CRAT — Centre de référence sur les agents tératogènes</span><span style="font-size:12px;font-weight:600;color:#553A99">Ressource spécialisée grossesse et allaitement</span></span>
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#553A99"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+</a>
+
+</main>
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const curTab = 'Main.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === curTab ? '#C2336A' : '#7A5A6C', bg: t[1] === curTab ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const dn = s.dn || {};
+    const doses = [['x', '14 h 00', 'Amoxicilline 1 g', '1 comprimé · prescrit · jour 1 sur 7'], ['f', '18 h 00', 'Sulfate ferreux 80 mg', '1 comprimé · prescrit'], ['a', '20 h 30', 'Alginate de sodium', 'Si besoin · au moins 2 h après le fer']].map(d => ({ h: d[1], name: d[2], sub: d[3], done: !!dn[d[0]], deco: dn[d[0]] ? 'line-through' : 'none', ring: dn[d[0]] ? '#1D6152' : '#D9B8C7', fill: dn[d[0]] ? '#1D6152' : '#FFFFFF', toggle: () => this.setState({ dn: Object.assign({}, dn, { [d[0]]: !dn[d[0]] }) }) }));
+    const op = s.op || { a: true };
+    const checks = [
+      { id: 'a', status: 'À vérifier par un professionnel', cls: 'c-al', ring: '#F6D9B0', kind: 'Selon le terme', t: 'Amoxicilline prescrite le 25 nov. à 26 SA', txt: 'Traitement d\u2019une infection urinaire (ECBU du 24 nov. positif). L\u2019amoxicilline est utilisable pendant la grossesse ; votre pharmacien vérifie le traitement avec l\u2019antibiogramme. Prenez-le jusqu\u2019au bout, même si vous allez mieux.', src: 'CRAT — fiche amoxicilline ; antibiogramme du laboratoire', lvl: 'Données CRAT rassurantes', upd: 'Consulté le 25 nov. 2026', concl: 'En attente de l\u2019avis de votre pharmacien' },
+      { id: 'b', status: 'Validé par votre pharmacien', cls: 'c-ok', ring: '#BFE3D8', kind: 'Interaction', t: 'Sulfate ferreux et alginate de sodium', txt: 'L\u2019alginate peut diminuer l\u2019absorption du fer lorsque les deux sont pris en même temps.', src: 'Thésaurus des interactions médicamenteuses (ANSM)', lvl: 'Précaution d\u2019emploi', upd: 'Consulté le 20 nov. 2026', concl: 'Prendre le fer au moins 2 h avant l\u2019alginate — validé le 20 nov. par [Pharmacien]' }
+    ].map(c => Object.assign({}, c, { open: !!op[c.id], more: op[c.id] ? 'Masquer les sources' : 'Voir sources et niveau de preuve', toggle: () => this.setState({ op: Object.assign({}, op, { [c.id]: !op[c.id] }) }) }));
+    const mode = s.mode || 'g';
+    const modes = [['g', 'Grossesse'], ['a', 'Allaitement']].map(m => ({ label: m[1], on: mode === m[0], bg: mode === m[0] ? '#C2336A' : 'transparent', fg: mode === m[0] ? '#FFFFFF' : '#5E4352', pick: () => this.setState({ mode: m[0] }) }));
+    const OK = '#1D6152', AL = '#7A4100';
+    const meds = [
+      ['Sulfate ferreux 80 mg', '1 comprimé par jour, le soir', 'Prescrit', 'c-pr', ['Utilisable pendant la grossesse', OK], ['Utilisable pendant l\u2019allaitement', OK]],
+      ['Vitamine D', 'Selon prescription', 'Prescrit', 'c-pr', ['Supplémentation selon prescription', OK], ['Utilisable pendant l\u2019allaitement', OK]],
+      ['Alginate de sodium', 'Si besoin, après les repas', 'Conseil officinal', 'c-mu', ['Utilisable pendant la grossesse', OK], ['Utilisable pendant l\u2019allaitement', OK]],
+      ['Paracétamol 1 g', 'Si besoin', 'Automédication', 'c-mu', ['Antalgique de référence pendant la grossesse', OK], ['Utilisable pendant l\u2019allaitement', OK]],
+      ['Amoxicilline 1 g', '3 fois par jour pendant 7 jours', 'Prescrit', 'c-pr', ['Utilisable pendant la grossesse', OK], ['Utilisable pendant l\u2019allaitement', OK]]
+    ].map(m => { const inf = mode === 'g' ? m[4] : m[5]; return { n: m[0], pos: m[1], o: m[2], ocls: m[3], info: inf[0], infoFg: inf[1], bg: m[3] === 'c-al' ? '#FFEFD9' : '#FCE4EC', fg: m[3] === 'c-al' ? '#7A4100' : '#9C2356' }; });
+    return { tabs, doses, checks, modes, meds };
+  }
+}
+</script>
+</body>
+</html>

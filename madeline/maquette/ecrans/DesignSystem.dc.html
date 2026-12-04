@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Madeline — Design system et règles IA</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:700}
+.card{background:#FFFFFF;border-radius:24px;padding:28px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08);display:flex;flex-direction:column;gap:18px;box-sizing:border-box}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;box-sizing:border-box}
+.mut{color:#7A5A6C}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.06em;color:#7A5A6C}
+.sw{display:flex;flex-direction:column;gap:8px}
+.sw span{height:72px;border-radius:16px}
+.sw p{font-size:13px;font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-weight:800;color:#7A5A6C;padding:10px;border-bottom:1.5px solid #F0DCE5}
+td{padding:12px 10px;border-bottom:1px solid #F5E6EC;font-weight:600;vertical-align:top;line-height:19px}
+td:first-child{font-weight:800}
+</style>
+</helmet>
+<div style="width:1440px;height:1880px;box-sizing:border-box;padding:64px;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;display:flex;flex-direction:column;gap:28px">
+
+<header style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px">
+<div><p class="serif" style="font-size:22px;font-style:italic;font-weight:500;color:#C2336A">Madeline</p><h1 class="serif" style="font-size:52px;font-weight:700;line-height:60px">Design system et règles IA</h1></div>
+<p class="mut" style="font-size:15px;font-weight:700;max-width:420px;line-height:22px;text-align:right">Référence de développement : couleurs, typographie, composants, statuts et garde-fous de l'IA.</p>
+</header>
+
+<div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px">
+
+<section class="card" style="grid-column:span 7">
+<h2 class="h2">Couleurs</h2>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px">
+<div class="sw"><span style="background:#C2336A"></span><p>Rose Madeline<br><span class="mut">#C2336A · actions</span></p></div>
+<div class="sw"><span style="background:#FCE4EC"></span><p>Rose poudré<br><span class="mut">#FCE4EC · surfaces</span></p></div>
+<div class="sw"><span style="background:#FFF5F7;box-shadow:inset 0 0 0 1px #F0DCE5"></span><p>Blush<br><span class="mut">#FFF5F7 · fond</span></p></div>
+<div class="sw"><span style="background:#3D1F33"></span><p>Prune<br><span class="mut">#3D1F33 · texte</span></p></div>
+<div class="sw"><span style="background:#7A5A6C"></span><p>Mauve<br><span class="mut">#7A5A6C · secondaire</span></p></div>
+<div class="sw"><span style="background:#EFEAFB"></span><p>Lavande<br><span class="mut">#EFEAFB / #553A99</span></p></div>
+<div class="sw"><span style="background:#FFEFD9"></span><p>Ambre<br><span class="mut">#FFEFD9 / #7A4100</span></p></div>
+<div class="sw"><span style="background:#E2F3EE"></span><p>Menthe<br><span class="mut">#E2F3EE / #1D6152</span></p></div>
+<div class="sw"><span style="background:#FFEBDD"></span><p>Pêche<br><span class="mut">#FFEBDD / #8A3B12</span></p></div>
+<div class="sw"><span style="background:#F3C6D7"></span><p>Rose doux<br><span class="mut">#F3C6D7 · accents</span></p></div>
+</div>
+<p class="mut" style="font-size:13px;font-weight:700">Tous les couples texte / fond respectent un contraste ≥ 4,5:1.</p>
+</section>
+
+<section class="card" style="grid-column:span 5">
+<h2 class="h2">Typographie</h2>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div><p class="lbl">TITRES · PLAYFAIR DISPLAY 700</p><p class="serif" style="font-size:36px;font-weight:700;line-height:42px">Bonjour Léa</p></div>
+<div><p class="lbl">MARQUE · PLAYFAIR DISPLAY ITALIQUE 500</p><p class="serif" style="font-size:24px;font-style:italic;font-weight:500;color:#C2336A">Madeline</p></div>
+<div><p class="lbl">TEXTE · NUNITO 600 / 800</p><p style="font-size:15px;font-weight:600;line-height:22px">Texte courant 14–15 px, libellés 12 px en 800, chiffres clés 18–26 px.</p></div>
+<div style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="serif" style="font-size:36px;font-weight:700">36</span><span class="serif" style="font-size:24px;font-weight:700">24</span><span class="serif" style="font-size:20px;font-weight:700">20</span><span style="font-size:15px;font-weight:800">15</span><span style="font-size:14px;font-weight:700">14</span><span style="font-size:12px;font-weight:800">12</span></div>
+</div>
+</section>
+
+<section class="card" style="grid-column:span 6">
+<h2 class="h2">Statuts</h2>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:14px;align-items:center"><span class="chip c-ia" style="min-width:190px;justify-content:center">Suggestion IA · à valider</span><p style="font-size:14px;font-weight:600">Proposition de l'IA. N'a aucun effet tant qu'une personne ne l'a pas acceptée.</p></div>
+<div style="display:flex;gap:14px;align-items:center"><span class="chip c-al" style="min-width:190px;justify-content:center">Alerte de surveillance</span><p style="font-size:14px;font-weight:600">Point à vérifier par un professionnel. Jamais un diagnostic ni une décision thérapeutique.</p></div>
+<div style="display:flex;gap:14px;align-items:center"><span class="chip c-ok" style="min-width:190px;justify-content:center">Validé par un professionnel</span><p style="font-size:14px;font-weight:600">Conclusion relue et validée, avec nom et date.</p></div>
+<div style="display:flex;gap:14px;align-items:center"><span class="chip c-pr" style="min-width:190px;justify-content:center">Prescrit</span><p style="font-size:14px;font-weight:600">Élément décidé par l'équipe soignante. L'IA ne peut pas le modifier.</p></div>
+<div style="display:flex;gap:14px;align-items:center"><span class="chip c-mu" style="min-width:190px;justify-content:center">Information</span><p style="font-size:14px;font-weight:600">Catégorie, origine, état neutre.</p></div>
+</div>
+</section>
+
+<section class="card" style="grid-column:span 6">
+<h2 class="h2">Composants</h2>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn" style="background:#C2336A;color:#FFFFFF">Bouton principal</button>
+<button class="btn" style="background:#FCE4EC;color:#9C2356">Bouton secondaire</button>
+<button class="btn" style="background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB">Bouton contour</button>
+</div>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+<span style="width:48px;height:28px;border-radius:999px;background:#C2336A;padding:3px;box-sizing:border-box;display:flex;justify-content:flex-end"><span style="width:22px;height:22px;border-radius:999px;background:#FFFFFF"></span></span>
+<span style="width:48px;height:28px;border-radius:999px;background:#E5D3DB;padding:3px;box-sizing:border-box;display:flex"><span style="width:22px;height:22px;border-radius:999px;background:#FFFFFF"></span></span>
+<span style="display:inline-flex;gap:4px;background:#FFF5F7;border-radius:999px;padding:4px"><span style="padding:9px 16px;border-radius:999px;background:#C2336A;color:#FFFFFF;font-weight:800;font-size:13px">Actif</span><span style="padding:9px 16px;border-radius:999px;color:#5E4352;font-weight:800;font-size:13px">Inactif</span></span>
+</div>
+<div style="background:#FFF5F7;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 0 1.5px #E3D9F7">
+<div style="display:flex;gap:6px"><span class="chip c-ia">IA d'organisation</span><span class="chip c-al">À vérifier</span></div>
+<p style="font-weight:800;font-size:15px">Carte IA : titre de la proposition</p>
+<p class="mut" style="font-size:13px;font-weight:600">Explication, source, puis actions accepter / ignorer.</p>
+</div>
+<p class="mut" style="font-size:13px;font-weight:700">Cibles tactiles ≥ 44 px · rayons 24 / 20 / 16 / 14 / pilule · espacements 4, 8, 12, 16, 20, 28 · écran mobile 390 × 844, marges 20.</p>
+</section>
+
+<section class="card" style="grid-column:span 12">
+<h2 class="h2">Les fonctions de l'IA et leurs garde-fous</h2>
+<table>
+<thead><tr><th scope="col" style="width:16%">Fonction</th><th scope="col" style="width:30%">Ce qu'elle fait</th><th scope="col" style="width:24%">Où</th><th scope="col">Garde-fou affiché</th></tr></thead>
+<tbody>
+<tr><td>IA d'organisation</td><td>Propose un planning personnalisé, repère un examen qui semble ne pas avoir été réalisé, aide à organiser les rendez-vous.</td><td>Module 1 · Accueil · Espace sage-femme</td><td>Ne modifie jamais seule un calendrier prescrit : chaque proposition est à valider.</td></tr>
+<tr><td>IA documentaire</td><td>Classe les documents, extrait les informations clés et les mesures échographiques, génère une synthèse chronologique, aide à retrouver une information.</td><td>Modules 2 et 3 · Espaces sage-femme et biologiste</td><td>Le document original fait foi. Croissance fœtale issue des seules mesures validées et courbes de référence, jamais d'une image.</td></tr>
+<tr><td>IA de suivi</td><td>Organise les glycémies, repère les tendances et les mesures au-dessus des objectifs définis par l'équipe, signale ce qui doit être vérifié.</td><td>Module 4 · Espace sage-femme</td><td>Alerte de surveillance, distincte de tout diagnostic ou décision thérapeutique.</td></tr>
+<tr><td>IA pharmaceutique</td><td>Repère interactions, traitements à vérifier selon le terme et associations à risque ; aide l'analyse pharmaceutique.</td><td>Module 5 · Espace pharmacien</td><td>Sources de référence actualisées (CRAT, ANSM) et niveau de preuve affichés ; conclusion validée par le pharmacien.</td></tr>
+<tr><td>IA de coordination</td><td>Prépare une synthèse pertinente pour la prochaine consultation.</td><td>Espace sage-femme · Module 4</td><td>Brouillon à relire, validé par le professionnel avant ajout au dossier.</td></tr>
+<tr><td>IA conversationnelle</td><td>Répond aux questions générales à partir de sources médicales fiables et oriente vers un professionnel si nécessaire.</td><td>Assistant patiente</td><td>Sources citées, aucun diagnostic, orientation vers le 15 ou la maternité en cas d'urgence.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="card" style="grid-column:span 12">
+<h2 class="h2">Partage par QR code : données visibles par espace</h2>
+<table>
+<thead><tr><th scope="col">Catégorie</th><th scope="col">Sage-femme</th><th scope="col">Biologiste médical</th><th scope="col">Pharmacien</th></tr></thead>
+<tbody>
+<tr><td>Comptes rendus, échographies et mesures</td><td><span class="chip c-ok">Par défaut</span></td><td><span class="chip c-mu">Si la patiente l'autorise</span></td><td><span class="chip c-mu">Si la patiente l'autorise</span></td></tr>
+<tr><td>Résultats d'analyses</td><td><span class="chip c-ok">Par défaut</span></td><td><span class="chip c-ok">Par défaut</span></td><td><span class="chip c-mu">Si la patiente l'autorise</span></td></tr>
+<tr><td>Ordonnances et traitements</td><td><span class="chip c-ok">Par défaut</span></td><td><span class="chip c-ok">Par défaut</span></td><td><span class="chip c-ok">Par défaut</span></td></tr>
+<tr><td>Glycémies, planning et rendez-vous</td><td><span class="chip c-ok">Par défaut</span></td><td><span class="chip c-mu">Si la patiente l'autorise</span></td><td><span class="chip c-mu">Si la patiente l'autorise</span></td></tr>
+<tr><td>Contexte clinique utile (terme, groupe, diabète)</td><td><span class="chip c-ok">Par défaut</span></td><td><span class="chip c-ok">Par défaut</span></td><td><span class="chip c-ok">Par défaut</span></td></tr>
+</tbody>
+</table>
+<p class="mut" style="font-size:13px;font-weight:700">Accès sécurisé, QR code valable 24 h.</p>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1880}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

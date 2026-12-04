@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Madeline Pro — Espace biologiste médical</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:20px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08);display:flex;flex-direction:column;gap:14px;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bp{background:#C2336A;color:#FFFFFF}.bp:hover{background:#A82A5B;color:#FFFFFF}
+.bg{background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12.5px;line-height:18px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.side{flex:1 1 240px;background:#3D1F33;color:#FFFFFF;padding:24px 16px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box}
+.content{flex:999 1 560px;min-width:0;padding:28px 32px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:12px;color:#F6E3EB;text-decoration:none;font-weight:700;font-size:14px}
+.nav a:hover{background:rgba(255,255,255,.08);color:#FFFFFF}
+.av{width:34px;height:34px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-weight:800;color:#7A5A6C;padding:8px;border-bottom:1px solid #F0DCE5;white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid #F5E6EC;font-weight:700;vertical-align:middle}
+.opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border-radius:16px;font:inherit;color:#3D1F33;cursor:pointer;text-align:left;width:100%;box-sizing:border-box}
+.dot{width:20px;height:20px;border-radius:999px;box-sizing:border-box;flex:none}
+.box{width:22px;height:22px;border-radius:7px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF;flex:none}
+.rc{display:flex;align-items:center;gap:10px;min-height:44px;border:0;background:transparent;font:inherit;font-weight:700;font-size:14px;color:#3D1F33;cursor:pointer;padding:0}
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ctx div{background:#FFF8FA;border-radius:14px;padding:12px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F5E6EC}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1240px;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33">
+
+<aside class="side" aria-label="Navigation espace biologiste">
+<div><p class="serif" style="font-size:24px;font-style:italic;font-weight:500;color:#F3C6D7">Madeline</p><p style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#E6C3D2">ESPACE BIOLOGISTE MÉDICAL</p></div>
+<nav class="nav">
+<a href="#prescriptions" style="background:#C2336A;color:#FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"></path></svg>Prescriptions</a>
+<a href="#transmission"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg>Transmission des résultats</a>
+<a href="#contexte"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"></path></svg>Contexte clinique</a>
+<a href="#signalements"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"></path></svg>Signalements</a>
+<a href="#fiabilite"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>Fiabilité du suivi</a>
+</nav>
+<div class="note" style="background:rgba(255,255,255,.08);color:#F6E3EB">Accès ouvert par le QR code de la patiente, limité aux données biologiques et au contexte autorisés.</div>
+</aside>
+
+<main class="content">
+<header class="row" style="justify-content:space-between;flex-wrap:wrap;gap:14px">
+<div class="row"><span class="av" style="width:56px;height:56px;font-size:18px;background:#FCE4EC;color:#9C2356">LM</span><div><h1 class="serif" style="font-size:30px;font-weight:700;line-height:36px">Léa Martin</h1><p class="mut" style="font-size:14px;font-weight:700">26 SA + 2 j · Laboratoire [Nom]</p></div></div>
+<div class="row" style="gap:8px;flex-wrap:wrap"><span class="chip c-ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>Accès par QR code · 24 h</span><span class="chip c-ok">Identité vérifiée</span></div>
+</header>
+
+<section class="card" id="prescriptions">
+<div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 class="h2">Prescriptions d'analyses</h2><span class="mut" style="font-size:13px;font-weight:800">Pertinentes pour la grossesse</span></div>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Analyse</th><th scope="col">Prescripteur</th><th scope="col">Prescrite le</th><th scope="col">Statut</th></tr></thead>
+<tbody>
+<tr><td>Sérologie toxoplasmose (mensuelle)</td><td>Sage-femme [Nom]</td><td>27/07</td><td><span class="chip c-ok">Résultat validé</span></td></tr>
+<tr><td>RAI avant injection anti-D</td><td>Sage-femme [Nom]</td><td>25/11</td><td><span class="chip c-ok">Résultat validé</span></td></tr>
+<tr><td>NFS de contrôle</td><td>Sage-femme [Nom]</td><td>25/11</td><td><span class="chip c-al">En cours</span></td></tr>
+<tr><td>NFS</td><td>Sage-femme [Nom]</td><td>10/11</td><td><span class="chip c-mu">Transmis le 16/11</span></td></tr>
+<tr><td>HGPO 75 g</td><td>Sage-femme [Nom]</td><td>10/11</td><td><span class="chip c-mu">Transmis le 16/11</span></td></tr>
+</tbody></table></div>
+</section>
+
+<div class="grid2">
+<section class="card" id="transmission">
+<h2 class="h2">Transmission sécurisée des résultats</h2>
+<div style="display:flex;flex-direction:column;gap:8px" role="radiogroup" aria-label="Résultat à transmettre">
+<sc-for list="{{res}}" as="r" hint-placeholder-count="2">
+<button class="opt" role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="background: {{r.bg}}; border: 1.5px solid {{r.bd}}">
+<span class="dot" style="border: 6px solid {{r.dot}}; background:#FFFFFF"></span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-weight:800;font-size:14px">{{r.t}}</span><span class="mut" style="font-size:12.5px;font-weight:700">{{r.v}}</span></span>
+<span class="chip {{r.cls}}">{{r.st}}</span>
+</button>
+</sc-for>
+</div>
+<p class="mut" style="font-size:12px;font-weight:800">Destinataires</p>
+<div class="row" style="gap:18px;flex-wrap:wrap">
+<sc-for list="{{dests}}" as="d" hint-placeholder-count="3">
+<button class="rc" role="checkbox" aria-checked="{{d.on}}" onClick="{{d.toggle}}"><span class="box" style="background: {{d.bg}}; border: 2px solid {{d.bd}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>{{d.label}}</button>
+</sc-for>
+</div>
+<button class="btn bp" style="align-self:flex-start" onClick="{{send}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>Transmettre de manière sécurisée</button>
+</section>
+
+<section class="card" id="contexte">
+<div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 class="h2">Contexte clinique utile</h2><span class="chip c-mu">Autorisé par la patiente</span></div>
+<div class="ctx">
+<div><p class="mut" style="font-size:12px;font-weight:700">Terme</p><p style="font-weight:800;font-size:15px">26 SA + 2 j</p></div>
+<div><p class="mut" style="font-size:12px;font-weight:700">Groupe sanguin</p><p style="font-weight:800;font-size:15px">O Rhésus négatif</p></div>
+<div><p class="mut" style="font-size:12px;font-weight:700">Injection anti-D</p><p style="font-weight:800;font-size:15px">Prescrite le 09/12 (28 SA)</p></div>
+<div><p class="mut" style="font-size:12px;font-weight:700">Toxoplasmose</p><p style="font-weight:800;font-size:15px">Non immunisée</p></div>
+<div><p class="mut" style="font-size:12px;font-weight:700">Diabète gestationnel</p><p style="font-weight:800;font-size:15px">Depuis le 16/11</p></div>
+<div><p class="mut" style="font-size:12px;font-weight:700">Traitement</p><p style="font-weight:800;font-size:15px">Sulfate ferreux 80 mg</p></div>
+</div>
+<p class="mut" style="font-size:12px;font-weight:700">Les comptes rendus de consultation et d'échographie ne sont pas partagés avec cet espace.</p>
+</section>
+
+<section class="card" id="signalements">
+<h2 class="h2">Signalements</h2>
+<p class="mut" style="font-size:13px;font-weight:600;line-height:19px">Résultats nécessitant une communication ou une vérification par l'équipe.</p>
+<sc-for list="{{sigs}}" as="g" hint-placeholder-count="2">
+<div style="background:#FFF8FA;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px">
+<div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip {{g.cls}}">{{g.st}}</span><span class="mut" style="font-size:12px;font-weight:700">{{g.when}}</span></div>
+<p style="font-weight:800;font-size:14px">{{g.t}}</p>
+<p class="mut" style="font-size:13px;font-weight:600;line-height:18px">{{g.txt}}</p>
+</div>
+</sc-for>
+<sc-if value="{{canSig}}" hint-placeholder-val="{{ true }}"><button class="btn bg" style="align-self:flex-start" onClick="{{signal}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"></path></svg>Signaler le résultat sélectionné</button></sc-if>
+</section>
+
+<section class="card" id="fiabilite">
+<div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 class="h2">Fiabilité du suivi biologique</h2><span class="chip c-ia">IA documentaire</span></div>
+<div class="chk"><span class="chip c-ok">OK</span><div><p style="font-weight:800;font-size:14px">Identité de la patiente vérifiée</p><p class="mut" style="font-size:12.5px;font-weight:600">Concordance QR code et dossier du laboratoire</p></div></div>
+<div class="chk"><span class="chip c-ok">OK</span><div><p style="font-weight:800;font-size:14px">Concordance prescription et prélèvements</p><p class="mut" style="font-size:12.5px;font-weight:600">3 analyses prescrites, 3 prélevées le 25/11</p></div></div>
+<div class="chk"><span class="chip c-ok">OK</span><div><p style="font-weight:800;font-size:14px">Terme renseigné au prélèvement</p><p class="mut" style="font-size:12.5px;font-weight:600">26 SA + 2 j</p></div></div>
+<div class="chk"><span class="chip c-ok">OK</span><div><p style="font-weight:800;font-size:14px">Résultats antérieurs disponibles</p><p class="mut" style="font-size:12.5px;font-weight:600">Hémoglobine : 11,4 g/dL (27/07) → 10,2 g/dL (16/11)</p></div></div>
+<div class="chk" style="border-bottom:0"><span class="chip c-al">À noter</span><div><p style="font-weight:800;font-size:14px">Sérologie toxoplasmose : aucun résultat début novembre</p><p class="mut" style="font-size:12.5px;font-weight:600">Écart signalé à la sage-femme par l'IA d'organisation</p></div></div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const sel = s.sel || 'toxo';
+    const sent = s.sent || {};
+    const R = [['toxo', 'Sérologie toxoplasmose · 25/11', 'IgG négatives, IgM négatives'], ['rai', 'RAI · 25/11', 'Recherche négative']];
+    const res = R.map(r => ({ t: r[1], v: r[2], on: sel === r[0], bg: sel === r[0] ? '#FFF5F7' : '#FFFFFF', bd: sel === r[0] ? '#C2336A' : '#EBCFDB', dot: sel === r[0] ? '#C2336A' : '#E5D3DB', st: sent[r[0]] ? 'Transmis · chiffré' : 'Validé · à transmettre', cls: sent[r[0]] ? 'c-ok' : 'c-pr', pick: () => this.setState({ sel: r[0] }) }));
+    const dd = s.dd || { sf: true, pt: true, db: false };
+    const dests = [['sf', 'Sage-femme'], ['pt', 'Patiente'], ['db', 'Diabétologue']].map(d => ({ label: d[1], on: !!dd[d[0]], bg: dd[d[0]] ? '#C2336A' : '#FFFFFF', bd: dd[d[0]] ? '#C2336A' : '#D9B8C7', toggle: () => this.setState({ dd: Object.assign({}, dd, { [d[0]]: !dd[d[0]] }) }) }));
+    const extra = s.sig ? [{ t: R.find(r => r[0] === s.sig)[1], txt: 'Signalé à la sage-femme pour vérification.', st: 'Signalé · en attente de lecture', cls: 'c-al', when: 'À l\u2019instant' }] : [];
+    const sigs = extra.concat([{ t: 'Hémoglobine 10,2 g/dL · NFS du 16/11', txt: 'Résultat nécessitant une communication. Lu par la sage-femme le 16/11 à 17 h 20.', st: 'Communiqué', cls: 'c-ok', when: '16/11 · 17 h 05' }]);
+    return { res, dests, sigs, canSig: !s.sig, signal: () => this.setState({ sig: sel }), send: () => this.setState({ sent: Object.assign({}, sent, { [sel]: true }) }) };
+  }
+}
+</script>
+</body>
+</html>

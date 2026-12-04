@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Madeline — Dossier médical</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bp{background:#C2336A;color:#FFFFFF}.bp:hover{background:#A82A5B;color:#FFFFFF}
+.bs{background:#FCE4EC;color:#9C2356}.bg{background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.ico{flex:none;width:40px;height:40px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12px;line-height:17px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.fchip{flex:none;min-height:38px;padding:0 14px;border-radius:999px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.doc{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;box-sizing:border-box;padding:12px 14px}
+.field{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1.5px solid #EBCFDB;border-radius:999px;padding:0 16px;min-height:48px}
+.field input{border:0;outline:0;font:inherit;font-size:14px;flex:1;background:transparent;color:#3D1F33}
+</style>
+</helmet>
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden;position:relative">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+
+<header class="row">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><p class="mut" style="font-size:12px;font-weight:800">MODULE 2</p><h1 class="serif" style="font-size:24px;font-weight:700;line-height:30px">Mon dossier</h1></div>
+<button class="ib" aria-label="Ajouter un document" style="background:#C2336A;color:#FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</header>
+
+<label class="field"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#7A5A6C"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden">Rechercher dans mon dossier</span><input type="search" placeholder="Rechercher : hémoglobine, écho T2…"></label>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px;box-shadow:0 0 0 1.5px #E3D9F7">
+<div class="row" style="justify-content:space-between"><span class="chip c-ia"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>IA documentaire</span><span class="mut" style="font-size:12px;font-weight:700">12 documents</span></div>
+<p style="font-weight:800;font-size:15px">Synthèse chronologique de mon suivi</p>
+<sc-if value="{{noSyn}}" hint-placeholder-val="{{ true }}"><button class="btn bp" onClick="{{gen}}">Générer la synthèse</button></sc-if>
+<sc-if value="{{syn}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:0">
+<sc-for list="{{timeline}}" as="l" hint-placeholder-count="5">
+<div class="row" style="align-items:stretch;gap:10px">
+<div style="display:flex;flex-direction:column;align-items:center;width:14px;flex:none"><span style="width:10px;height:10px;border-radius:999px;background: {{l.dot}};margin-top:4px;flex:none"></span><span style="flex:1;width:2px;background:#F3D9E4"></span></div>
+<div style="flex:1;padding-bottom:12px;display:flex;flex-direction:column;gap:3px"><p style="font-size:12px;font-weight:800;color:#9C2356">{{l.when}}</p><p style="font-size:13px;line-height:18px;font-weight:600">{{l.txt}}</p><p class="mut" style="font-size:11.5px;font-weight:700">Source : {{l.src}}</p></div>
+</div>
+</sc-for>
+</div>
+<p class="note">Synthèse générée par l'IA à partir de vos documents. Elle ne remplace pas les comptes rendus originaux.</p>
+</sc-if>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<div class="filters" role="tablist" aria-label="Type de document">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="6">
+<button class="fchip" role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="background: {{f.bg}}; color: {{f.fg}}; border: 1.5px solid {{f.bd}}">{{f.label}}</button>
+</sc-for>
+</div>
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="5">
+<button class="card row doc" onClick="{{d.open}}">
+<span class="ico" style="background: {{d.bg}}; color: {{d.fg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-weight:800;font-size:14px;line-height:19px">{{d.t}}</span><span class="mut" style="font-size:12px;font-weight:600">{{d.date}} · {{d.cat}}</span><span style="font-size:12px;font-weight:700;color:#553A99">{{d.key}}</span></span>
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#7A5A6C"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+</sc-for>
+<p class="note">Chaque document importé est classé automatiquement par l'IA. Vous pouvez corriger la catégorie à tout moment.</p>
+</section>
+
+</main>
+
+<sc-if value="{{hasDoc}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(61,31,51,.38);display:flex;align-items:flex-end;z-index:5">
+<div role="dialog" aria-label="Document" style="width:100%;max-height:92%;overflow-y:auto;background:#FFF5F7;border-radius:28px 28px 0 0;padding:20px 20px 28px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1"><p style="font-weight:800;font-size:16px;line-height:21px">{{doc.t}}</p><p class="mut" style="font-size:12px;font-weight:700">{{doc.date}} · {{doc.from}}</p></div><button class="ib" aria-label="Fermer" onClick="{{close}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="height:180px;border-radius:18px;background:#FFFFFF;border:1.5px dashed #E6C3D2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#7A5A6C"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"></path></svg><span style="font-size:12px;font-weight:800">Aperçu du document original (PDF / image)</span></div>
+<div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip c-ia">Classé par l'IA : {{doc.cat}}</span><button class="chip c-mu" style="border:0;cursor:pointer;font:inherit;font-size:11.5px;font-weight:800;min-height:28px">Corriger</button></div>
+<div class="card" style="display:flex;flex-direction:column;gap:8px">
+<p style="font-weight:800;font-size:14px">Informations extraites</p>
+<sc-for list="{{doc.items}}" as="it" hint-placeholder-count="3">
+<div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px solid #F5E6EC"><span class="mut" style="font-weight:700">{{it.k}}</span><span style="font-weight:800;text-align:right">{{it.v}}</span></div>
+</sc-for>
+<p class="mut" style="font-size:11.5px;font-weight:700;line-height:16px">Extraction automatique : en cas de doute, le document original fait foi.</p>
+</div>
+<button class="btn bg">Ouvrir le document original</button>
+</div>
+</div>
+</sc-if>
+
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cur = 'Dossier.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === cur ? '#C2336A' : '#7A5A6C', bg: t[1] === cur ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const f = s.f || 'Tous';
+    const C = { 'Comptes rendus': ['#FCE4EC', '#9C2356'], 'Analyses': ['#EFEAFB', '#553A99'], 'Échographies': ['#FFEBDD', '#8A3B12'], 'Ordonnances': ['#E2F3EE', '#1D6152'], 'Consultations': ['#F3EAEE', '#5E4352'] };
+    const ALL = [
+      { t: 'Ordonnance — autosurveillance glycémique', date: '19 nov. 2026', cat: 'Ordonnances', from: 'Dr [Nom], diabétologue', key: 'Lecteur + bandelettes · 4 mesures par jour', items: [['Matériel', 'Lecteur de glycémie, bandelettes, lancettes'], ['Fréquence', '4 mesures par jour'], ['Prescripteur', 'Dr [Nom]']] },
+      { t: 'Compte rendu — consultation de diabétologie', date: '19 nov. 2026', cat: 'Comptes rendus', from: 'Service de diabétologie', key: 'Objectifs glycémiques définis', items: [['Objectif à jeun', '< 0,95 g/L'], ['Objectif 2 h après repas', '< 1,20 g/L'], ['Suivi', 'Consultation diététique prévue']] },
+      { t: 'Numération formule sanguine', date: '16 nov. 2026', cat: 'Analyses', from: 'Laboratoire [Nom]', key: 'Hémoglobine 10,2 g/dL · signalé par le laboratoire', items: [['Hémoglobine', '10,2 g/dL'], ['Signalement', 'Résultat à communiquer'], ['Biologiste', 'Dr [Nom]']] },
+      { t: 'HGPO 75 g', date: '16 nov. 2026', cat: 'Analyses', from: 'Laboratoire [Nom]', key: 'Conclusion médicale : diabète gestationnel', items: [['À jeun', '0,94 g/L'], ['1 h', '1,85 g/L'], ['2 h', '1,62 g/L'], ['Conclusion', 'Diabète gestationnel (médecin)']] },
+      { t: 'Compte rendu — échographie du 2e trimestre', date: '29 oct. 2026', cat: 'Échographies', from: 'Cabinet d\u2019échographie [Nom]', key: 'EPF 480 g · biométries extraites', items: [['Terme', '22 SA + 3 j'], ['Périmètre crânien', '200 mm'], ['Périmètre abdominal', '175 mm'], ['Longueur fémorale', '38 mm'], ['Poids fœtal estimé', '480 g']] },
+      { t: 'Consultation prénatale du 5e mois', date: '22 oct. 2026', cat: 'Consultations', from: 'Sage-femme [Nom]', key: 'Tension 112/70 · hauteur utérine 20 cm', items: [['Tension artérielle', '112/70'], ['Hauteur utérine', '20 cm'], ['Prochain rendez-vous', '6e mois']] },
+      { t: 'Ordonnance — sulfate ferreux', date: '22 oct. 2026', cat: 'Ordonnances', from: 'Sage-femme [Nom]', key: 'Sulfate ferreux 80 mg · 1 par jour', items: [['Médicament', 'Sulfate ferreux 80 mg'], ['Posologie', '1 comprimé par jour'], ['Durée', '3 mois']] },
+      { t: 'Compte rendu — échographie du 1er trimestre', date: '21 août 2026', cat: 'Échographies', from: 'Cabinet d\u2019échographie [Nom]', key: 'LCC 62 mm · datation de la grossesse', items: [['Terme', '12 SA + 4 j'], ['Longueur crânio-caudale', '62 mm'], ['Périmètre crânien', '78 mm']] },
+      { t: 'Bilan biologique initial', date: '27 juil. 2026', cat: 'Analyses', from: 'Laboratoire [Nom]', key: 'Groupe O Rh négatif · toxoplasmose non immunisée', items: [['Groupe sanguin', 'O Rhésus négatif'], ['Toxoplasmose', 'Non immunisée'], ['Rubéole', 'Immunisée']] }
+    ];
+    const list = f === 'Tous' ? ALL : ALL.filter(d => d.cat === f);
+    const docs = list.map(d => Object.assign({}, d, { bg: C[d.cat][0], fg: C[d.cat][1], open: () => this.setState({ doc: d.t }) }));
+    const filters = ['Tous', 'Comptes rendus', 'Analyses', 'Échographies', 'Ordonnances', 'Consultations'].map(x => ({ label: x, on: f === x, bg: f === x ? '#3D1F33' : '#FFFFFF', fg: f === x ? '#FFFFFF' : '#3D1F33', bd: f === x ? '#3D1F33' : '#EBCFDB', pick: () => this.setState({ f: x }) }));
+    const sel = ALL.find(d => d.t === s.doc);
+    const doc = sel ? Object.assign({}, sel, { items: sel.items.map(r => ({ k: r[0], v: r[1] })) }) : { t: '', date: '', from: '', cat: '', items: [] };
+    const timeline = [
+      ['27 juil. · 9 SA', 'Début du suivi. Groupe O Rhésus négatif, non immunisée contre la toxoplasmose.', 'Bilan biologique initial', '#C2336A'],
+      ['21 août · 12 SA + 4 j', 'Échographie du 1er trimestre réalisée, datation de la grossesse.', 'CR échographie T1', '#E89AB8'],
+      ['29 oct. · 22 SA + 3 j', 'Échographie du 2e trimestre : biométries reportées dans le compte rendu.', 'CR échographie T2', '#E89AB8'],
+      ['16 nov. · 25 SA', 'Diabète gestationnel retenu par le médecin. Hémoglobine à 10,2 g/dL signalée par le laboratoire.', 'HGPO, NFS', '#C2336A'],
+      ['19 nov.', 'Mise en place de l\u2019autosurveillance glycémique, objectifs fixés par l\u2019équipe.', 'CR diabétologie, ordonnance', '#E89AB8'],
+      ['À venir', 'Consultation du 6e mois le 2 déc., injection anti-D le 9 déc.', 'Planning', '#B9A2E3']
+    ].map(r => ({ when: r[0], txt: r[1], src: r[2], dot: r[3] }));
+    return { tabs, filters, docs, timeline, syn: !!s.syn, noSyn: !s.syn, gen: () => this.setState({ syn: true }), hasDoc: !!sel, doc, close: () => this.setState({ doc: null }) };
+  }
+}
+</script>
+</body>
+</html>

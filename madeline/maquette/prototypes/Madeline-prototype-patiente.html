@@ -1,0 +1,1480 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF5F7">
+<title>Madeline — Prototype application patiente</title>
+<!-- Prototype autonome : ouvrir dans un navigateur, ou héberger tel quel (Netlify, GitHub Pages…). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+
+html,body{margin:0;min-height:100%;background:#F7E6ED}
+body{font-family:'Nunito',system-ui,sans-serif;color:#3D1F33}
+.stage{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;gap:48px;padding:32px 24px;box-sizing:border-box}
+.panel{width:260px;flex:none;display:flex;flex-direction:column;gap:18px;position:sticky;top:32px}
+.brand{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;font-size:30px;color:#C2336A;margin:0}
+.sub{margin:0;font-size:14px;font-weight:700;color:#5E4352;line-height:20px}
+.links{display:flex;flex-direction:column;gap:2px}
+.links a{display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;color:#3D1F33;text-decoration:none;font-weight:700;font-size:14px}
+.links a:hover{background:#FCE4EC}
+.links a.on{background:#C2336A;color:#FFFFFF}
+.legend{background:#FFFFFF;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;font-weight:700;line-height:17px}
+.legend span{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+.reset{min-height:44px;border-radius:999px;border:1.5px solid #E6C3D2;background:#FFFFFF;color:#3D1F33;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.reset:hover{background:#FCE4EC}
+.device{flex:none;width:390px;height:844px;border-radius:48px;overflow:hidden;background:#FFF5F7;box-shadow:0 0 0 10px #3D1F33,0 0 0 12px #5C3A4C,0 30px 60px rgba(61,31,51,.30);margin:12px 0;transform-origin:top center}
+#screen,#screen>div{width:100%;height:100%}
+:focus-visible{outline:3px solid #553A99;outline-offset:2px}
+@media (max-width:820px){.panel{display:none}.stage{padding:24px 0}}
+@media (max-width:500px){
+  html,body{background:#FFF5F7}
+  .stage{padding:0;display:block}
+  .device{width:100vw;height:100vh;height:100dvh;border-radius:0;box-shadow:none;margin:0;transform:none!important}
+  #screen>div{width:100vw!important;height:100vh!important;height:100dvh!important;box-sizing:border-box;padding-top:env(safe-area-inset-top)}
+  #screen .tabbar{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  #screen footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+</style>
+<style id="screen-css"></style>
+</head>
+<body>
+<div class="stage">
+<aside class="panel" aria-label="Écrans du prototype">
+<div><p class="brand">Madeline</p><p class="sub">Prototype interactif · application patiente</p></div>
+<nav class="links"><a href="#/Main" data-go="Main">Accueil</a><a href="#/Planning" data-go="Planning">Planning</a><a href="#/Dossier" data-go="Dossier">Dossier médical</a><a href="#/Bebe" data-go="Bebe">Mon bébé</a><a href="#/Diabete" data-go="Diabete">Diabète gestationnel</a><a href="#/Medicaments" data-go="Medicaments">Médicaments</a><a href="#/Ressources" data-go="Ressources">Ressources</a><a href="#/Assistant" data-go="Assistant">Assistant IA</a><a href="#/Partage" data-go="Partage">Partage par QR code</a></nav>
+<div class="legend">
+<div><span style="background:#EFEAFB;box-shadow:inset 0 0 0 1px #C9B8EE"></span>Proposition de l’IA, à valider</div>
+<div><span style="background:#FFEFD9;box-shadow:inset 0 0 0 1px #EBC28C"></span>Alerte de surveillance, à vérifier</div>
+<div><span style="background:#E2F3EE;box-shadow:inset 0 0 0 1px #9FD3C3"></span>Validé par un professionnel</div>
+<div><span style="background:#FCE4EC;box-shadow:inset 0 0 0 1px #F0AFC7"></span>Prescrit par l’équipe</div>
+</div>
+<button class="reset" type="button" onclick="Madeline.reset()">Réinitialiser la démo</button>
+</aside>
+<div class="device" id="device"><div id="screen"></div></div>
+</div>
+<script>
+(function(){
+  var d=document.getElementById('device');
+  function fit(){ if(window.innerWidth<=500){d.style.transform='';d.style.marginBottom='';return;}
+    var s=Math.min(1,(window.innerHeight-64)/868); d.style.transform='scale('+s+')'; d.style.marginBottom=(-(1-s)*844)+'px'; }
+  window.addEventListener('resize',fit); fit();
+})();
+</script>
+<template id="tpl-Main">
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:18px">
+
+<header class="row" style="justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:0">
+<span class="serif" style="font-size:16px;font-style:italic;font-weight:500;color:#C2336A">Madeline</span>
+<h1 class="serif" style="font-size:28px;font-weight:700;line-height:34px">Bonjour Léa</h1>
+</div>
+<div class="row" style="gap:8px">
+<a class="ib" href="Partage.dc.html" aria-label="Partager mon dossier par QR code"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"></path></svg></a>
+<button class="ib" aria-label="Notifications, 3 non lues" style="position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg><span style="position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:999px;background:#C2336A;border:2px solid #FFFFFF"></span></button>
+</div>
+</header>
+
+<section class="card" style="background:#C2336A;color:#FFFFFF;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:2px">
+<p style="font-size:13px;font-weight:700">6e mois · 2e trimestre</p>
+<p class="serif" style="font-size:36px;font-weight:700;line-height:42px">26 SA + 2 j</p>
+<p style="font-size:13px;font-weight:600">Calendrier calculé depuis votre date prévue d'accouchement</p>
+</div>
+<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><circle cx="32" cy="32" r="30" fill="#FFFFFF" fill-opacity="0.16"></circle><circle cx="32" cy="32" r="20" fill="#FFFFFF" fill-opacity="0.22"></circle><path d="M32 42s-9-5.6-9-12.6a5 5 0 0 1 9-3 5 5 0 0 1 9 3C41 36.4 32 42 32 42z" fill="#FFFFFF"></path></svg>
+</div>
+<div style="height:8px;border-radius:999px;background:rgba(255,255,255,.28)"><div style="width:66%;height:8px;border-radius:999px;background:#FFFFFF"></div></div>
+<div class="row" style="justify-content:space-between;font-size:13px;font-weight:800"><span>Terme prévu : 1er mars 2027</span><span>J-96</span></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px" aria-label="Aujourd'hui">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Aujourd'hui</h2><span class="mut" style="font-size:13px;font-weight:700">Mer. 25 nov.</span></div>
+<sc-for list="{{todos}}" as="t" hint-placeholder-count="3">
+<button class="card row" onClick="{{t.toggle}}" aria-pressed="{{t.done}}" style="border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:12px 14px;width:100%;box-sizing:border-box">
+<span class="ico" style="background: {{t.bg}}; color: {{t.fg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{t.d}}"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-weight:800;font-size:14px;text-decoration: {{t.deco}}">{{t.label}}</span><span class="mut" style="font-size:12px;font-weight:600">{{t.sub}}</span></span>
+<span style="width:28px;height:28px;border-radius:999px;box-sizing:border-box;border:2px solid {{t.ring}};background: {{t.fill}};display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+</button>
+</sc-for>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Prochains rendez-vous</h2><a href="Planning.dc.html" style="font-size:13px;font-weight:800;text-decoration:none">Planning</a></div>
+<div class="row"><span style="flex:none;width:48px;height:52px;border-radius:14px;background:#FCE4EC;color:#9C2356;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800"><span style="font-size:18px;line-height:20px">02</span><span style="font-size:11px">DÉC.</span></span><div style="flex:1;display:flex;flex-direction:column;gap:3px"><p style="font-weight:800;font-size:14px">Consultation prénatale du 6e mois</p><p class="mut" style="font-size:12px;font-weight:600">Sage-femme · 10 h 30</p></div><span class="chip c-ok">Confirmé</span></div>
+<div class="row"><span style="flex:none;width:48px;height:52px;border-radius:14px;background:#FCE4EC;color:#9C2356;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800"><span style="font-size:18px;line-height:20px">09</span><span style="font-size:11px">DÉC.</span></span><div style="flex:1;display:flex;flex-direction:column;gap:3px"><p style="font-weight:800;font-size:14px">Injection anti-D (28 SA)</p><p class="mut" style="font-size:12px;font-weight:600">Prescrite par votre équipe</p></div><span class="chip c-pr">Prescrit</span></div>
+<div class="row"><span style="flex:none;width:48px;height:52px;border-radius:14px;background:#F3EAEE;color:#5E4352;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800"><span style="font-size:13px;line-height:16px">32–34</span><span style="font-size:11px">SA</span></span><div style="flex:1;display:flex;flex-direction:column;gap:3px"><p style="font-weight:800;font-size:14px">Échographie du 3e trimestre</p><p class="mut" style="font-size:12px;font-weight:600">Du 4 au 18 janv. 2027</p></div><span class="chip c-al">À planifier</span></div>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 1.5px #E3D9F7">
+<div class="row" style="justify-content:space-between;gap:8px"><span class="chip c-ia"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>IA d'organisation</span><span class="chip c-al">À vérifier</span></div>
+<p style="font-weight:800;font-size:15px">Une échéance semble manquer</p>
+<p class="mut" style="font-size:13px;line-height:19px;font-weight:600">La sérologie toxoplasmose de novembre n'apparaît pas dans votre dossier (non immunisée d'après le bilan initial). Le résultat n'a peut-être pas encore été importé.</p>
+<div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn bs" href="Planning.dc.html">Voir le planning</a><a class="btn bg" href="Dossier.dc.html">Ajouter le résultat</a></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px" aria-label="Mes modules">
+<h2 class="h2">Mon suivi</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<a class="card tile" href="Planning.dc.html"><span class="ico" style="background:#FCE4EC;color:#9C2356"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg></span><span style="font-weight:800;font-size:14px">Planning</span><span class="mut" style="font-size:12px;font-weight:600;margin-top:-6px">Calendrier et rappels</span></a>
+<a class="card tile" href="Dossier.dc.html"><span class="ico" style="background:#EFEAFB;color:#553A99"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span style="font-weight:800;font-size:14px">Dossier médical</span><span class="mut" style="font-size:12px;font-weight:600;margin-top:-6px">Comptes rendus, analyses</span></a>
+<a class="card tile" href="Bebe.dc.html"><span class="ico" style="background:#FFEBDD;color:#8A3B12"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span><span style="font-weight:800;font-size:14px">Mon bébé</span><span class="mut" style="font-size:12px;font-weight:600;margin-top:-6px">Échos et croissance</span></a>
+<a class="card tile" href="Diabete.dc.html"><span class="ico" style="background:#E2F3EE;color:#1D6152"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg></span><span style="font-weight:800;font-size:14px">Diabète gestationnel</span><span class="mut" style="font-size:12px;font-weight:600;margin-top:-6px">Glycémies</span></a>
+<a class="card tile" href="Medicaments.dc.html"><span class="ico" style="background:#FCE4EC;color:#9C2356"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 7l7 7"></path></svg></span><span style="font-weight:800;font-size:14px">Médicaments</span><span class="chip c-al" style="align-self:flex-start;margin-top:-4px">1 point à vérifier</span></a>
+<a class="card tile" href="Ressources.dc.html"><span class="ico" style="background:#EFEAFB;color:#553A99"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z"></path></svg></span><span style="font-weight:800;font-size:14px">Ressources</span><span class="mut" style="font-size:12px;font-weight:600;margin-top:-6px">Podcasts, diététique, relaxation</span></a>
+</div>
+</section>
+
+<a class="card row" href="Assistant.dc.html" style="text-decoration:none;color:#3D1F33;background:#EFEAFB">
+<span class="ico" style="background:#FFFFFF;color:#553A99"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:800;font-size:14px">Une question ? Demandez à Madeline</span><span style="font-size:12px;font-weight:600;color:#553A99">Réponses issues de sources médicales fiables</span></span>
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#553A99"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+
+<section class="card" style="background:#3D1F33;color:#FFFFFF;display:flex;flex-direction:column;gap:12px">
+<div class="row" style="gap:10px"><span class="ico" style="background:rgba(255,255,255,.14);color:#FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></span><p style="font-weight:800;font-size:15px">Numéro d'information et d'urgence</p></div>
+<p style="font-size:13px;line-height:19px;font-weight:600;color:#F6E3EB">Saignements, contractions, perte de liquide, bébé qui bouge moins : appelez sans attendre.</p>
+<div class="row" style="gap:8px"><a class="btn" href="tel:15" style="background:#FFFFFF;color:#3D1F33;flex:1">Urgence · 15</a><a class="btn" href="tel:0000000000" style="background:rgba(255,255,255,.14);color:#FFFFFF;flex:1">Maternité [n°]</a></div>
+</section>
+
+</main>
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</template>
+<template id="tpl-Planning">
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden;position:relative">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+
+<header class="row">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><p class="mut" style="font-size:12px;font-weight:800">MODULE 1</p><h1 class="serif" style="font-size:24px;font-weight:700;line-height:30px">Mon planning</h1></div>
+</header>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<div class="row" style="justify-content:space-between">
+<div><p class="mut" style="font-size:12px;font-weight:700">Date prévue d'accouchement</p><p style="font-size:17px;font-weight:800">1er mars 2027</p></div>
+<button class="btn bg" style="min-height:40px">Modifier</button>
+</div>
+<div style="position:relative;height:30px" aria-label="Frise de la grossesse : 26 semaines sur 41">
+<div style="position:absolute;left:0;right:0;top:12px;height:8px;display:flex;gap:3px">
+<span style="flex:14;border-radius:999px 0 0 999px;background:#F3C6D7"></span><span style="flex:14;background:#E89AB8"></span><span style="flex:13;border-radius:0 999px 999px 0;background:#F7EEF2"></span>
+</div>
+<span style="position:absolute;left:63%;top:4px;width:22px;height:22px;margin-left:-11px;border-radius:999px;background:#C2336A;border:3px solid #FFFFFF;box-sizing:border-box;box-shadow:0 2px 6px rgba(194,51,106,.35)"></span>
+</div>
+<div class="row mut" style="justify-content:space-between;font-size:11px;font-weight:800"><span>1er trim.</span><span>2e trim. · vous êtes ici (26 SA)</span><span>3e trim.</span></div>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 1.5px #E3D9F7">
+<div class="row" style="justify-content:space-between;gap:8px"><span class="chip c-ia"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>Planning proposé par l'IA</span></div>
+<p class="mut" style="font-size:13px;line-height:19px;font-weight:600">D'après votre dossier (diabète gestationnel, Rhésus négatif) et les recommandations applicables :</p>
+<sc-for list="{{sugs}}" as="s" hint-placeholder-count="2">
+<div style="background:#FBF8FE;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<p style="font-weight:800;font-size:14px">{{s.t}}</p>
+<p class="mut" style="font-size:12px;line-height:17px;font-weight:600">{{s.why}}</p>
+<sc-if value="{{s.pending}}" hint-placeholder-val="{{ true }}"><div class="row" style="gap:8px"><button class="btn bp" style="min-height:40px" onClick="{{s.accept}}">{{s.cta}}</button><button class="btn bg" style="min-height:40px" onClick="{{s.dismiss}}">Ignorer</button></div></sc-if>
+<sc-if value="{{s.accepted}}" hint-placeholder-val="{{ false }}"><span class="chip c-ok" style="align-self:flex-start">{{s.okLabel}}</span></sc-if>
+<sc-if value="{{s.dismissed}}" hint-placeholder-val="{{ false }}"><span class="chip c-mu" style="align-self:flex-start">Ignoré · reste visible par votre sage-femme</span></sc-if>
+</div>
+</sc-for>
+<p class="note">Le calendrier prescrit par votre équipe n'est jamais modifié automatiquement : ces propositions sont à valider avec votre sage-femme.</p>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<h2 class="h2">Étapes du suivi</h2>
+<div class="row" role="tablist" aria-label="Trimestre" style="gap:6px;background:#FFFFFF;border-radius:999px;padding:4px">
+<sc-for list="{{tris}}" as="t" hint-placeholder-count="3">
+<button class="seg" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+<div class="card" style="padding:4px 16px">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="5">
+<div class="row" style="align-items:flex-start;padding:12px 0;border-bottom:1px solid #F5E6EC">
+<span class="ico" style="background: {{e.bg}}; color: {{e.fg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{e.d}}"></path></svg></span>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0">
+<p style="font-weight:800;font-size:14px;line-height:19px">{{e.t}}</p>
+<p class="mut" style="font-size:12px;font-weight:600">{{e.w}}</p>
+<div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip {{e.cls}}">{{e.st}}</span><span class="chip c-mu">{{e.type}}</span></div>
+<sc-if value="{{e.cta}}" hint-placeholder-val="{{ false }}"><button class="btn bs" style="min-height:40px;align-self:flex-start;margin-top:4px" onClick="{{e.book}}">Prendre rendez-vous</button></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:4px">
+<h2 class="h2" style="margin-bottom:6px">Rappels et notifications</h2>
+<sc-for list="{{notifs}}" as="n" hint-placeholder-count="4">
+<div class="row" style="justify-content:space-between;min-height:48px">
+<span style="font-weight:700;font-size:14px">{{n.label}}</span>
+<button class="sw" aria-label="{{n.label}}" aria-pressed="{{n.on}}" onClick="{{n.toggle}}" style="background: {{n.track}}; justify-content: {{n.pos}}"><span></span></button>
+</div>
+</sc-for>
+</section>
+
+</main>
+
+<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(61,31,51,.38);display:flex;align-items:flex-end;z-index:5">
+<div role="dialog" aria-label="Prendre rendez-vous" style="width:100%;background:#FFF5F7;border-radius:28px 28px 0 0;padding:20px 20px 28px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Prendre rendez-vous</h2><button class="ib" aria-label="Fermer" onClick="{{closeSheet}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<p style="font-weight:800;font-size:15px">{{sheetTitle}}</p>
+<span class="chip c-ia" style="align-self:flex-start">Créneaux proposés selon votre planning</span>
+<sc-for list="{{slots}}" as="sl" hint-placeholder-count="3">
+<button class="slot" onClick="{{sl.pick}}" style="background: {{sl.bg}}; color: {{sl.fg}}; border: 1.5px solid {{sl.bd}}">{{sl.label}}<span style="font-size:12px">{{sl.where}}</span></button>
+</sc-for>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><p class="note" style="background:#E2F3EE;color:#1D6152;font-weight:700">Demande envoyée. Le rendez-vous sera ajouté après confirmation par le cabinet.</p></sc-if>
+<button class="btn bp" onClick="{{send}}">Envoyer la demande</button>
+</div>
+</div>
+</sc-if>
+
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</template>
+<template id="tpl-Dossier">
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden;position:relative">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+
+<header class="row">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><p class="mut" style="font-size:12px;font-weight:800">MODULE 2</p><h1 class="serif" style="font-size:24px;font-weight:700;line-height:30px">Mon dossier</h1></div>
+<button class="ib" aria-label="Ajouter un document" style="background:#C2336A;color:#FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</header>
+
+<label class="field"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#7A5A6C"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden">Rechercher dans mon dossier</span><input type="search" placeholder="Rechercher : hémoglobine, écho T2…"></label>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px;box-shadow:0 0 0 1.5px #E3D9F7">
+<div class="row" style="justify-content:space-between"><span class="chip c-ia"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>IA documentaire</span><span class="mut" style="font-size:12px;font-weight:700">12 documents</span></div>
+<p style="font-weight:800;font-size:15px">Synthèse chronologique de mon suivi</p>
+<sc-if value="{{noSyn}}" hint-placeholder-val="{{ true }}"><button class="btn bp" onClick="{{gen}}">Générer la synthèse</button></sc-if>
+<sc-if value="{{syn}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:0">
+<sc-for list="{{timeline}}" as="l" hint-placeholder-count="5">
+<div class="row" style="align-items:stretch;gap:10px">
+<div style="display:flex;flex-direction:column;align-items:center;width:14px;flex:none"><span style="width:10px;height:10px;border-radius:999px;background: {{l.dot}};margin-top:4px;flex:none"></span><span style="flex:1;width:2px;background:#F3D9E4"></span></div>
+<div style="flex:1;padding-bottom:12px;display:flex;flex-direction:column;gap:3px"><p style="font-size:12px;font-weight:800;color:#9C2356">{{l.when}}</p><p style="font-size:13px;line-height:18px;font-weight:600">{{l.txt}}</p><p class="mut" style="font-size:11.5px;font-weight:700">Source : {{l.src}}</p></div>
+</div>
+</sc-for>
+</div>
+<p class="note">Synthèse générée par l'IA à partir de vos documents. Elle ne remplace pas les comptes rendus originaux.</p>
+</sc-if>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<div class="filters" role="tablist" aria-label="Type de document">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="6">
+<button class="fchip" role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="background: {{f.bg}}; color: {{f.fg}}; border: 1.5px solid {{f.bd}}">{{f.label}}</button>
+</sc-for>
+</div>
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="5">
+<button class="card row doc" onClick="{{d.open}}">
+<span class="ico" style="background: {{d.bg}}; color: {{d.fg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-weight:800;font-size:14px;line-height:19px">{{d.t}}</span><span class="mut" style="font-size:12px;font-weight:600">{{d.date}} · {{d.cat}}</span><span style="font-size:12px;font-weight:700;color:#553A99">{{d.key}}</span></span>
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#7A5A6C"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+</sc-for>
+<p class="note">Chaque document importé est classé automatiquement par l'IA. Vous pouvez corriger la catégorie à tout moment.</p>
+</section>
+
+</main>
+
+<sc-if value="{{hasDoc}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(61,31,51,.38);display:flex;align-items:flex-end;z-index:5">
+<div role="dialog" aria-label="Document" style="width:100%;max-height:92%;overflow-y:auto;background:#FFF5F7;border-radius:28px 28px 0 0;padding:20px 20px 28px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1"><p style="font-weight:800;font-size:16px;line-height:21px">{{doc.t}}</p><p class="mut" style="font-size:12px;font-weight:700">{{doc.date}} · {{doc.from}}</p></div><button class="ib" aria-label="Fermer" onClick="{{close}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="height:180px;border-radius:18px;background:#FFFFFF;border:1.5px dashed #E6C3D2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#7A5A6C"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"></path></svg><span style="font-size:12px;font-weight:800">Aperçu du document original (PDF / image)</span></div>
+<div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip c-ia">Classé par l'IA : {{doc.cat}}</span><button class="chip c-mu" style="border:0;cursor:pointer;font:inherit;font-size:11.5px;font-weight:800;min-height:28px">Corriger</button></div>
+<div class="card" style="display:flex;flex-direction:column;gap:8px">
+<p style="font-weight:800;font-size:14px">Informations extraites</p>
+<sc-for list="{{doc.items}}" as="it" hint-placeholder-count="3">
+<div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px solid #F5E6EC"><span class="mut" style="font-weight:700">{{it.k}}</span><span style="font-weight:800;text-align:right">{{it.v}}</span></div>
+</sc-for>
+<p class="mut" style="font-size:11.5px;font-weight:700;line-height:16px">Extraction automatique : en cas de doute, le document original fait foi.</p>
+</div>
+<button class="btn bg">Ouvrir le document original</button>
+</div>
+</div>
+</sc-if>
+
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</template>
+<template id="tpl-Bebe">
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+
+<header class="row">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><p class="mut" style="font-size:12px;font-weight:800">MODULE 3</p><h1 class="serif" style="font-size:24px;font-weight:700;line-height:30px">Mon bébé</h1></div>
+</header>
+
+<section class="card" style="padding:12px;display:flex;flex-direction:column;gap:10px">
+<div style="height:200px;border-radius:14px;background:#2A1522;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+<svg width="300" height="190" viewBox="0 0 300 190" aria-hidden="true"><path d="M150 8L40 182h220z" fill="#4A2E3D"></path><path d="M150 8L70 150a90 40 0 0 0 160 0z" fill="#5C3A4C"></path><ellipse cx="150" cy="118" rx="46" ry="30" fill="#8C6577" fill-opacity="0.7"></ellipse><ellipse cx="128" cy="108" rx="20" ry="18" fill="#B08A9B" fill-opacity="0.7"></ellipse></svg>
+<span class="chip" style="position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:#3D1F33">{{img.label}}</span>
+<span style="position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#F6E3EB;font-size:11.5px;font-weight:700">Image transmise par le cabinet d'échographie</span>
+</div>
+<div class="row" style="justify-content:space-between">
+<button class="ib" aria-label="Image précédente" onClick="{{prev}}" style="box-shadow:none;background:#FCE4EC;color:#9C2356"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<p style="font-size:13px;font-weight:800">{{img.sub}}</p>
+<button class="ib" aria-label="Image suivante" onClick="{{next}}" style="box-shadow:none;background:#FCE4EC;color:#9C2356"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Dernières estimations</h2><span class="chip c-ok">Mesures validées</span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<div class="stat"><span class="mut" style="font-size:12px;font-weight:700">Poids fœtal estimé</span><span class="serif" style="font-size:26px;font-weight:700;color:#9C2356">480 g</span></div>
+<div class="stat"><span class="mut" style="font-size:12px;font-weight:700">Taille estimée</span><span class="serif" style="font-size:26px;font-weight:700;color:#9C2356">28 cm</span></div>
+</div>
+<p class="mut" style="font-size:12px;font-weight:700">Source : compte rendu de l'échographie du 29 oct. 2026 (22 SA + 3 j). Prochaine mesure : échographie du 3e trimestre.</p>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">Courbe de croissance</h2>
+<div class="row" role="tablist" aria-label="Mesure" style="gap:4px;background:#FFF5F7;border-radius:999px;padding:4px">
+<sc-for list="{{ms}}" as="m" hint-placeholder-count="4">
+<button class="seg" role="tab" aria-selected="{{m.on}}" onClick="{{m.pick}}" style="background: {{m.bg}}; color: {{m.fg}}">{{m.k}}</button>
+</sc-for>
+</div>
+<p style="font-size:13px;font-weight:800">{{cur.name}} ({{cur.unit}})</p>
+<svg width="318" height="206" viewBox="0 0 318 206" role="img" aria-label="{{cur.aria}}" style="max-width:100%">
+<line x1="34" y1="172" x2="308" y2="172" stroke="#EBCFDB" stroke-width="1"></line>
+<line x1="34" y1="92" x2="308" y2="92" stroke="#F5E6EC" stroke-width="1" stroke-dasharray="3 4"></line>
+<line x1="34" y1="12" x2="308" y2="12" stroke="#F5E6EC" stroke-width="1" stroke-dasharray="3 4"></line>
+<polygon points="{{band}}" fill="#F8D3E0" fill-opacity="0.75"></polygon>
+<polyline points="{{mid}}" fill="none" stroke="#E89AB8" stroke-width="1.5" stroke-dasharray="4 4"></polyline>
+<line x1="{{nowX}}" y1="10" x2="{{nowX}}" y2="172" stroke="#553A99" stroke-width="1.5" stroke-dasharray="2 3"></line>
+<text x="{{nowX}}" y="200" text-anchor="middle" font-size="10" font-weight="800" fill="#553A99" font-family="Nunito, sans-serif">auj.</text>
+<polyline points="{{line}}" fill="none" stroke="#C2336A" stroke-width="2.5"></polyline>
+<path d="{{dots}}" fill="#C2336A" stroke="#FFFFFF" stroke-width="2"></path>
+<text x="30" y="16" text-anchor="end" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">{{cur.top}}</text>
+<text x="30" y="96" text-anchor="end" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">{{cur.half}}</text>
+<text x="30" y="175" text-anchor="end" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">0</text>
+<text x="34" y="188" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">12</text>
+<text x="112" y="188" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">20</text>
+<text x="191" y="188" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">28</text>
+<text x="269" y="188" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">36</text>
+<text x="308" y="188" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">SA</text>
+</svg>
+<div class="row" style="gap:14px;flex-wrap:wrap;font-size:11.5px;font-weight:700" aria-hidden="true">
+<span class="row" style="gap:6px"><span style="width:14px;height:10px;border-radius:3px;background:#F8D3E0"></span>Zone de référence (10e–90e perc.)</span>
+<span class="row" style="gap:6px"><span style="width:10px;height:10px;border-radius:999px;background:#C2336A"></span>Mesures de vos échos</span>
+</div>
+<p class="note">Courbes de référence utilisées par votre maternité. Aucune estimation n'est calculée à partir d'une image : seules les mesures validées des comptes rendus sont affichées.</p>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:8px">
+<h2 class="h2">Historique des mesures</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th scope="col">Écho</th><th scope="col">Terme</th><th scope="col">PC</th><th scope="col">PA</th><th scope="col">LF</th><th scope="col">EPF</th></tr></thead>
+<tbody>
+<tr><td>29 oct.</td><td>22+3</td><td>200</td><td>175</td><td>38</td><td>480 g</td></tr>
+<tr><td>21 août</td><td>12+4</td><td>78</td><td>60</td><td>9</td><td>—</td></tr>
+<tr><td style="color:#7A5A6C">Janv.</td><td style="color:#7A5A6C">32–34</td><td colspan="4" style="color:#7A5A6C">Échographie du 3e trimestre à venir</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mut" style="font-size:11.5px;font-weight:700">Mesures en mm, extraites automatiquement des comptes rendus.</p>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:4px">
+<div class="row" style="justify-content:space-between;margin-bottom:4px"><h2 class="h2">Comprendre mon compte rendu</h2></div>
+<span class="chip c-ia" style="align-self:flex-start;margin-bottom:6px">Explications IA · sources validées</span>
+<sc-for list="{{faq}}" as="q" hint-placeholder-count="4">
+<div style="border-bottom:1px solid #F5E6EC">
+<button class="acc" aria-expanded="{{q.open}}" onClick="{{q.toggle}}">{{q.t}}<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="transform: {{q.rot}}"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size:13px;line-height:19px;font-weight:600;padding-bottom:12px">{{q.a}}</p></sc-if>
+</div>
+</sc-for>
+<p class="mut" style="font-size:11.5px;font-weight:700;margin-top:8px">Pour toute question sur votre compte rendu, parlez-en à votre sage-femme ou à votre médecin.</p>
+</section>
+
+</main>
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</template>
+<template id="tpl-Diabete">
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+
+<header class="row">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><p class="mut" style="font-size:12px;font-weight:800">MODULE 4</p><h1 class="serif" style="font-size:24px;font-weight:700;line-height:30px">Diabète gestationnel</h1></div>
+</header>
+
+<section class="card" style="background:#E2F3EE;box-shadow:none;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:12px;font-weight:800;color:#1D6152">OBJECTIFS DÉFINIS PAR VOTRE ÉQUIPE SOIGNANTE</p>
+<div class="row" style="gap:10px">
+<div style="flex:1;background:#FFFFFF;border-radius:14px;padding:10px 12px"><p class="mut" style="font-size:12px;font-weight:700">À jeun</p><p style="font-size:18px;font-weight:800">&lt; 0,95 g/L</p></div>
+<div style="flex:1;background:#FFFFFF;border-radius:14px;padding:10px 12px"><p class="mut" style="font-size:12px;font-weight:700">2 h après repas</p><p style="font-size:18px;font-weight:800">&lt; 1,20 g/L</p></div>
+</div>
+<p style="font-size:12px;font-weight:700;color:#1D6152">Fixés par Dr [Nom] le 19 nov. · modifiables uniquement par l'équipe</p>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">Nouvelle mesure</h2>
+<div style="display:flex;flex-wrap:wrap;gap:6px" role="radiogroup" aria-label="Moment de la mesure">
+<sc-for list="{{moments}}" as="m" hint-placeholder-count="4">
+<button class="mchip" role="radio" aria-checked="{{m.on}}" onClick="{{m.pick}}" style="background: {{m.bg}}; color: {{m.fg}}; border: 1.5px solid {{m.bd}}">{{m.label}}</button>
+</sc-for>
+</div>
+<div class="row" style="gap:10px">
+<label class="inp" style="flex:1"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Glycémie en g/L</span><input inputmode="decimal" placeholder="1,05" value="{{val}}" onChange="{{onVal}}"><span class="mut" style="font-weight:800">g/L</span></label>
+<button class="btn bp" style="min-height:52px" onClick="{{save}}">Enregistrer</button>
+</div>
+<sc-if value="{{msg}}" hint-placeholder-val="{{ false }}"><p class="note" style="background: {{msgBg}}; color: {{msgFg}}; font-weight:700">{{msgTxt}}</p></sc-if>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:10px">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Mes courbes</h2><span class="mut" style="font-size:12px;font-weight:800">19 → 25 nov.</span></div>
+<div class="row" style="gap:6px">
+<sc-for list="{{views}}" as="v" hint-placeholder-count="3">
+<button class="mchip" onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="background: {{v.bg}}; color: {{v.fg}}; border: 1.5px solid {{v.bd}}">{{v.label}}</button>
+</sc-for>
+</div>
+<svg width="318" height="210" viewBox="0 0 318 210" role="img" aria-label="Glycémies des 7 derniers jours avec les seuils fixés par l'équipe" style="max-width:100%">
+<rect x="30" y="12" width="282" height="150" rx="10" fill="#FFF8FA"></rect>
+<line x1="30" y1="{{y120}}" x2="312" y2="{{y120}}" stroke="#C2336A" stroke-width="1.5" stroke-dasharray="5 4"></line>
+<text x="312" y="{{y120l}}" text-anchor="end" font-size="10" font-weight="800" fill="#9C2356" font-family="Nunito, sans-serif">1,20 après repas</text>
+<line x1="30" y1="{{y095}}" x2="312" y2="{{y095}}" stroke="#553A99" stroke-width="1.5" stroke-dasharray="5 4"></line>
+<text x="312" y="{{y095l}}" text-anchor="end" font-size="10" font-weight="800" fill="#553A99" font-family="Nunito, sans-serif">0,95 à jeun</text>
+<path d="{{inDots}}" fill="#E89AB8" stroke="#FFFFFF" stroke-width="1.5"></path>
+<path d="{{outDots}}" fill="#A04E00" stroke="#FFFFFF" stroke-width="1.5"></path>
+<text x="26" y="16" text-anchor="end" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">1,6</text>
+<text x="26" y="91" text-anchor="end" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">1,1</text>
+<text x="26" y="165" text-anchor="end" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">0,6</text>
+<text x="46" y="180" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">19</text>
+<text x="88" y="180" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">20</text>
+<text x="130" y="180" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">21</text>
+<text x="172" y="180" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">22</text>
+<text x="214" y="180" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">23</text>
+<text x="256" y="180" text-anchor="middle" font-size="10" fill="#7A5A6C" font-weight="700" font-family="Nunito, sans-serif">24</text>
+<text x="298" y="180" text-anchor="middle" font-size="10" font-weight="800" fill="#C2336A" font-family="Nunito, sans-serif">auj.</text>
+<circle cx="40" cy="198" r="5" fill="#E89AB8"></circle><text x="50" y="202" font-size="10.5" fill="#3D1F33" font-weight="700" font-family="Nunito, sans-serif">Dans l'objectif</text>
+<circle cx="150" cy="198" r="5" fill="#A04E00"></circle><text x="160" y="202" font-size="10.5" fill="#3D1F33" font-weight="700" font-family="Nunito, sans-serif">Au-dessus de l'objectif</text>
+</svg>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 1.5px #F6D9B0">
+<div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip c-ia"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>IA de suivi</span><span class="chip c-al">Alerte de surveillance</span></div>
+<p style="font-weight:800;font-size:15px">{{trendTitle}}</p>
+<p class="mut" style="font-size:13px;line-height:19px;font-weight:600">Les autres mesures sont dans les objectifs fixés par votre équipe. Une valeur à jeun a dépassé l'objectif le 21 nov.</p>
+<div class="row" style="gap:8px;background:#FFF7EC;border-radius:14px;padding:10px 12px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#7A4100"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"></path></svg><p style="font-size:12px;line-height:17px;font-weight:700;color:#7A4100">Ceci n'est ni un diagnostic ni une décision de traitement. Votre équipe soignante a été informée et décidera de la conduite à tenir.</p></div>
+<span class="chip c-ok" style="align-self:flex-start">Signalé à l'équipe pour vérification · 25 nov.</span>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:4px">
+<h2 class="h2" style="margin-bottom:6px">Historique</h2>
+<sc-for list="{{hist}}" as="h" hint-placeholder-count="5">
+<div class="row" style="justify-content:space-between;min-height:44px;border-bottom:1px solid #F5E6EC">
+<div><p style="font-weight:800;font-size:14px">{{h.when}}</p><p class="mut" style="font-size:12px;font-weight:600">{{h.moment}}</p></div>
+<span class="chip {{h.cls}}">{{h.v}} g/L</span>
+</div>
+</sc-for>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:10px">
+<h2 class="h2">Rendez-vous et examens</h2>
+<div class="row" style="justify-content:space-between"><div><p style="font-weight:800;font-size:14px">Consultation diététique</p><p class="mut" style="font-size:12px;font-weight:600">Lun. 30 nov. · 14 h 00</p></div><span class="chip c-ok">Confirmé</span></div>
+<div class="row" style="justify-content:space-between"><div><p style="font-weight:800;font-size:14px">Consultation de diabétologie</p><p class="mut" style="font-size:12px;font-weight:600">Jeu. 3 déc. · 9 h 30</p></div><span class="chip c-ok">Confirmé</span></div>
+<a href="Ressources.dc.html" style="font-size:13px;font-weight:800;text-decoration:none">Conseils diététiques adaptés →</a>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:12px">
+<h2 class="h2">Partage avec l'équipe</h2>
+<div class="row" style="justify-content:space-between"><span style="font-weight:700;font-size:14px;flex:1">Transmettre mes glycémies à l'équipe soignante</span><button class="sw" aria-label="Transmettre mes glycémies" aria-pressed="{{share}}" onClick="{{toggleShare}}" style="background: {{swBg}}; justify-content: {{swPos}}"><span></span></button></div>
+<sc-if value="{{noSum}}" hint-placeholder-val="{{ true }}"><button class="btn bs" onClick="{{makeSum}}">Préparer la synthèse pour ma consultation</button></sc-if>
+<sc-if value="{{sum}}" hint-placeholder-val="{{ false }}">
+<div style="background:#FBF8FE;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px">
+<span class="chip c-ia" style="align-self:flex-start">Synthèse générée par l'IA</span>
+<p style="font-size:13px;line-height:19px;font-weight:600">Période du 19 au 25 nov. · {{n}} mesures. À jeun : 1 valeur au-dessus de l'objectif. Après le déjeuner : 3 valeurs au-dessus de l'objectif. Après le petit-déjeuner et le dîner : dans les objectifs.</p>
+</div>
+<button class="btn bp" onClick="{{sendSum}}">{{sendLbl}}</button>
+</sc-if>
+</section>
+
+</main>
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</template>
+<template id="tpl-Medicaments">
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+
+<header class="row">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><p class="mut" style="font-size:12px;font-weight:800">MODULE 5</p><h1 class="serif" style="font-size:24px;font-weight:700;line-height:30px">Mes médicaments</h1></div>
+<button class="ib" aria-label="Ajouter un médicament ou un complément" style="background:#C2336A;color:#FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</header>
+
+<section class="card" style="display:flex;flex-direction:column;gap:8px">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Rappels de prise</h2><span class="mut" style="font-size:12px;font-weight:800">Aujourd'hui</span></div>
+<sc-for list="{{doses}}" as="d" hint-placeholder-count="2">
+<div class="row" style="min-height:56px;border-bottom:1px solid #F5E6EC">
+<span style="width:52px;font-weight:800;font-size:14px;color:#9C2356">{{d.h}}</span>
+<div style="flex:1"><p style="font-weight:800;font-size:14px;text-decoration: {{d.deco}}">{{d.name}}</p><p class="mut" style="font-size:12px;font-weight:600">{{d.sub}}</p></div>
+<button class="chk" aria-label="Marquer comme pris : {{d.name}}" aria-pressed="{{d.done}}" onClick="{{d.toggle}}" style="border:2px solid {{d.ring}}; background: {{d.fill}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button>
+</div>
+</sc-for>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<div class="row" style="justify-content:space-between"><h2 class="h2">Vérifications</h2><span class="chip c-ia"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>IA pharmaceutique</span></div>
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="2">
+<article class="card" style="display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 1.5px {{c.ring}}">
+<div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip {{c.cls}}">{{c.status}}</span><span class="chip c-mu">{{c.kind}}</span></div>
+<p style="font-weight:800;font-size:15px;line-height:20px">{{c.t}}</p>
+<p class="mut" style="font-size:13px;line-height:19px;font-weight:600">{{c.txt}}</p>
+<sc-if value="{{c.open}}" hint-placeholder-val="{{ false }}">
+<dl class="kv" style="margin:0;background:#FFF8FA;border-radius:14px;padding:12px">
+<dt>Source</dt><dd>{{c.src}}</dd>
+<dt>Niveau de preuve</dt><dd>{{c.lvl}}</dd>
+<dt>Mise à jour</dt><dd>{{c.upd}}</dd>
+<dt>Conclusion</dt><dd>{{c.concl}}</dd>
+</dl>
+</sc-if>
+<div class="row" style="gap:8px;flex-wrap:wrap">
+<button class="btn bg" style="min-height:40px" aria-expanded="{{c.open}}" onClick="{{c.toggle}}">{{c.more}}</button>
+<a class="btn bs" style="min-height:40px" href="https://www.lecrat.fr">Fiche CRAT</a>
+</div>
+</article>
+</sc-for>
+<p class="note">L'IA s'appuie sur des sources de référence actualisées (CRAT, ANSM) et affiche leur niveau de preuve. Seul un professionnel valide les conclusions. Ne modifiez pas un traitement prescrit sans avis.</p>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:10px">
+<h2 class="h2">Mes traitements</h2>
+<div class="row" role="tablist" aria-label="Informations affichées" style="gap:4px;background:#FFF5F7;border-radius:999px;padding:4px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<button class="seg" role="tab" aria-selected="{{m.on}}" onClick="{{m.pick}}" style="background: {{m.bg}}; color: {{m.fg}}">{{m.label}}</button>
+</sc-for>
+</div>
+<sc-for list="{{meds}}" as="m" hint-placeholder-count="5">
+<div class="row" style="align-items:flex-start;padding:10px 0;border-bottom:1px solid #F5E6EC">
+<span class="ico" style="background: {{m.bg}}; color: {{m.fg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 7l7 7"></path></svg></span>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px">
+<div class="row" style="justify-content:space-between;gap:8px;align-items:flex-start"><p style="font-weight:800;font-size:14px;line-height:19px">{{m.n}}</p><span class="chip {{m.ocls}}">{{m.o}}</span></div>
+<p class="mut" style="font-size:12px;font-weight:600">{{m.pos}}</p>
+<p style="font-size:12px;font-weight:800;color: {{m.infoFg}}">{{m.info}}</p>
+</div>
+</div>
+</sc-for>
+<p class="mut" style="font-size:11.5px;font-weight:700">Informations issues du CRAT, à confirmer avec votre pharmacien ou votre sage-femme.</p>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:6px">
+<h2 class="h2" style="margin-bottom:4px">Historique des traitements</h2>
+<div class="row" style="justify-content:space-between;min-height:44px;border-bottom:1px solid #F5E6EC"><div><p style="font-weight:800;font-size:14px">Acide folique 0,4 mg</p><p class="mut" style="font-size:12px;font-weight:600">Juin → sept. 2026 · arrêté à 12 SA</p></div><span class="chip c-mu">Terminé</span></div>
+<div class="row" style="justify-content:space-between;min-height:44px"><div><p style="font-weight:800;font-size:14px">Paracétamol 1 g</p><p class="mut" style="font-size:12px;font-weight:600">3 prises ponctuelles en octobre</p></div><span class="chip c-mu">Ponctuel</span></div>
+</section>
+
+<a class="card row" href="https://www.lecrat.fr" style="text-decoration:none;color:#3D1F33;background:#EFEAFB">
+<span class="ico" style="background:#FFFFFF;color:#553A99"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:800;font-size:14px">CRAT — Centre de référence sur les agents tératogènes</span><span style="font-size:12px;font-weight:600;color:#553A99">Ressource spécialisée grossesse et allaitement</span></span>
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#553A99"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+</a>
+
+</main>
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</template>
+<template id="tpl-Ressources">
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+
+<header class="row">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><p class="mut" style="font-size:12px;font-weight:800">MODULE 6</p><h1 class="serif" style="font-size:24px;font-weight:700;line-height:30px">Ressources</h1></div>
+</header>
+
+<section class="card" style="background:#3D1F33;color:#FFFFFF;display:flex;flex-direction:column;gap:12px" aria-label="Lecteur audio">
+<div class="row">
+<span class="ico" style="background:#C2336A;color:#FFFFFF;width:56px;height:56px;border-radius:18px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{now.d}}"></path></svg></span>
+<div style="flex:1;min-width:0"><p style="font-size:12px;font-weight:800;color:#F3C6D7">{{now.kind}}</p><p style="font-weight:800;font-size:15px;line-height:20px">{{now.t}}</p></div>
+</div>
+<div style="height:6px;border-radius:999px;background:rgba(255,255,255,.2)"><div style="height:6px;border-radius:999px;background:#F3C6D7;width: {{prog}}"></div></div>
+<div class="row" style="justify-content:space-between;font-size:12px;font-weight:700;color:#F6E3EB"><span>{{pos}}</span><span>{{now.dur}}</span></div>
+<div class="row" style="justify-content:center;gap:18px">
+<button class="ib" aria-label="Reculer de 15 secondes" style="background:rgba(255,255,255,.12);color:#FFFFFF;box-shadow:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"></path></svg></button>
+<button class="ib" aria-label="{{playLbl}}" onClick="{{toggle}}" style="width:60px;height:60px;background:#FFFFFF;color:#C2336A;box-shadow:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{playD}}"></path></svg></button>
+<button class="ib" aria-label="Avancer de 15 secondes" style="background:rgba(255,255,255,.12);color:#FFFFFF;box-shadow:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"></path></svg></button>
+</div>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px" aria-label="Espaces">
+<button class="card space" onClick="{{goDiet}}"><span class="ico" style="background:#E2F3EE;color:#1D6152"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 6-14 14-14 0 8-5 14-14 14zM5 19l8-8"></path></svg></span><span style="font-weight:800;font-size:14px">Espace diététique</span><span class="mut" style="font-size:12px;font-weight:600">Repas, collations, fer</span></button>
+<button class="card space" onClick="{{goRelax}}"><span class="ico" style="background:#EFEAFB;color:#553A99"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"></path></svg></span><span style="font-weight:800;font-size:14px">Relaxation et conseils</span><span class="mut" style="font-size:12px;font-weight:600">Respiration, détente</span></button>
+<button class="card space" onClick="{{goCaf}}" style="grid-column:1 / -1;min-height:0;flex-direction:row;align-items:center;gap:12px"><span class="ico" style="background:#FFEBDD;color:#8A3B12"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"></path></svg></span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:800;font-size:14px">Démarches CAF et congés</span><span class="mut" style="font-size:12px;font-weight:600">Prime à la naissance, congé maternité, congé parental…</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#7A5A6C"><path d="M9 5l7 7-7 7"></path></svg></button>
+</section>
+
+<div class="filters" role="tablist" aria-label="Type de contenu">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+<button class="fchip" role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="background: {{f.bg}}; color: {{f.fg}}; border: 1.5px solid {{f.bd}}">{{f.label}}</button>
+</sc-for>
+</div>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+<button class="card row item" onClick="{{it.open}}">
+<span class="ico" style="background: {{it.bg}}; color: {{it.fg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{it.d}}"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-weight:800;font-size:14px;line-height:19px">{{it.t}}</span><span class="mut" style="font-size:12px;font-weight:700">{{it.kind}} · {{it.dur}}</span></span>
+<sc-if value="{{it.playing}}" hint-placeholder-val="{{ false }}"><span class="chip" style="background:#C2336A;color:#FFFFFF">En lecture</span></sc-if>
+</button>
+</sc-for>
+<p class="mut" style="font-size:12px;font-weight:700;line-height:17px">Contenus relus par l'équipe de votre maternité. Ils ne remplacent pas les conseils de vos professionnels de santé.</p>
+</section>
+
+</main>
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</template>
+<template id="tpl-Assistant">
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden">
+<header class="row" style="padding:20px 20px 12px;background:#FFF5F7">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><h1 class="serif" style="font-size:22px;font-weight:700;line-height:28px">Demander à Madeline</h1><p class="mut" style="font-size:12px;font-weight:700">Questions générales · sources médicales fiables</p></div>
+</header>
+
+<div class="row" style="margin:0 20px 8px;gap:8px;background:#FFEFD9;border-radius:14px;padding:10px 12px">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#7A4100"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+<p style="font-size:12px;line-height:16px;font-weight:700;color:#7A4100;flex:1">Urgence : appelez le <a href="tel:15" style="color:#7A4100">15</a> ou votre maternité. Madeline ne pose pas de diagnostic.</p>
+</div>
+
+<main class="scroll" aria-live="polite" style="padding:8px 20px 16px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="2">
+<sc-if value="{{m.mine}}" hint-placeholder-val="{{ false }}"><p class="me">{{m.txt}}</p></sc-if>
+<sc-if value="{{m.bot}}" hint-placeholder-val="{{ true }}">
+<div class="bot">
+<div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip c-ia"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>Madeline</span><sc-if value="{{m.urgent}}" hint-placeholder-val="{{ false }}"><span class="chip c-al">À signaler sans attendre</span></sc-if></div>
+<p style="font-size:14px;line-height:20px;font-weight:600">{{m.txt}}</p>
+<sc-if value="{{m.hasSrc}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="mut" style="font-size:11.5px;font-weight:800;align-self:center">Sources :</span>
+<sc-for list="{{m.src}}" as="sr" hint-placeholder-count="2"><span class="chip c-mu">{{sr.n}}</span></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{m.hasOri}}" hint-placeholder-val="{{ false }}"><p style="font-size:12.5px;line-height:18px;font-weight:800;color:#9C2356;background:#FCE4EC;border-radius:12px;padding:8px 10px">{{m.ori}}</p></sc-if>
+</div>
+</sc-if>
+</sc-for>
+</main>
+
+<footer style="padding:10px 20px 20px;display:flex;flex-direction:column;gap:10px;background:#FFF5F7;box-shadow:0 -6px 14px rgba(194,51,106,.06)">
+<div style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px">
+<sc-for list="{{sugs}}" as="q" hint-placeholder-count="4">
+<button class="sug" onClick="{{q.ask}}">{{q.q}}</button>
+</sc-for>
+</div>
+<div class="compose">
+<label style="position:absolute;width:1px;height:1px;overflow:hidden" for="ask">Votre question</label>
+<input id="ask" placeholder="Posez votre question…" value="{{draft}}" onChange="{{onDraft}}">
+<button class="ib" aria-label="Envoyer" onClick="{{send}}" style="background:#C2336A;color:#FFFFFF;box-shadow:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg></button>
+</div>
+</footer>
+</div>
+</template>
+<template id="tpl-Partage">
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#FFF5F7;font-family:'Nunito',system-ui,sans-serif;color:#3D1F33;overflow:hidden">
+<main class="scroll" style="padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+
+<header class="row">
+<a class="ib" href="Main.dc.html" aria-label="Retour à l'accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><h1 class="serif" style="font-size:24px;font-weight:700;line-height:30px">Partager mon dossier</h1><p class="mut" style="font-size:12px;font-weight:700">Le professionnel scanne le QR code</p></div>
+</header>
+
+<div class="row" role="tablist" aria-label="Professionnel" style="gap:4px;background:#FFFFFF;border-radius:999px;padding:4px">
+<sc-for list="{{pros}}" as="p" hint-placeholder-count="3">
+<button class="seg" role="tab" aria-selected="{{p.on}}" onClick="{{p.pick}}" style="background: {{p.bg}}; color: {{p.fg}}">{{p.label}}</button>
+</sc-for>
+</div>
+
+<section class="card" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px">
+<div style="padding:14px;border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 2px #F3C6D7">
+<div class="qr" role="img" aria-label="QR code de partage pour : {{proName}}">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="625"><span style="background: {{c.b}}"></span></sc-for>
+</div>
+</div>
+<p style="font-size:18px;font-weight:800;letter-spacing:.12em">{{code}}</p>
+<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:center"><span class="chip c-ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>Accès sécurisé</span><span class="chip" style="background:#FCE4EC;color:#9C2356">{{expire}}</span></div>
+<p class="mut" style="font-size:12.5px;line-height:18px;font-weight:700;text-align:center">{{proName}} verra uniquement les {{nSel}} catégories cochées ci-dessous. Le QR code est valable 24 h.</p>
+<button class="btn bs" onClick="{{regen}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"></path></svg>Générer un nouveau code</button>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:4px">
+<h2 class="h2" style="margin-bottom:6px">Informations partagées</h2>
+<sc-for list="{{scopes}}" as="sc" hint-placeholder-count="7">
+<button class="scope" role="checkbox" aria-checked="{{sc.on}}" onClick="{{sc.toggle}}">
+<span class="box" style="background: {{sc.bg}}; border: 2px solid {{sc.bd}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-weight:800;font-size:14px">{{sc.t}}</span><span class="mut" style="font-size:12px;font-weight:600">{{sc.sub}}</span></span>
+</button>
+</sc-for>
+</section>
+
+</main>
+<nav class="tabbar" aria-label="Navigation principale">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{t.href}}" style="color: {{t.fg}}; background: {{t.bg}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</a>
+</sc-for>
+</nav>
+</div>
+</template>
+<script>
+/* Madeline — moteur de prototype autonome (aucune dépendance) */
+(function () {
+  var SCREENS = {};
+  var ORDER = [];
+  var cur = null;
+  var host = null;
+  var pending = false;
+
+  function DCLogic(props) { this.props = props || {}; this.state = null; }
+  DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state || {}) : p;
+    this.state = Object.assign({}, this.state || {}, next || {});
+    schedule();
+  };
+  DCLogic.prototype.forceUpdate = function () { schedule(); };
+  window.DCLogic = DCLogic;
+
+  var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+  var ANY = /\{\{\s*([^}]+?)\s*\}\}/g;
+
+  function lookup(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (path === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return parseFloat(path);
+    var parts = path.split('.');
+    var v, found = false;
+    for (var i = scope.length - 1; i >= 0; i--) {
+      if (scope[i] && Object.prototype.hasOwnProperty.call(scope[i], parts[0])) { v = scope[i][parts[0]]; found = true; break; }
+    }
+    if (!found) return undefined;
+    for (var k = 1; k < parts.length; k++) { if (v == null) return undefined; v = v[parts[k]]; }
+    return v;
+  }
+  function interp(str, scope) {
+    return str.replace(ANY, function (_, p) { var v = lookup(p, scope); return v == null ? '' : String(v); });
+  }
+
+  function build(src, scope, parent) {
+    if (src.nodeType === 3) {
+      var t = src.nodeValue;
+      parent.appendChild(document.createTextNode(t.indexOf('{{') >= 0 ? interp(t, scope) : t));
+      return;
+    }
+    if (src.nodeType !== 1) return;
+    var tag = src.localName;
+    if (tag === 'sc-for') {
+      var m = WHOLE.exec(src.getAttribute('list') || '');
+      var list = m ? lookup(m[1], scope) : [];
+      var as = src.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) {
+        var sc = { $index: idx }; sc[as] = it;
+        var s2 = scope.concat([sc]);
+        for (var c = src.firstChild; c; c = c.nextSibling) build(c, s2, parent);
+      });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mi = WHOLE.exec(src.getAttribute('value') || '');
+      if (mi && lookup(mi[1], scope)) for (var c2 = src.firstChild; c2; c2 = c2.nextSibling) build(c2, scope, parent);
+      return;
+    }
+    var el = src.namespaceURI === 'http://www.w3.org/2000/svg'
+      ? document.createElementNS(src.namespaceURI, src.localName)
+      : document.createElement(src.localName);
+    var valueProp;
+    var attrs = Array.prototype.slice.call(src.attributes);
+    attrs.forEach(function (a) {
+      var name = a.name, val = a.value;
+      if (name.indexOf('hint-') === 0) return;
+      if (val.indexOf('{{') < 0) { el.setAttribute(name, val); return; }
+      var w = WHOLE.exec(val);
+      if (w && name.indexOf('on') === 0 && name.length > 2) {
+        var fn = lookup(w[1], scope);
+        var ev = name.slice(2).toLowerCase();
+        if (ev === 'change' && (tag === 'input' || tag === 'textarea')) ev = 'input';
+        if (typeof fn === 'function') el.addEventListener(ev, function (e) { fn(e); });
+        return;
+      }
+      var out = w ? lookup(w[1], scope) : interp(val, scope);
+      if (name === 'value') valueProp = out == null ? '' : String(out);
+      el.setAttribute(name, out == null ? '' : String(out));
+    });
+    for (var c3 = src.firstChild; c3; c3 = c3.nextSibling) build(c3, scope, el);
+    if (valueProp !== undefined) el.value = valueProp;
+    parent.appendChild(el);
+  }
+
+  function snapshot() {
+    var snap = { scroll: [], focus: null };
+    if (!host) return snap;
+    host.querySelectorAll('.scroll, [role=dialog], .filters, .tbl, main').forEach(function (n, i) {
+      snap.scroll.push([i, n.scrollTop, n.scrollLeft]);
+    });
+    var ae = document.activeElement;
+    if (ae && host.contains(ae) && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) {
+      var fields = Array.prototype.slice.call(host.querySelectorAll('input, textarea'));
+      snap.focus = [fields.indexOf(ae), ae.selectionStart, ae.selectionEnd];
+    }
+    return snap;
+  }
+  function restore(snap) {
+    var nodes = host.querySelectorAll('.scroll, [role=dialog], .filters, .tbl, main');
+    snap.scroll.forEach(function (s) { var n = nodes[s[0]]; if (n) { n.scrollTop = s[1]; n.scrollLeft = s[2]; } });
+    if (snap.focus && snap.focus[0] >= 0) {
+      var f = host.querySelectorAll('input, textarea')[snap.focus[0]];
+      if (f) { f.focus(); try { f.setSelectionRange(snap.focus[1], snap.focus[2]); } catch (e) {} }
+    }
+  }
+
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    Promise.resolve().then(function () { pending = false; render(true); });
+  }
+
+  function render(keep) {
+    var s = SCREENS[cur];
+    if (!s) return;
+    if (!s.inst) s.inst = new s.Cls({});
+    var snap = keep ? snapshot() : null;
+    var vals = s.inst.renderVals() || {};
+    var frag = document.createDocumentFragment();
+    var tpl = document.getElementById('tpl-' + cur);
+    for (var c = tpl.content.firstChild; c; c = c.nextSibling) build(c, [vals], frag);
+    host.innerHTML = '';
+    host.appendChild(frag);
+    if (snap) restore(snap);
+  }
+
+  function go(name, push) {
+    if (!SCREENS[name]) name = ORDER[0];
+    var changed = name !== cur;
+    cur = name;
+    document.getElementById('screen-css').textContent = SCREENS[name].css;
+    document.title = SCREENS[name].title;
+    render(false);
+    if (changed) { window.scrollTo(0, 0); }
+    if (push !== false && location.hash !== '#/' + name) history.replaceState(null, '', '#/' + name);
+    document.querySelectorAll('[data-go]').forEach(function (a) {
+      var on = a.getAttribute('data-go') === name;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    var m = /^([A-Za-z0-9_-]+)\.dc\.html$/.exec(href);
+    if (m) { e.preventDefault(); go(m[1]); return; }
+    if (href.charAt(0) === '#' && href.length > 1 && href.charAt(1) !== '/') {
+      var t = document.getElementById(href.slice(1));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+  });
+  window.addEventListener('hashchange', function () {
+    var n = location.hash.replace(/^#\/?/, '');
+    if (n && n !== cur) go(n, false);
+  });
+
+  window.Madeline = {
+    def: function (name, title, css, Cls) { SCREENS[name] = { title: title, css: css, Cls: Cls, inst: null }; ORDER.push(name); },
+    go: go,
+    reset: function () { Object.keys(SCREENS).forEach(function (k) { SCREENS[k].inst = null; }); render(false); },
+    start: function (hostEl) {
+      host = hostEl;
+      var n = location.hash.replace(/^#\/?/, '');
+      go(SCREENS[n] ? n : ORDER[0]);
+    }
+  };
+})();
+
+</script>
+<script>
+Madeline.def('Main', 'Madeline — Accueil', `
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bp{background:#C2336A;color:#FFFFFF}.bp:hover{background:#A82A5B;color:#FFFFFF}
+.bs{background:#FCE4EC;color:#9C2356}.bg{background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.ico{flex:none;width:40px;height:40px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12px;line-height:17px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.tile{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#3D1F33;min-height:118px;box-sizing:border-box}
+.tile:hover{color:#3D1F33;box-shadow:0 0 0 2px #F3C6D7}
+`, (function(){
+
+class Component extends DCLogic {
+  renderVals() {
+    const cur = 'Main.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === cur ? '#C2336A' : '#7A5A6C', bg: t[1] === cur ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const done = s.done || { g1: true };
+    const drop = 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z';
+    const pill = 'M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 7l7 7';
+    const raw = [
+      { id: 'g1', label: 'Glycémie après le petit-déjeuner', sub: '9 h 12 · 1,08 g/L', d: drop, bg: '#E2F3EE', fg: '#1D6152' },
+      { id: 'g2', label: 'Glycémie après le déjeuner', sub: 'Rappel à 14 h 00', d: drop, bg: '#E2F3EE', fg: '#1D6152' },
+      { id: 'm1', label: 'Sulfate ferreux 80 mg', sub: 'Rappel à 18 h 00 · 1 comprimé', d: pill, bg: '#FCE4EC', fg: '#9C2356' }
+    ];
+    const todos = raw.map(t => {
+      const dn = !!done[t.id];
+      return Object.assign({}, t, { done: dn, deco: dn ? 'line-through' : 'none', ring: dn ? '#1D6152' : '#D9B8C7', fill: dn ? '#1D6152' : '#FFFFFF',
+        toggle: () => { const n = Object.assign({}, done); n[t.id] = !dn; this.setState({ done: n }); } });
+    });
+    return { tabs, todos };
+  }
+}
+
+return Component;
+})());
+Madeline.def('Planning', 'Madeline — Planning de grossesse', `
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bp{background:#C2336A;color:#FFFFFF}.bp:hover{background:#A82A5B;color:#FFFFFF}
+.bs{background:#FCE4EC;color:#9C2356}.bg{background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.ico{flex:none;width:40px;height:40px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12px;line-height:17px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.seg{flex:1;min-height:40px;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.sw{width:48px;height:28px;border-radius:999px;border:0;padding:3px;cursor:pointer;display:flex;flex:none}
+.sw span{width:22px;height:22px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.slot{min-height:52px;border-radius:16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-align:left;padding:0 14px;display:flex;align-items:center;justify-content:space-between}
+`, (function(){
+
+class Component extends DCLogic {
+  renderVals() {
+    const cur = 'Planning.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === cur ? '#C2336A' : '#7A5A6C', bg: t[1] === cur ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const tri = s.tri || 'T2';
+    const I = { c: 'M5 21v-1a7 7 0 0 1 14 0v1M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', e: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z', b: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3', v: 'M18 2l4 4M15 5l4 4M17 7l-9 9-4 1 1-4 9-9M8 16l-3 3' };
+    const TYPE = { c: ['Consultation', '#FCE4EC', '#9C2356'], e: ['Échographie', '#FFEBDD', '#8A3B12'], b: ['Biologie', '#EFEAFB', '#553A99'], v: ['Vaccination', '#E2F3EE', '#1D6152'] };
+    const ST = { ok: ['Réalisé', 'c-ok'], cf: ['Confirmé', 'c-ok'], pr: ['Prescrit', 'c-pr'], ap: ['À planifier', 'c-al'], ia: ['Semble manquer · IA', 'c-ia'], di: ['À aborder en consultation', 'c-mu'] };
+    const DATA = {
+      T1: [['Consultation de déclaration de grossesse', '27 juil. 2026 · 9 SA', 'c', 'ok'], ['Bilan biologique initial (groupe, RAI, sérologies)', '27 juil. 2026', 'b', 'ok'], ['Échographie du 1er trimestre (11–13 SA + 6 j)', '21 août 2026 · 12 SA + 4 j', 'e', 'ok'], ['Entretien prénatal précoce', '2 sept. 2026', 'c', 'ok']],
+      T2: [['Consultation du 5e mois', '22 oct. 2026', 'c', 'ok'], ['Échographie du 2e trimestre (20–25 SA)', '29 oct. 2026 · 22 SA + 3 j', 'e', 'ok'], ['HGPO 75 g (24–28 SA)', '16 nov. 2026 · 25 SA', 'b', 'ok'], ['Sérologie toxoplasmose mensuelle', 'Novembre · non retrouvée dans le dossier', 'b', 'ia', 1], ['Consultation du 6e mois', 'Mer. 2 déc. 2026 · 10 h 30', 'c', 'cf'], ['Vaccination contre la coqueluche', 'Recommandée entre 20 et 36 SA', 'v', 'di']],
+      T3: [['Injection anti-D', 'Mer. 9 déc. 2026 · 28 SA + 4 j', 'b', 'pr'], ['Consultation du 7e mois', 'Fin décembre 2026', 'c', 'ap', 1], ['Échographie du 3e trimestre (30–35 SA)', 'Entre le 4 et le 18 janv. 2027', 'e', 'ap', 1], ['Consultation d\u2019anesthésie', '8e mois', 'c', 'ap', 1], ['Prélèvement vaginal (streptocoque B)', 'Entre 34 et 38 SA', 'b', 'pr'], ['Consultations des 8e et 9e mois', 'Février 2027', 'c', 'ap', 1]]
+    };
+    const events = DATA[tri].map(r => ({ t: r[0], w: r[1], d: I[r[2]], type: TYPE[r[2]][0], bg: TYPE[r[2]][1], fg: TYPE[r[2]][2], st: ST[r[3]][0], cls: ST[r[3]][1], cta: !!r[4], book: () => this.setState({ sheet: r[0], slot: 0, sent: false }) }));
+    const tris = [['T1', '1er trim.'], ['T2', '2e trim.'], ['T3', '3e trim.']].map(t => ({ label: t[1], on: tri === t[0], bg: tri === t[0] ? '#C2336A' : 'transparent', fg: tri === t[0] ? '#FFFFFF' : '#5E4352', pick: () => this.setState({ tri: t[0] }) }));
+    const sg = s.sg || {};
+    const sugs = [
+      { id: 'a', t: 'Réserver l\u2019échographie du 3e trimestre entre le 4 et le 18 janv.', why: 'Créneau correspondant à 32–34 SA, compatible avec vos autres rendez-vous.', cta: 'Ajouter à mon agenda', okLabel: 'Ajouté à votre agenda personnel' },
+      { id: 'b', t: 'Aborder la vaccination contre la coqueluche le 2 déc.', why: 'Recommandée à chaque grossesse entre 20 et 36 SA. Aucune vaccination enregistrée.', cta: 'Ajouter à mes questions', okLabel: 'Ajouté aux questions pour le 2 déc.' }
+    ].map(x => Object.assign({}, x, { pending: !sg[x.id], accepted: sg[x.id] === 'ok', dismissed: sg[x.id] === 'no',
+      accept: () => this.setState({ sg: Object.assign({}, sg, { [x.id]: 'ok' }) }), dismiss: () => this.setState({ sg: Object.assign({}, sg, { [x.id]: 'no' }) }) }));
+    const nf = s.nf || { a: true, b: true, c: true, d: true };
+    const notifs = [['a', 'Consultations'], ['b', 'Échographies'], ['c', 'Examens biologiques'], ['d', 'Vaccinations et examens recommandés']].map(n => ({ label: n[1], on: !!nf[n[0]], track: nf[n[0]] ? '#C2336A' : '#E5D3DB', pos: nf[n[0]] ? 'flex-end' : 'flex-start', toggle: () => this.setState({ nf: Object.assign({}, nf, { [n[0]]: !nf[n[0]] }) }) }));
+    const slot = s.slot || 0;
+    const slots = [['Lun. 4 janv. · 9 h 15', 'Cabinet d\u2019échographie'], ['Jeu. 7 janv. · 14 h 00', 'Maternité'], ['Mar. 12 janv. · 11 h 30', 'Cabinet d\u2019échographie']].map((x, i) => ({ label: x[0], where: x[1], bg: slot === i ? '#C2336A' : '#FFFFFF', fg: slot === i ? '#FFFFFF' : '#3D1F33', bd: slot === i ? '#C2336A' : '#EBCFDB', pick: () => this.setState({ slot: i, sent: false }) }));
+    return { tabs, tris, events, sugs, notifs, slots, sheet: !!s.sheet, sheetTitle: s.sheet || '', sent: !!s.sent,
+      closeSheet: () => this.setState({ sheet: null }), send: () => this.setState({ sent: true }) };
+  }
+}
+
+return Component;
+})());
+Madeline.def('Dossier', 'Madeline — Dossier médical', `
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bp{background:#C2336A;color:#FFFFFF}.bp:hover{background:#A82A5B;color:#FFFFFF}
+.bs{background:#FCE4EC;color:#9C2356}.bg{background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.ico{flex:none;width:40px;height:40px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12px;line-height:17px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.fchip{flex:none;min-height:38px;padding:0 14px;border-radius:999px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.doc{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;box-sizing:border-box;padding:12px 14px}
+.field{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1.5px solid #EBCFDB;border-radius:999px;padding:0 16px;min-height:48px}
+.field input{border:0;outline:0;font:inherit;font-size:14px;flex:1;background:transparent;color:#3D1F33}
+`, (function(){
+
+class Component extends DCLogic {
+  renderVals() {
+    const cur = 'Dossier.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === cur ? '#C2336A' : '#7A5A6C', bg: t[1] === cur ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const f = s.f || 'Tous';
+    const C = { 'Comptes rendus': ['#FCE4EC', '#9C2356'], 'Analyses': ['#EFEAFB', '#553A99'], 'Échographies': ['#FFEBDD', '#8A3B12'], 'Ordonnances': ['#E2F3EE', '#1D6152'], 'Consultations': ['#F3EAEE', '#5E4352'] };
+    const ALL = [
+      { t: 'Ordonnance — autosurveillance glycémique', date: '19 nov. 2026', cat: 'Ordonnances', from: 'Dr [Nom], diabétologue', key: 'Lecteur + bandelettes · 4 mesures par jour', items: [['Matériel', 'Lecteur de glycémie, bandelettes, lancettes'], ['Fréquence', '4 mesures par jour'], ['Prescripteur', 'Dr [Nom]']] },
+      { t: 'Compte rendu — consultation de diabétologie', date: '19 nov. 2026', cat: 'Comptes rendus', from: 'Service de diabétologie', key: 'Objectifs glycémiques définis', items: [['Objectif à jeun', '< 0,95 g/L'], ['Objectif 2 h après repas', '< 1,20 g/L'], ['Suivi', 'Consultation diététique prévue']] },
+      { t: 'Numération formule sanguine', date: '16 nov. 2026', cat: 'Analyses', from: 'Laboratoire [Nom]', key: 'Hémoglobine 10,2 g/dL · signalé par le laboratoire', items: [['Hémoglobine', '10,2 g/dL'], ['Signalement', 'Résultat à communiquer'], ['Biologiste', 'Dr [Nom]']] },
+      { t: 'HGPO 75 g', date: '16 nov. 2026', cat: 'Analyses', from: 'Laboratoire [Nom]', key: 'Conclusion médicale : diabète gestationnel', items: [['À jeun', '0,94 g/L'], ['1 h', '1,85 g/L'], ['2 h', '1,62 g/L'], ['Conclusion', 'Diabète gestationnel (médecin)']] },
+      { t: 'Compte rendu — échographie du 2e trimestre', date: '29 oct. 2026', cat: 'Échographies', from: 'Cabinet d\u2019échographie [Nom]', key: 'EPF 480 g · biométries extraites', items: [['Terme', '22 SA + 3 j'], ['Périmètre crânien', '200 mm'], ['Périmètre abdominal', '175 mm'], ['Longueur fémorale', '38 mm'], ['Poids fœtal estimé', '480 g']] },
+      { t: 'Consultation prénatale du 5e mois', date: '22 oct. 2026', cat: 'Consultations', from: 'Sage-femme [Nom]', key: 'Tension 112/70 · hauteur utérine 20 cm', items: [['Tension artérielle', '112/70'], ['Hauteur utérine', '20 cm'], ['Prochain rendez-vous', '6e mois']] },
+      { t: 'Ordonnance — sulfate ferreux', date: '22 oct. 2026', cat: 'Ordonnances', from: 'Sage-femme [Nom]', key: 'Sulfate ferreux 80 mg · 1 par jour', items: [['Médicament', 'Sulfate ferreux 80 mg'], ['Posologie', '1 comprimé par jour'], ['Durée', '3 mois']] },
+      { t: 'Compte rendu — échographie du 1er trimestre', date: '21 août 2026', cat: 'Échographies', from: 'Cabinet d\u2019échographie [Nom]', key: 'LCC 62 mm · datation de la grossesse', items: [['Terme', '12 SA + 4 j'], ['Longueur crânio-caudale', '62 mm'], ['Périmètre crânien', '78 mm']] },
+      { t: 'Bilan biologique initial', date: '27 juil. 2026', cat: 'Analyses', from: 'Laboratoire [Nom]', key: 'Groupe O Rh négatif · toxoplasmose non immunisée', items: [['Groupe sanguin', 'O Rhésus négatif'], ['Toxoplasmose', 'Non immunisée'], ['Rubéole', 'Immunisée']] }
+    ];
+    const list = f === 'Tous' ? ALL : ALL.filter(d => d.cat === f);
+    const docs = list.map(d => Object.assign({}, d, { bg: C[d.cat][0], fg: C[d.cat][1], open: () => this.setState({ doc: d.t }) }));
+    const filters = ['Tous', 'Comptes rendus', 'Analyses', 'Échographies', 'Ordonnances', 'Consultations'].map(x => ({ label: x, on: f === x, bg: f === x ? '#3D1F33' : '#FFFFFF', fg: f === x ? '#FFFFFF' : '#3D1F33', bd: f === x ? '#3D1F33' : '#EBCFDB', pick: () => this.setState({ f: x }) }));
+    const sel = ALL.find(d => d.t === s.doc);
+    const doc = sel ? Object.assign({}, sel, { items: sel.items.map(r => ({ k: r[0], v: r[1] })) }) : { t: '', date: '', from: '', cat: '', items: [] };
+    const timeline = [
+      ['27 juil. · 9 SA', 'Début du suivi. Groupe O Rhésus négatif, non immunisée contre la toxoplasmose.', 'Bilan biologique initial', '#C2336A'],
+      ['21 août · 12 SA + 4 j', 'Échographie du 1er trimestre réalisée, datation de la grossesse.', 'CR échographie T1', '#E89AB8'],
+      ['29 oct. · 22 SA + 3 j', 'Échographie du 2e trimestre : biométries reportées dans le compte rendu.', 'CR échographie T2', '#E89AB8'],
+      ['16 nov. · 25 SA', 'Diabète gestationnel retenu par le médecin. Hémoglobine à 10,2 g/dL signalée par le laboratoire.', 'HGPO, NFS', '#C2336A'],
+      ['19 nov.', 'Mise en place de l\u2019autosurveillance glycémique, objectifs fixés par l\u2019équipe.', 'CR diabétologie, ordonnance', '#E89AB8'],
+      ['À venir', 'Consultation du 6e mois le 2 déc., injection anti-D le 9 déc.', 'Planning', '#B9A2E3']
+    ].map(r => ({ when: r[0], txt: r[1], src: r[2], dot: r[3] }));
+    return { tabs, filters, docs, timeline, syn: !!s.syn, noSyn: !s.syn, gen: () => this.setState({ syn: true }), hasDoc: !!sel, doc, close: () => this.setState({ doc: null }) };
+  }
+}
+
+return Component;
+})());
+Madeline.def('Bebe', 'Madeline — Développement du bébé', `
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12px;line-height:17px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.seg{flex:1;min-height:40px;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.stat{background:#FFF5F7;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.acc{border:0;background:transparent;font:inherit;color:#3D1F33;cursor:pointer;width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;text-align:left;font-weight:800;font-size:14px;padding:0}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{text-align:left;font-weight:800;color:#7A5A6C;padding:6px 4px;border-bottom:1px solid #F0DCE5}
+td{padding:9px 4px;border-bottom:1px solid #F5E6EC;font-weight:700}
+`, (function(){
+
+class Component extends DCLogic {
+  renderVals() {
+    const curTab = 'Bebe.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === curTab ? '#C2336A' : '#7A5A6C', bg: t[1] === curTab ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const SA = [12, 16, 20, 24, 28, 32, 36, 40];
+    const M = {
+      PC: { name: 'Périmètre crânien', unit: 'mm', max: 380, lo: [65,115,165,205,245,280,305,320], hi: [80,135,185,230,270,305,335,355], pts: [[12.57,78],[22.43,200]] },
+      PA: { name: 'Périmètre abdominal', unit: 'mm', max: 380, lo: [50,95,140,180,220,255,290,320], hi: [65,115,160,205,250,290,330,365], pts: [[12.57,60],[22.43,175]] },
+      LF: { name: 'Longueur fémorale', unit: 'mm', max: 85, lo: [6,18,30,40,49,57,64,70], hi: [10,23,35,46,55,63,71,78], pts: [[12.57,9],[22.43,38]] },
+      EPF: { name: 'Poids fœtal estimé', unit: 'g', max: 4000, lo: [10,90,290,560,950,1500,2300,2900], hi: [25,130,380,740,1250,1950,2900,3800], pts: [[22.43,480]] }
+    };
+    const k = s.m || 'EPF';
+    const m = M[k];
+    const X = w => (34 + (w - 12) / 28 * 274).toFixed(1);
+    const Y = v => (12 + (1 - v / m.max) * 160).toFixed(1);
+    const up = SA.map((w, i) => X(w) + ',' + Y(m.hi[i]));
+    const dn = SA.map((w, i) => X(w) + ',' + Y(m.lo[i])).reverse();
+    const band = up.concat(dn).join(' ');
+    const mid = SA.map((w, i) => X(w) + ',' + Y((m.lo[i] + m.hi[i]) / 2)).join(' ');
+    const line = m.pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' ');
+    const dots = m.pts.map(p => { const x = +X(p[0]), y = +Y(p[1]); return 'M' + (x - 5) + ' ' + y + 'a5 5 0 1 0 10 0a5 5 0 1 0 -10 0'; }).join('');
+    const cur = { name: m.name, unit: m.unit, top: String(m.max), half: String(m.max / 2), aria: m.name + ' : mesures de vos échographies placées dans la zone de référence' };
+    const ms = Object.keys(M).map(x => ({ k: x, on: x === k, bg: x === k ? '#C2336A' : 'transparent', fg: x === k ? '#FFFFFF' : '#5E4352', pick: () => this.setState({ m: x }) }));
+    const IMGS = [{ label: 'Écho T2 · 29 oct.', sub: 'Image 1 / 2 · 22 SA + 3 j' }, { label: 'Écho T1 · 21 août', sub: 'Image 2 / 2 · 12 SA + 4 j' }];
+    const ii = s.img || 0;
+    const op = s.op || {};
+    const faq = [
+      ['PC, PA, LF : que signifient ces mesures ?', 'Le périmètre crânien (PC), le périmètre abdominal (PA) et la longueur du fémur (LF) sont mesurés pendant l\u2019échographie. Ensemble, ils permettent de suivre la croissance de votre bébé.'],
+      ['Comment est calculé le poids fœtal estimé ?', 'L\u2019échographiste le calcule à partir des mesures (PC, PA, LF) avec une formule de référence. C\u2019est une estimation, avec une marge d\u2019erreur.'],
+      ['Que représente la zone rose de la courbe ?', 'Elle correspond à l\u2019intervalle habituel pour un terme donné, selon la courbe de référence de votre maternité.'],
+      ['Mon bébé est-il « dans la norme » ?', 'Seul le professionnel qui suit votre grossesse peut interpréter vos mesures. Madeline vous aide à les visualiser.']
+    ].map((q, i) => ({ t: q[0], a: q[1], open: !!op[i], rot: op[i] ? 'rotate(180deg)' : 'none', toggle: () => this.setState({ op: Object.assign({}, op, { [i]: !op[i] }) }) }));
+    return { tabs, ms, cur, band, mid, line, dots, nowX: X(26.3), img: IMGS[ii], faq,
+      prev: () => this.setState({ img: (ii + 1) % 2 }), next: () => this.setState({ img: (ii + 1) % 2 }) };
+  }
+}
+
+return Component;
+})());
+Madeline.def('Diabete', 'Madeline — Diabète gestationnel', `
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bp{background:#C2336A;color:#FFFFFF}.bp:hover{background:#A82A5B;color:#FFFFFF}
+.bs{background:#FCE4EC;color:#9C2356}.bg{background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12px;line-height:17px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.mchip{min-height:40px;padding:0 12px;border-radius:999px;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+.inp{display:flex;align-items:center;gap:8px;border:1.5px solid #EBCFDB;border-radius:16px;padding:0 14px;min-height:52px;background:#FFFFFF}
+.inp input{border:0;outline:0;font:inherit;font-size:22px;font-weight:800;width:100%;color:#3D1F33;background:transparent}
+.sw{width:48px;height:28px;border-radius:999px;border:0;padding:3px;cursor:pointer;display:flex;flex:none}
+.sw span{width:22px;height:22px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+`, (function(){
+
+class Component extends DCLogic {
+  renderVals() {
+    const curTab = 'Main.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === curTab ? '#C2336A' : '#7A5A6C', bg: t[1] === curTab ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const MOM = [['aj', 'À jeun', 0.95], ['pd', 'Après petit-déj.', 1.2], ['pj', 'Après déjeuner', 1.2], ['pn', 'Après dîner', 1.2]];
+    const base = [[0.86,1.12,1.18,1.08],[0.90,1.05,1.26,1.15],[0.97,1.10,1.12,1.11],[0.84,1.15,1.31,1.19],[0.88,1.08,1.15,1.02],[0.91,1.14,1.24,1.10],[0.85,1.08,null,null]];
+    const added = s.added || {};
+    const days = base.map((d, i) => d.map((v, j) => (i === 6 && added[MOM[j][0]] != null) ? added[MOM[j][0]] : v));
+    const view = s.view || 'all';
+    const Y = v => 12 + (1.6 - v) / 1.0 * 150;
+    let inD = '', outD = '', n = 0;
+    days.forEach((d, i) => d.forEach((v, j) => {
+      if (v == null) return; n++;
+      if (view === 'aj' && j !== 0) return; if (view === 'pp' && j === 0) return;
+      const x = 46 + i * 42 + (j - 1.5) * 7, y = Y(v), out = v >= MOM[j][2];
+      const c = 'M' + (x - 4.5).toFixed(1) + ' ' + y.toFixed(1) + 'a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0';
+      if (out) outD += c; else inD += c;
+    }));
+    const mom = s.mom || 'pj';
+    const moments = MOM.map(m => ({ label: m[1], on: mom === m[0], bg: mom === m[0] ? '#3D1F33' : '#FFFFFF', fg: mom === m[0] ? '#FFFFFF' : '#3D1F33', bd: mom === m[0] ? '#3D1F33' : '#EBCFDB', pick: () => this.setState({ mom: m[0], msg: null }) }));
+    const views = [['all', 'Toutes'], ['aj', 'À jeun'], ['pp', 'Après repas']].map(v => ({ label: v[1], on: view === v[0], bg: view === v[0] ? '#FCE4EC' : '#FFFFFF', fg: view === v[0] ? '#9C2356' : '#5E4352', bd: view === v[0] ? '#F3C6D7' : '#EBCFDB', pick: () => this.setState({ view: v[0] }) }));
+    const save = () => {
+      const v = parseFloat(String(s.val || '').replace(',', '.'));
+      if (!(v > 0.3 && v < 4)) { this.setState({ msg: 'err' }); return; }
+      const lim = MOM.find(m => m[0] === mom)[2];
+      this.setState({ added: Object.assign({}, added, { [mom]: v }), val: '', msg: v >= lim ? 'out' : 'ok' });
+    };
+    const M = { ok: ['Mesure enregistrée, dans l\u2019objectif fixé par votre équipe.', '#E2F3EE', '#1D6152'], out: ['Mesure enregistrée. Elle dépasse l\u2019objectif fixé : elle sera visible par votre équipe.', '#FFEFD9', '#7A4100'], err: ['Saisissez une valeur en g/L, par exemple 1,05.', '#FCE4EC', '#9C2356'] };
+    const mm = M[s.msg] || M.ok;
+    const fmt = v => v.toFixed(2).replace('.', ',');
+    const hist = [];
+    MOM.slice().reverse().forEach((m, k) => { const j = 3 - k; const v = days[6][j]; if (v != null) hist.push({ when: 'Aujourd\u2019hui', moment: m[1], v: fmt(v), cls: v >= m[2] ? 'c-al' : 'c-ok' }); });
+    [[5, 3], [5, 2], [5, 1], [5, 0]].forEach(p => { const v = days[p[0]][p[1]]; hist.push({ when: 'Hier', moment: MOM[p[1]][1], v: fmt(v), cls: v >= MOM[p[1]][2] ? 'c-al' : 'c-ok' }); });
+    const share = s.share !== false;
+    return { tabs, moments, views, val: s.val || '', onVal: e => this.setState({ val: e.target.value, msg: null }), save,
+      msg: !!s.msg, msgTxt: mm[0], msgBg: mm[1], msgFg: mm[2],
+      y120: Y(1.2).toFixed(1), y120l: (Y(1.2) - 5).toFixed(1), y095: Y(0.95).toFixed(1), y095l: (Y(0.95) + 13).toFixed(1),
+      inDots: inD || 'M0 0', outDots: outD || 'M0 0', hist: hist.slice(0, 6),
+      trendTitle: 'Après le déjeuner, 3 mesures sur 6 jours dépassent l\u2019objectif fixé',
+      share, swBg: share ? '#C2336A' : '#E5D3DB', swPos: share ? 'flex-end' : 'flex-start', toggleShare: () => this.setState({ share: !share }),
+      sum: !!s.sum, noSum: !s.sum, makeSum: () => this.setState({ sum: true }), n: String(n),
+      sendLbl: s.sent ? 'Envoyée à votre équipe ✓' : 'Envoyer à mon équipe', sendSum: () => this.setState({ sent: true }) };
+  }
+}
+
+return Component;
+})());
+Madeline.def('Medicaments', 'Madeline — Médicaments', `
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-ok{background:#E2F3EE;color:#1D6152}.c-pr{background:#FCE4EC;color:#9C2356}.c-mu{background:#F3EAEE;color:#5E4352}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bp{background:#C2336A;color:#FFFFFF}.bp:hover{background:#A82A5B;color:#FFFFFF}
+.bs{background:#FCE4EC;color:#9C2356}.bg{background:#FFFFFF;color:#3D1F33;border:1.5px solid #EBCFDB}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.ico{flex:none;width:40px;height:40px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{font-size:12px;line-height:17px;color:#5E4352;background:#F7EEF2;border-radius:14px;padding:10px 12px}
+.seg{flex:1;min-height:40px;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.kv{display:grid;grid-template-columns:112px 1fr;gap:4px 10px;font-size:12.5px;line-height:17px}
+.kv dt{color:#7A5A6C;font-weight:700}.kv dd{margin:0;font-weight:700}
+.chk{width:30px;height:30px;border-radius:999px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF;flex:none;cursor:pointer}
+`, (function(){
+
+class Component extends DCLogic {
+  renderVals() {
+    const curTab = 'Main.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === curTab ? '#C2336A' : '#7A5A6C', bg: t[1] === curTab ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const dn = s.dn || {};
+    const doses = [['x', '14 h 00', 'Amoxicilline 1 g', '1 comprimé · prescrit · jour 1 sur 7'], ['f', '18 h 00', 'Sulfate ferreux 80 mg', '1 comprimé · prescrit'], ['a', '20 h 30', 'Alginate de sodium', 'Si besoin · au moins 2 h après le fer']].map(d => ({ h: d[1], name: d[2], sub: d[3], done: !!dn[d[0]], deco: dn[d[0]] ? 'line-through' : 'none', ring: dn[d[0]] ? '#1D6152' : '#D9B8C7', fill: dn[d[0]] ? '#1D6152' : '#FFFFFF', toggle: () => this.setState({ dn: Object.assign({}, dn, { [d[0]]: !dn[d[0]] }) }) }));
+    const op = s.op || { a: true };
+    const checks = [
+      { id: 'a', status: 'À vérifier par un professionnel', cls: 'c-al', ring: '#F6D9B0', kind: 'Selon le terme', t: 'Amoxicilline prescrite le 25 nov. à 26 SA', txt: 'Traitement d\u2019une infection urinaire (ECBU du 24 nov. positif). L\u2019amoxicilline est utilisable pendant la grossesse ; votre pharmacien vérifie le traitement avec l\u2019antibiogramme. Prenez-le jusqu\u2019au bout, même si vous allez mieux.', src: 'CRAT — fiche amoxicilline ; antibiogramme du laboratoire', lvl: 'Données CRAT rassurantes', upd: 'Consulté le 25 nov. 2026', concl: 'En attente de l\u2019avis de votre pharmacien' },
+      { id: 'b', status: 'Validé par votre pharmacien', cls: 'c-ok', ring: '#BFE3D8', kind: 'Interaction', t: 'Sulfate ferreux et alginate de sodium', txt: 'L\u2019alginate peut diminuer l\u2019absorption du fer lorsque les deux sont pris en même temps.', src: 'Thésaurus des interactions médicamenteuses (ANSM)', lvl: 'Précaution d\u2019emploi', upd: 'Consulté le 20 nov. 2026', concl: 'Prendre le fer au moins 2 h avant l\u2019alginate — validé le 20 nov. par [Pharmacien]' }
+    ].map(c => Object.assign({}, c, { open: !!op[c.id], more: op[c.id] ? 'Masquer les sources' : 'Voir sources et niveau de preuve', toggle: () => this.setState({ op: Object.assign({}, op, { [c.id]: !op[c.id] }) }) }));
+    const mode = s.mode || 'g';
+    const modes = [['g', 'Grossesse'], ['a', 'Allaitement']].map(m => ({ label: m[1], on: mode === m[0], bg: mode === m[0] ? '#C2336A' : 'transparent', fg: mode === m[0] ? '#FFFFFF' : '#5E4352', pick: () => this.setState({ mode: m[0] }) }));
+    const OK = '#1D6152', AL = '#7A4100';
+    const meds = [
+      ['Sulfate ferreux 80 mg', '1 comprimé par jour, le soir', 'Prescrit', 'c-pr', ['Utilisable pendant la grossesse', OK], ['Utilisable pendant l\u2019allaitement', OK]],
+      ['Vitamine D', 'Selon prescription', 'Prescrit', 'c-pr', ['Supplémentation selon prescription', OK], ['Utilisable pendant l\u2019allaitement', OK]],
+      ['Alginate de sodium', 'Si besoin, après les repas', 'Conseil officinal', 'c-mu', ['Utilisable pendant la grossesse', OK], ['Utilisable pendant l\u2019allaitement', OK]],
+      ['Paracétamol 1 g', 'Si besoin', 'Automédication', 'c-mu', ['Antalgique de référence pendant la grossesse', OK], ['Utilisable pendant l\u2019allaitement', OK]],
+      ['Amoxicilline 1 g', '3 fois par jour pendant 7 jours', 'Prescrit', 'c-pr', ['Utilisable pendant la grossesse', OK], ['Utilisable pendant l\u2019allaitement', OK]]
+    ].map(m => { const inf = mode === 'g' ? m[4] : m[5]; return { n: m[0], pos: m[1], o: m[2], ocls: m[3], info: inf[0], infoFg: inf[1], bg: m[3] === 'c-al' ? '#FFEFD9' : '#FCE4EC', fg: m[3] === 'c-al' ? '#7A4100' : '#9C2356' }; });
+    return { tabs, doses, checks, modes, meds };
+  }
+}
+
+return Component;
+})());
+Madeline.def('Ressources', 'Madeline — Ressources', `
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ok{background:#E2F3EE;color:#1D6152}.c-mu{background:#F3EAEE;color:#5E4352}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.ico{flex:none;width:44px;height:44px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.fchip{flex:none;min-height:38px;padding:0 14px;border-radius:999px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.item{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;box-sizing:border-box;padding:12px}
+.space{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#3D1F33;border:0;font:inherit;text-align:left;cursor:pointer;min-height:120px;box-sizing:border-box}
+`, (function(){
+
+class Component extends DCLogic {
+  renderVals() {
+    const curTab = 'Ressources.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === curTab ? '#C2336A' : '#7A5A6C', bg: t[1] === curTab ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const D = { p: 'M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z', a: 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6', d: 'M5 19c0-9 6-14 14-14 0 8-5 14-14 14zM5 19l8-8', r: 'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z', c: 'M3 10l9-6 9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18' };
+    const K = { p: ['Podcast', '#FCE4EC', '#9C2356'], a: ['Article', '#FFEBDD', '#8A3B12'], d: ['Diététique', '#E2F3EE', '#1D6152'], r: ['Relaxation', '#EFEAFB', '#553A99'], c: ['Démarches', '#FFEBDD', '#8A3B12'] };
+    const ALL = [
+      ['p1', 'p', 'Le 6e mois, semaine après semaine', '18 min', 1],
+      ['r1', 'r', 'Respiration guidée pour se détendre', '10 min', 1],
+      ['d1', 'd', 'Diabète gestationnel : composer ses repas', '6 min de lecture', 0],
+      ['a1', 'a', 'Comprendre ses échographies', '5 min de lecture', 0],
+      ['d2', 'd', 'Idées de collations équilibrées', 'Fiche pratique', 0],
+      ['p2', 'p', 'Préparer la naissance à deux', '24 min', 1],
+      ['a2', 'a', 'La vaccination pendant la grossesse', '4 min de lecture', 0],
+      ['d3', 'd', 'Toxoplasmose : précautions alimentaires', '4 min de lecture', 0],
+      ['r2', 'r', 'Détente avant le coucher', '15 min', 1],
+      ['d4', 'd', 'Le fer dans l\u2019alimentation', '4 min de lecture', 0],
+      ['r3', 'r', 'Étirements doux de grossesse (vidéo)', '12 min', 1],
+      ['c1', 'c', 'Déclarer sa grossesse à la CAF et à l\u2019Assurance maladie', 'Fiche pratique', 0],
+      ['c2', 'c', 'Prime à la naissance : conditions et demande', 'Fiche pratique', 0],
+      ['c3', 'c', 'Congé maternité : durée et indemnités', 'Fiche pratique', 0],
+      ['c4', 'c', 'Congé paternité et d\u2019accueil de l\u2019enfant', 'Fiche pratique', 0],
+      ['c5', 'c', 'Congé parental et PreParE', 'Fiche pratique', 0],
+      ['a3', 'a', 'Les examens du 3e trimestre', '6 min de lecture', 0]
+    ];
+    const f = s.f || 'all';
+    const cur = s.cur || 'p1';
+    const items = ALL.filter(x => f === 'all' || x[1] === f).map(x => ({ t: x[2], dur: x[3], kind: K[x[1]][0], bg: K[x[1]][1], fg: K[x[1]][2], d: D[x[1]], playing: x[0] === cur && x[4] === 1, open: () => { if (x[4]) this.setState({ cur: x[0], play: true }); } }));
+    const filters = [['all', 'Tout'], ['p', 'Podcasts'], ['a', 'Articles'], ['d', 'Diététique'], ['r', 'Relaxation'], ['c', 'Démarches CAF']].map(x => ({ label: x[1], on: f === x[0], bg: f === x[0] ? '#3D1F33' : '#FFFFFF', fg: f === x[0] ? '#FFFFFF' : '#3D1F33', bd: f === x[0] ? '#3D1F33' : '#EBCFDB', pick: () => this.setState({ f: x[0] }) }));
+    const c = ALL.find(x => x[0] === cur);
+    const play = !!s.play;
+    return { tabs, items, filters,
+      now: { t: c[2], dur: c[3], kind: K[c[1]][0], d: D[c[1]] }, prog: play ? '38%' : '12%', pos: play ? '6:51' : '2:10',
+      playLbl: play ? 'Pause' : 'Lecture', playD: play ? 'M7 5h3v14H7zM14 5h3v14h-3z' : 'M8 5l11 7-11 7z', toggle: () => this.setState({ play: !play }),
+      goDiet: () => this.setState({ f: 'd' }), goRelax: () => this.setState({ f: 'r' }), goCaf: () => this.setState({ f: 'c' }) };
+  }
+}
+
+return Component;
+})());
+Madeline.def('Assistant', 'Madeline — Assistant', `
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ia{background:#EFEAFB;color:#553A99}.c-al{background:#FFEFD9;color:#7A4100}.c-mu{background:#F3EAEE;color:#5E4352}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sug{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #E3D9F7;background:#FFFFFF;color:#553A99;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+.bot{align-self:flex-start;max-width:86%;background:#FFFFFF;border-radius:20px 20px 20px 6px;padding:14px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08);display:flex;flex-direction:column;gap:8px}
+.me{align-self:flex-end;max-width:80%;background:#C2336A;color:#FFFFFF;border-radius:20px 20px 6px 20px;padding:12px 14px;font-weight:700;font-size:14px;line-height:20px}
+.compose{display:flex;align-items:center;gap:8px;background:#FFFFFF;border-radius:999px;padding:4px 4px 4px 16px;border:1.5px solid #EBCFDB}
+.compose input{border:0;outline:0;font:inherit;font-size:14px;flex:1;background:transparent;color:#3D1F33;min-height:44px}
+`, (function(){
+
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const QA = {
+      'Puis-je prendre du paracétamol ?': { txt: 'Le paracétamol est l\u2019antalgique de référence pendant la grossesse, à la dose efficace la plus faible et sur la durée la plus courte. Les anti-inflammatoires comme l\u2019ibuprofène sont contre-indiqués à partir de 24 SA.', src: ['CRAT', 'ANSM'], ori: 'Si la douleur persiste, parlez-en à votre pharmacien ou à votre sage-femme.' },
+      'Quand se faire vacciner contre la coqueluche ?': { txt: 'La vaccination contre la coqueluche est recommandée à chaque grossesse, de préférence entre 20 et 36 SA, pour protéger le nouveau-né dès la naissance.', src: ['HAS'], ori: 'Votre sage-femme peut vous la prescrire : la question est ajoutée à votre consultation du 2 déc.' },
+      'Quelles collations avec mon diabète ?': { txt: 'Des collations associant un féculent ou un fruit à un produit laitier aident à répartir les glucides dans la journée. Votre plan alimentaire reste celui défini avec votre diététicienne.', src: ['HAS', 'Fiche maternité'], ori: 'Votre consultation diététique est prévue le 30 nov.' },
+      'Mon bébé bouge moins, est-ce normal ?': { txt: 'Une diminution des mouvements de votre bébé doit être signalée sans attendre, même en dehors des heures de consultation.', src: ['CNGOF'], ori: 'Contactez dès maintenant votre maternité ou appelez le 15.', urgent: true }
+    };
+    const intro = { bot: true, txt: 'Bonjour Léa. Je réponds à vos questions générales à partir de sources médicales fiables, et je vous oriente vers un professionnel si nécessaire.', src: [], ori: '' };
+    const hist = s.h || [];
+    const msgs = [intro].concat(hist).map(m => ({ mine: !!m.mine, bot: !m.mine, txt: m.txt, urgent: !!m.urgent, src: (m.src || []).map(n => ({ n })), hasSrc: (m.src || []).length > 0, ori: m.ori || '', hasOri: !!m.ori }));
+    const ask = q => {
+      const a = QA[q] || { txt: 'Je n\u2019ai pas trouvé de réponse fiable à cette question dans mes sources validées. Je préfère ne pas répondre plutôt que de risquer une information inexacte.', src: [], ori: 'Je vous conseille d\u2019en parler à votre sage-femme lors de votre prochaine consultation.' };
+      this.setState({ h: hist.concat([{ mine: true, txt: q }, Object.assign({ bot: true }, a)]), draft: '' });
+    };
+    const sugs = Object.keys(QA).map(q => ({ q, ask: () => ask(q) }));
+    return { msgs, sugs, draft: s.draft || '', onDraft: e => this.setState({ draft: e.target.value }), send: () => { const d = (s.draft || '').trim(); if (d) ask(d); } };
+  }
+}
+
+return Component;
+})());
+Madeline.def('Partage', 'Madeline — Partage par QR code', `
+body{margin:0}
+a{color:#B0285F}a:hover{color:#8E1F4C}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700}
+.card{background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(61,31,51,.05),0 6px 18px rgba(194,51,106,.08)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:16px;white-space:nowrap}
+.c-ok{background:#E2F3EE;color:#1D6152}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.bs{background:#FCE4EC;color:#9C2356}
+.ib{width:44px;height:44px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#3D1F33;cursor:pointer;text-decoration:none;flex:none;box-shadow:0 2px 10px rgba(194,51,106,.10)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tabbar{display:flex;gap:4px;padding:8px 10px 16px;background:#FFFFFF;border-radius:24px 24px 0 0;box-shadow:0 -4px 18px rgba(194,51,106,.10)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;font-size:11px;font-weight:800}
+.mut{color:#7A5A6C}
+.row{display:flex;align-items:center;gap:12px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.seg{flex:1;min-height:44px;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.qr{display:grid;grid-template-columns:repeat(25,8px);grid-auto-rows:8px;width:200px;height:200px}
+.scope{display:flex;align-items:center;gap:12px;min-height:48px;border:0;background:transparent;font:inherit;color:#3D1F33;cursor:pointer;width:100%;text-align:left;padding:0;border-bottom:1px solid #F5E6EC}
+.box{width:24px;height:24px;border-radius:8px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF;flex:none}
+.dur{flex:1;min-height:40px;border-radius:999px;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+`, (function(){
+
+class Component extends DCLogic {
+  renderVals() {
+    const curTab = 'Main.dc.html';
+    const TABS = [['Accueil','Main.dc.html','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['Planning','Planning.dc.html','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Dossier','Dossier.dc.html','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],['Bébé','Bebe.dc.html','M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],['Ressources','Ressources.dc.html','M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z']];
+    const tabs = TABS.map(t => ({ label: t[0], href: t[1], d: t[2], fg: t[1] === curTab ? '#C2336A' : '#7A5A6C', bg: t[1] === curTab ? '#FCE4EC' : 'transparent' }));
+    const s = this.state || {};
+    const SC = [['c1', 'Comptes rendus médicaux', 'Consultations, diabétologie'], ['c2', 'Résultats d\u2019analyses', 'Biologie de la grossesse'], ['c3', 'Échographies et mesures', 'Images et biométries'], ['c4', 'Ordonnances et traitements', 'Prescriptions, médicaments'], ['c5', 'Glycémies', 'Mesures et synthèses'], ['c6', 'Planning et rendez-vous', 'Examens réalisés et à venir'], ['c7', 'Contexte clinique utile', 'Terme, groupe sanguin, diabète']];
+    const DEF = { sf: ['c1','c2','c3','c4','c5','c6','c7'], bio: ['c2','c4','c7'], ph: ['c4','c7'] };
+    const pro = s.pro || 'sf';
+    const sel = s.sel || DEF[pro];
+    const pros = [['sf', 'Sage-femme'], ['bio', 'Biologiste'], ['ph', 'Pharmacien']].map(p => ({ label: p[1], on: pro === p[0], bg: pro === p[0] ? '#C2336A' : 'transparent', fg: pro === p[0] ? '#FFFFFF' : '#5E4352', pick: () => this.setState({ pro: p[0], sel: DEF[p[0]] }) }));
+    const scopes = SC.map(c => { const on = sel.indexOf(c[0]) >= 0; return { t: c[1], sub: c[2], on, bg: on ? '#C2336A' : '#FFFFFF', bd: on ? '#C2336A' : '#D9B8C7', toggle: () => this.setState({ sel: on ? sel.filter(x => x !== c[0]) : sel.concat([c[0]]) }) }; });
+    const dur = s.dur || 'd1';
+    const durs = [['d1', '24 h', 'Expire dans 24 h'], ['d7', '7 jours', 'Expire dans 7 jours'], ['once', 'Une consultation', 'Valable pour une consultation']].map(d => ({ label: d[1], on: dur === d[0], bg: dur === d[0] ? '#3D1F33' : '#FFFFFF', fg: dur === d[0] ? '#FFFFFF' : '#3D1F33', bd: dur === d[0] ? '#3D1F33' : '#EBCFDB', pick: () => this.setState({ dur: d[0] }) }));
+    const expire = 'Valable 24 h';
+    let seed = 7 + (s.n || 0) * 131 + sel.join('').length * 17 + pro.length * 29 + dur.length * 3;
+    const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const N = 25, D = '#3D1F33', L = '#FFFFFF';
+    const finder = (r, c) => { const f = (r0, c0) => { const y = r - r0, x = c - c0; if (y < 0 || x < 0 || y > 6 || x > 6) return null; return (y === 0 || y === 6 || x === 0 || x === 6 || (y >= 2 && y <= 4 && x >= 2 && x <= 4)); }; let v = f(0, 0); if (v === null) v = f(0, 18); if (v === null) v = f(18, 0); return v; };
+    const cells = [];
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const fv = finder(r, c); let on;
+      if (fv !== null) on = fv;
+      else if ((r === 7 && c < 8) || (c === 7 && r < 8) || (r === 7 && c > 16) || (c === 17 && r < 8) || (r === 17 && c < 8) || (c === 7 && r > 16)) on = false;
+      else if (r === 6) on = c % 2 === 0; else if (c === 6) on = r % 2 === 0;
+      else on = rnd() > 0.52;
+      cells.push({ b: on ? D : L });
+    }
+    const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const code = 'MDL-' + [0,1,2].map(() => A[Math.floor(rnd() * A.length)]).join('') + '-' + [0,1,2].map(() => A[Math.floor(rnd() * A.length)]).join('');
+    const proName = { sf: 'Votre sage-femme', bio: 'Le biologiste', ph: 'Le pharmacien' }[pro];
+    return { tabs, pros, scopes, durs, cells, code, expire, proName, nSel: String(sel.length), regen: () => this.setState({ n: (s.n || 0) + 1 }) };
+  }
+}
+
+return Component;
+})());
+</script>
+<script>Madeline.start(document.getElementById('screen'));</script>
+</body>
+</html>
