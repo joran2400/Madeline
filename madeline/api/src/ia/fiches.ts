@@ -51,6 +51,20 @@ export const FICHES: Fiche[] = [
       "Pour prévenir la listériose, éviter pendant la grossesse : fromages au lait cru (préférer les fromages à pâte pressée cuite comme le comté, sans la croûte), charcuteries à la coupe, rillettes, pâtés et foie gras, poissons fumés, coquillages crus, surimi, tarama, graines germées crues. Bien cuire viandes et poissons, réchauffer soigneusement les restes et plats cuisinés, respecter les dates limites, nettoyer régulièrement le réfrigérateur. Consulter en cas de fièvre.",
   },
   {
+    id: 'poisson',
+    titre: 'Poisson, fruits de mer et sushis',
+    sources: ['ANSES', 'Santé publique France'],
+    contenu:
+      "Pendant la grossesse, il est recommandé de manger du poisson deux fois par semaine, dont un poisson gras (saumon, maquereau, sardine, hareng), bien cuit à cœur : il apporte des oméga-3 utiles au développement du bébé. À éviter : poissons crus ou peu cuits (sushis, sashimis, tartares, ceviche, carpaccio), poissons fumés (saumon ou truite fumés), coquillages crus, surimi et tarama. Limiter les poissons prédateurs pouvant contenir du mercure (espadon, marlin, requin, lamproie) et ne pas consommer plus d'une fois par semaine de thon frais ou de poissons sauvages d'eau douce comme l'anguille ou le brochet.",
+  },
+  {
+    id: 'cafeine',
+    titre: 'Café, thé et caféine',
+    sources: ['EFSA', 'ANSES'],
+    contenu:
+      "Pendant la grossesse, il est recommandé de limiter la caféine à 200 mg par jour au maximum, soit environ deux tasses de café filtre. La caféine se trouve aussi dans le thé, certains sodas, le chocolat et les boissons énergisantes, à éviter pendant la grossesse. Les cafés et thés décaféinés ainsi que la plupart des tisanes peuvent être consommés ; demander l'avis d'un professionnel pour les tisanes à base de plantes médicinales.",
+  },
+  {
     id: 'alcool',
     titre: 'Alcool',
     sources: ['Santé publique France'],
