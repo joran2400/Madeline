@@ -11,7 +11,7 @@ import Groq, { APIError, AuthenticationError, RateLimitError } from 'groq-sdk';
 import type { z } from 'zod';
 
 /** Modèle utilisé ; modifiable par la variable d'environnement `GROQ_MODELE`. */
-export const MODELE_IA = process.env.GROQ_MODELE || 'llama-3.3-70b-versatile';
+export const MODELE_IA = process.env.GROQ_MODELE || 'openai/gpt-oss-120b';
 
 /** Libellé conservé avec chaque contenu rédigé par l'IA (règle CLAUDE.md n° 6). */
 export const REDACTION_IA = `IA générative (Groq · ${MODELE_IA})`;
@@ -51,7 +51,9 @@ export async function demanderJson<S extends z.ZodTypeAny>(
     const r = await clientIA().chat.completions.create({
       model: MODELE_IA,
       temperature: 0.2,
-      max_completion_tokens: maxTokens,
+      // Modèle à raisonnement : le budget couvre le raisonnement + la réponse JSON.
+      reasoning_effort: 'low',
+      max_completion_tokens: maxTokens + 2000,
       response_format: { type: 'json_object' },
       messages: [
         { role: 'system', content: systeme },

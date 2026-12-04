@@ -4,7 +4,7 @@
  * Garde-fous vérifiés par le serveur, texte par texte :
  * - tous les nombres du texte d'origine (valeurs, dates, termes) doivent se retrouver dans le texte
  *   reformulé, et aucun nouveau nombre ne doit apparaître ;
- * - longueur bornée, texte non vide ;
+ * - longueur bornée, texte non vide, parenthèses cohérentes ;
  * - en cas d'échec, le texte d'origine (règles) est conservé.
  * Les contenus restent des brouillons étiquetés IA, validés par un humain avant tout effet.
  */
@@ -21,6 +21,12 @@ export function memesNombres(source: string, sortie: string): boolean {
   const a = nombres(source);
   const b = nombres(sortie);
   return a.size === b.size && [...a].every((n) => b.has(n));
+}
+
+/** Même nombre de parenthèses ouvrantes et fermantes que le texte d'origine (pas de ponctuation cassée). */
+function parenthesesCoherentes(source: string, sortie: string): boolean {
+  const compte = (t: string, c: string) => t.split(c).length - 1;
+  return compte(sortie, '(') === compte(sortie, ')') && compte(sortie, '(') === compte(source, '(');
 }
 
 /** Vrai si tous les nombres de `sortie` figurent dans `source` (aucun nombre inventé). */
@@ -64,7 +70,7 @@ export async function reformuler(
   if (!r || r.textes.length !== textes.length) return origine;
   const ia = textes.map((t, i) => {
     const s = r.textes[i]?.trim() ?? '';
-    return aReformuler[i] && s.length > 0 && s.length <= t.length * 2 + 80 && memesNombres(t, s);
+    return aReformuler[i] && s.length > 0 && s.length <= t.length * 2 + 80 && memesNombres(t, s) && parenthesesCoherentes(t, s);
   });
   if (!ia.some(Boolean)) return origine;
   return { textes: textes.map((t, i) => (ia[i] ? r.textes[i].trim() : t)), ia, redaction: REDACTION_IA };
