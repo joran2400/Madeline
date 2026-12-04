@@ -1,0 +1,68 @@
+/*
+ * Styles de l'espace professionnel, repris tels quels des maquettes
+ * (SageFemme.dc.html, Biologiste.dc.html, Pharmacien.dc.html) et du design system.
+ * Utiliser ces classes pour rester fidèle à la maquette.
+ */
+:root {
+  --rose: #c2336a;
+  --rose-poudre: #fce4ec;
+  --blush: #fff5f7;
+  --prune: #3d1f33;
+  --mauve: #7a5a6c;
+}
+html, body, #racine { margin: 0; min-height: 100%; }
+body { background: #FFF5F7; font-family: 'Nunito', system-ui, sans-serif; color: #3D1F33; }
+a { color: #B0285F } a:hover { color: #8E1F4C }
+h1, h2, h3, h4, p { margin: 0 }
+:focus-visible { outline: 3px solid #C2336A; outline-offset: 2px; }
+
+.serif { font-family: 'Playfair Display', Georgia, serif }
+.h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 700 }
+.card { background: #FFFFFF; border-radius: 20px; padding: 20px; box-shadow: 0 1px 2px rgba(61,31,51,.05), 0 6px 18px rgba(194,51,106,.08); display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; line-height: 16px; white-space: nowrap }
+/* Statuts : toujours le même code couleur */
+.c-ia { background: #EFEAFB; color: #553A99 }   /* proposition de l'IA, à valider */
+.c-al { background: #FFEFD9; color: #7A4100 }   /* alerte de surveillance */
+.c-ok { background: #E2F3EE; color: #1D6152 }   /* validé par un professionnel */
+.c-pr { background: #FCE4EC; color: #9C2356 }   /* prescrit */
+.c-mu { background: #F3EAEE; color: #5E4352 }   /* information */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none; box-sizing: border-box }
+.btn:disabled { opacity: .55; cursor: default }
+.bp { background: #C2336A; color: #FFFFFF } .bp:hover:not(:disabled) { background: #A82A5B; color: #FFFFFF }
+.bs { background: #FCE4EC; color: #9C2356 }
+.bg { background: #FFFFFF; color: #3D1F33; border: 1.5px solid #EBCFDB }
+.mut { color: #7A5A6C }
+.lbl { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #7A5A6C }
+.row { display: flex; align-items: center; gap: 12px }
+.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.note { font-size: 12.5px; line-height: 18px; color: #5E4352; background: #F7EEF2; border-radius: 14px; padding: 10px 12px }
+
+/* Mise en page : barre latérale + contenu */
+.page { display: flex; flex-wrap: wrap; min-height: 100vh; background: #FFF5F7 }
+.side { flex: 1 1 240px; max-width: 300px; background: #3D1F33; color: #FFFFFF; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box }
+.content { flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px }
+.nav { display: flex; flex-direction: column; gap: 2px }
+.nav a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 12px; color: #F6E3EB; text-decoration: none; font-weight: 700; font-size: 14px }
+.nav a:hover { background: rgba(255,255,255,.08); color: #FFFFFF }
+.nav a.actif { background: #C2336A; color: #FFFFFF }
+.pt { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 10px; border-radius: 12px; color: #F6E3EB; font-size: 13px; font-weight: 700; text-decoration: none; border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer; width: 100% }
+.pt:hover { background: rgba(255,255,255,.06); color: #FFFFFF }
+.pt.actif { background: rgba(255,255,255,.1); color: #FFFFFF }
+.av { width: 34px; height: 34px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex: none }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px }
+.stat { background: #FFFFFF; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 1px 2px rgba(61,31,51,.05) }
+.tbl { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 13px }
+th { text-align: left; font-weight: 800; color: #7A5A6C; padding: 8px 8px; border-bottom: 1px solid #F0DCE5; white-space: nowrap }
+td { padding: 10px 8px; border-bottom: 1px solid #F5E6EC; font-weight: 700; vertical-align: middle }
+.al { display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 16px; background: #FFF8FA; flex-wrap: wrap }
+.field { display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1.5px solid #EBCFDB; border-radius: 999px; padding: 0 6px 0 16px; min-height: 48px }
+.field input { border: 0; outline: 0; font: inherit; font-size: 14px; flex: 1; background: transparent; color: #3D1F33; min-width: 0 }
+textarea { font: inherit; font-size: 14px; color: #3D1F33; border: 1.5px solid #EBCFDB; border-radius: 16px; padding: 12px 14px; resize: vertical; min-height: 72px; outline: 0; box-sizing: border-box; width: 100% }
+.q { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #E3D9F7; background: #FFFFFF; color: #553A99; font: inherit; font-weight: 800; font-size: 12.5px; cursor: pointer }
+
+/* Écrans hors maquette (connexion, saisie du code) */
+.centre { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box }
+.champ { min-height: 48px; border-radius: 14px; border: 1.5px solid #EBCFDB; padding: 0 14px; font: inherit; font-size: 15px; color: #3D1F33; background: #FFFFFF; box-sizing: border-box; width: 100% }
+.erreur { color: #9C2356; font-size: 13px; font-weight: 700 }

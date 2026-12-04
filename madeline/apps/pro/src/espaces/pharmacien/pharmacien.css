@@ -1,0 +1,12 @@
+/* Classes propres à la maquette Pharmacien.dc.html (absentes de styles.css), limitées à cet espace. */
+.esp-pha { display: contents }
+.esp-pha .kv { display: grid; grid-template-columns: 150px 1fr; gap: 6px 14px; font-size: 13px; line-height: 18px; margin: 0 }
+.esp-pha .kv dt { color: #7A5A6C; font-weight: 700 }
+.esp-pha .kv dd { margin: 0; font-weight: 700 }
+.esp-pha .mchip { min-height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer }
+.esp-pha textarea { min-height: 96px }
+.esp-pha .chk { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #F5E6EC }
+.esp-pha .chk:last-child { border-bottom: 0 }
+.esp-pha .verif { background: #FFF8FA; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px }
+.crat { display: flex; flex-direction: column; gap: 4px; background: rgba(255,255,255,.08); border-radius: 14px; padding: 12px; color: #FFFFFF; text-decoration: none }
+.crat:hover { background: rgba(255,255,255,.14); color: #FFFFFF }

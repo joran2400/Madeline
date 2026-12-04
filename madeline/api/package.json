@@ -1,0 +1,25 @@
+{
+  "name": "api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/serveur.ts",
+    "start": "tsx --env-file-if-exists=.env src/serveur.ts",
+    "reset": "tsx src/reinitialiser.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/jwt": "^10.2.9",
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.8",
+    "groq-sdk": "^1.6.0",
+    "zod": "^4.6.7"
+  }
+}

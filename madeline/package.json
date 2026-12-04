@@ -1,0 +1,19 @@
+{
+  "name": "madeline",
+  "private": true,
+  "workspaces": [
+    "api",
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "api": "npm run dev --workspace api",
+    "api:reset": "npm run reset --workspace api",
+    "patiente": "npm run web --workspace patiente",
+    "patiente:mobile": "npm run start --workspace patiente",
+    "pro": "npm run dev --workspace pro",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspace patiente && npm run build --workspace pro",
+    "start": "npm run start --workspace api"
+  }
+}

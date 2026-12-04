@@ -1,0 +1,19 @@
+# Déploiement gratuit sur Render (https://render.com) : un seul service web qui sert
+# l'API (/api), l'app patiente (/) et l'espace pro (/pro/). Données FICTIVES uniquement :
+# Render n'est pas un hébergeur certifié HDS.
+services:
+  - type: web
+    name: madeline
+    runtime: node
+    plan: free
+    rootDir: madeline
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/sante
+    envVars:
+      - key: NODE_VERSION
+        value: 22.15.0
+      - key: MADELINE_SECRET_JWT
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false

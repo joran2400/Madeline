@@ -8,3 +8,6 @@ build/
 .next/
 .DS_Store
 *.log
+
+# Base de données locale de développement (données fictives régénérées)
+api/donnees/

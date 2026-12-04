@@ -1,0 +1,11 @@
+/* Classes propres à la maquette Biologiste.dc.html (absentes de styles.css), limitées à cet espace. */
+.esp-bio { display: contents }
+.esp-bio .opt { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; border-radius: 16px; font: inherit; color: #3D1F33; cursor: pointer; text-align: left; width: 100%; box-sizing: border-box }
+.esp-bio .dot { width: 20px; height: 20px; border-radius: 999px; box-sizing: border-box; flex: none }
+.esp-bio .box { width: 22px; height: 22px; border-radius: 7px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; flex: none }
+.esp-bio .rc { display: flex; align-items: center; gap: 10px; min-height: 44px; border: 0; background: transparent; font: inherit; font-weight: 700; font-size: 14px; color: #3D1F33; cursor: pointer; padding: 0 }
+.esp-bio .ctx { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px }
+.esp-bio .ctx > div { background: #FFF8FA; border-radius: 14px; padding: 12px }
+.esp-bio .chk { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #F5E6EC }
+.esp-bio .chk:last-child { border-bottom: 0 }
+.esp-bio .sig { background: #FFF8FA; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px }
